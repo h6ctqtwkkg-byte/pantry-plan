@@ -1,0 +1,710 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		929E676F5A2E9EEAA0B4E547 /* PantryPlanWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F7185EC81113E0EB62EDEE4 /* PantryPlanWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1C29F81298BCD27F3BCCDF97 /* PantryPlanWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 8787EFF97CC6B66E3DFCEEF1 /* PantryPlanWatch.app */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3E975F6AB5BDBB3AA464E210 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7B5EB5616A4E913A202FB53 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C5F6BFB55A266D1739E12F2;
+			remoteInfo = PantryPlan;
+		};
+		1211805A20993360FE86F8AE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7B5EB5616A4E913A202FB53 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AEAC084E8D209D49A815E3B2;
+			remoteInfo = PantryPlanWidgets;
+		};
+		FB2D2968822613D96D0BC03F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7B5EB5616A4E913A202FB53 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6092DFBB74AD4BF1A40A489B;
+			remoteInfo = PantryPlanWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B62EE8344C32E665AE0C1410 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				929E676F5A2E9EEAA0B4E547 /* PantryPlanWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		249A129033D789293609CE9B /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				1C29F81298BCD27F3BCCDF97 /* PantryPlanWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0BB253BF36E09C946A823654 /* PantryPlanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PantryPlanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0B197B327881AC155ECDBD4 /* PantryPlan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PantryPlan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F7185EC81113E0EB62EDEE4 /* PantryPlanWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PantryPlanWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8787EFF97CC6B66E3DFCEEF1 /* PantryPlanWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PantryPlanWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		746826447D5A81D7405C70FB /* PantryPlanTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantryPlanTests;
+			sourceTree = "<group>";
+		};
+		D6CDA862ACD2B5C46860F9EC /* PantryPlan */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantryPlan;
+			sourceTree = "<group>";
+		};
+		391F9768FA19ACCE57DDFA1B /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		1293FF841BED59F80E9F4CA4 /* PantryPlanWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantryPlanWidgets;
+			sourceTree = "<group>";
+		};
+		310AB8B759B6A8CE223E4BDA /* PantryPlanWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PantryPlanWatch;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8BA4DE0671CF22754D6C3567 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B94D8EBB79E4BF7266BEC2C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B5FBE4A9DE0EA82BFC071E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3EE857ECE35B1342195EF88A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2C64895EB12F92919179B175 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F0B197B327881AC155ECDBD4 /* PantryPlan.app */,
+				0BB253BF36E09C946A823654 /* PantryPlanTests.xctest */,
+				0F7185EC81113E0EB62EDEE4 /* PantryPlanWidgets.appex */,
+				8787EFF97CC6B66E3DFCEEF1 /* PantryPlanWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		41FDC2C4B58B2A103D164002 = {
+			isa = PBXGroup;
+			children = (
+				D6CDA862ACD2B5C46860F9EC /* PantryPlan */,
+				746826447D5A81D7405C70FB /* PantryPlanTests */,
+				391F9768FA19ACCE57DDFA1B /* Shared */,
+				1293FF841BED59F80E9F4CA4 /* PantryPlanWidgets */,
+				310AB8B759B6A8CE223E4BDA /* PantryPlanWatch */,
+				2C64895EB12F92919179B175 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3C5F6BFB55A266D1739E12F2 /* PantryPlan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1C44B0570125372FF3BB2DA /* Build configuration list for PBXNativeTarget "PantryPlan" */;
+			buildPhases = (
+				7E77255B4088B179F655B976 /* Sources */,
+				B94D8EBB79E4BF7266BEC2C1 /* Frameworks */,
+				492F122392B00678B8EC1365 /* Resources */,
+				B62EE8344C32E665AE0C1410 /* Embed Foundation Extensions */,
+				249A129033D789293609CE9B /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				14D5B037A3C551A3B8BF1DC3 /* PBXTargetDependency */,
+				45B2D1F23D5C6D76D004B388 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D6CDA862ACD2B5C46860F9EC /* PantryPlan */,
+				391F9768FA19ACCE57DDFA1B /* Shared */,
+			);
+			name = PantryPlan;
+			packageProductDependencies = (
+			);
+			productName = PantryPlan;
+			productReference = F0B197B327881AC155ECDBD4 /* PantryPlan.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C0F55C79E9B0963B080DBC76 /* PantryPlanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4EE2F9200B5453FCC526F9DC /* Build configuration list for PBXNativeTarget "PantryPlanTests" */;
+			buildPhases = (
+				2E92C02F7AAD065012640588 /* Sources */,
+				8BA4DE0671CF22754D6C3567 /* Frameworks */,
+				88638C3C0F62042B79146729 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E396370F61B009D2EAAB4DA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				746826447D5A81D7405C70FB /* PantryPlanTests */,
+			);
+			name = PantryPlanTests;
+			packageProductDependencies = (
+			);
+			productName = PantryPlanTests;
+			productReference = 0BB253BF36E09C946A823654 /* PantryPlanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AEAC084E8D209D49A815E3B2 /* PantryPlanWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3ABC0F49682D817F78D0C7C9 /* Build configuration list for PBXNativeTarget "PantryPlanWidgets" */;
+			buildPhases = (
+				6E741E572AAFA7404A50ECF6 /* Sources */,
+				6B5FBE4A9DE0EA82BFC071E8 /* Frameworks */,
+				2BE1E41489986B802443D3FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				1293FF841BED59F80E9F4CA4 /* PantryPlanWidgets */,
+				391F9768FA19ACCE57DDFA1B /* Shared */,
+			);
+			name = PantryPlanWidgets;
+			packageProductDependencies = (
+			);
+			productName = PantryPlanWidgets;
+			productReference = 0F7185EC81113E0EB62EDEE4;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6092DFBB74AD4BF1A40A489B /* PantryPlanWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2AA2E7023466F7C59D1DE90 /* Build configuration list for PBXNativeTarget "PantryPlanWatch" */;
+			buildPhases = (
+				7585C4A25F6F1D6C261553ED /* Sources */,
+				3EE857ECE35B1342195EF88A /* Frameworks */,
+				663887133F9A34DF2CBE90D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				310AB8B759B6A8CE223E4BDA /* PantryPlanWatch */,
+				391F9768FA19ACCE57DDFA1B /* Shared */,
+			);
+			name = PantryPlanWatch;
+			packageProductDependencies = (
+			);
+			productName = PantryPlanWatch;
+			productReference = 8787EFF97CC6B66E3DFCEEF1;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A7B5EB5616A4E913A202FB53 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3C5F6BFB55A266D1739E12F2 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					C0F55C79E9B0963B080DBC76 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 3C5F6BFB55A266D1739E12F2;
+					};
+					AEAC084E8D209D49A815E3B2 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					6092DFBB74AD4BF1A40A489B = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = F1E8981F7E399A18D19E98A1 /* Build configuration list for PBXProject "PantryPlan" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 41FDC2C4B58B2A103D164002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2C64895EB12F92919179B175 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3C5F6BFB55A266D1739E12F2 /* PantryPlan */,
+				C0F55C79E9B0963B080DBC76 /* PantryPlanTests */,
+				AEAC084E8D209D49A815E3B2 /* PantryPlanWidgets */,
+				6092DFBB74AD4BF1A40A489B /* PantryPlanWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		492F122392B00678B8EC1365 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88638C3C0F62042B79146729 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2BE1E41489986B802443D3FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		663887133F9A34DF2CBE90D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2E92C02F7AAD065012640588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E77255B4088B179F655B976 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E741E572AAFA7404A50ECF6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7585C4A25F6F1D6C261553ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5E396370F61B009D2EAAB4DA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3C5F6BFB55A266D1739E12F2 /* PantryPlan */;
+			targetProxy = 3E975F6AB5BDBB3AA464E210 /* PBXContainerItemProxy */;
+		};
+		14D5B037A3C551A3B8BF1DC3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AEAC084E8D209D49A815E3B2 /* PantryPlanWidgets */;
+			targetProxy = 1211805A20993360FE86F8AE /* PBXContainerItemProxy */;
+		};
+		45B2D1F23D5C6D76D004B388 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6092DFBB74AD4BF1A40A489B /* PantryPlanWatch */;
+			targetProxy = FB2D2968822613D96D0BC03F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		44AC1478A2C3BB09682220DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4B40977ECCFC8B6E66705564 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PantryPlan.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PantryPlan-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		53FB9FC8CBF0E3216EAB68BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlanTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PantryPlan.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PantryPlan";
+			};
+			name = Release;
+		};
+		88809C1E36528DF2389A91B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlanTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PantryPlan.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PantryPlan";
+			};
+			name = Debug;
+		};
+		9EA04B30C55583ACD49C0E08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DB4A43483BFE4337940D9A5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PantryPlan.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PantryPlan-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F347B940F948F811BBBADA59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PantryPlanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PantryPlanWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		736E3DD0FFC8D9490765E926 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PantryPlanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PantryPlanWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E6FEF480A3C5D0C25C398A2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = local.pantryplan.PantryPlan;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C33482726E5748E38F662083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FUYHCJ5V84;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = local.pantryplan.PantryPlan;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.pantryplan.PantryPlan.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4EE2F9200B5453FCC526F9DC /* Build configuration list for PBXNativeTarget "PantryPlanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88809C1E36528DF2389A91B3 /* Debug */,
+				53FB9FC8CBF0E3216EAB68BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1C44B0570125372FF3BB2DA /* Build configuration list for PBXNativeTarget "PantryPlan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB4A43483BFE4337940D9A5E /* Debug */,
+				4B40977ECCFC8B6E66705564 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1E8981F7E399A18D19E98A1 /* Build configuration list for PBXProject "PantryPlan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44AC1478A2C3BB09682220DA /* Debug */,
+				9EA04B30C55583ACD49C0E08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3ABC0F49682D817F78D0C7C9 /* Build configuration list for PBXNativeTarget "PantryPlanWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F347B940F948F811BBBADA59 /* Debug */,
+				736E3DD0FFC8D9490765E926 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D2AA2E7023466F7C59D1DE90 /* Build configuration list for PBXNativeTarget "PantryPlanWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6FEF480A3C5D0C25C398A2B /* Debug */,
+				C33482726E5748E38F662083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A7B5EB5616A4E913A202FB53 /* Project object */;
+}

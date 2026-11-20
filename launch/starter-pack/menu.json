@@ -1,0 +1,101 @@
+{
+  "ingredients": {
+    "chicken": ["Boneless chicken breast", "oz", 16, "1 lb pack"],
+    "turkey": ["Ground turkey", "oz", 16, "1 lb pack"],
+    "rice": ["Dry white rice", "g", 454, "1 lb bag"],
+    "pasta": ["Penne", "oz", 16, "16 oz box"],
+    "blackBeans": ["Canned black beans", "can", 1, "15 oz can"],
+    "kidneyBeans": ["Canned kidney beans", "can", 1, "15 oz can"],
+    "tomatoes": ["Canned diced tomatoes", "can", 1, "14.5 oz can"],
+    "marinara": ["Marinara", "oz", 24, "24 oz jar"],
+    "salsa": ["Salsa", "oz", 16, "16 oz jar"],
+    "cheese": ["Shredded cheddar", "oz", 8, "8 oz bag"],
+    "tortillas": ["Medium flour tortillas", "count", 10, "10-count pack"],
+    "eggs": ["Large eggs", "count", 12, "12-count carton"],
+    "veg": ["Frozen mixed vegetables", "oz", 12, "12 oz bag"],
+    "soy": ["Soy sauce", "mL", 148, "5 fl oz bottle"],
+    "onion": ["Small yellow onion", "count", 1, "loose onion"],
+    "seasoning": ["Chili seasoning", "oz", 1, "1 oz packet"]
+  },
+  "weeks": [
+    {
+      "marketOrder": ["chicken", "eggs", "cheese", "veg", "rice", "blackBeans", "tortillas", "salsa", "soy"],
+      "pantry": "Check for dry rice, soy sauce, cooking oil and salt. Skip any package when you already have enough.",
+      "reserve": {"tortillas": 4, "cheese": 3, "salsa": 4, "eggs": 4, "veg": 6},
+      "setAside": "Keep the eggs refrigerated in the carton. Freeze the tortillas, cheese and salsa in separate portions, then thaw them in the fridge before using. Keep the vegetables frozen.",
+      "useUp": "Cook or freeze raw chicken within 1 to 2 days of shopping. Freeze any extra after portioning out 12 oz. Save the extra dry rice and soy sauce for another fried rice night.",
+      "recipes": [
+        {
+          "title": "Chicken & black bean rice bowls",
+          "amounts": {"chicken": 12, "rice": 150, "blackBeans": 1, "salsa": 4, "cheese": 2},
+          "basics": "1 tsp cooking oil, salt and water for the rice",
+          "steps": [
+            "Cook the dry rice with water as directed on the bag. Drain and rinse the black beans. Use a scale for the rice, or measure about 3/4 cup.",
+            "Cut the chicken into bite-size pieces. Wash your hands, knife and board with hot, soapy water after handling the raw chicken.",
+            "Heat the oil in a skillet over medium-high heat. Lightly salt the chicken and cook, turning the pieces, until the thickest pieces reach 165°F (74°C) on a food thermometer.",
+            "Warm the beans in a small saucepan. Divide the rice between two bowls and top with the beans, chicken, salsa and cheddar."
+          ]
+        },
+        {
+          "title": "Black bean & cheddar quesadillas",
+          "amounts": {"tortillas": 4, "blackBeans": 1, "cheese": 3, "salsa": 3},
+          "steps": [
+            "Drain and rinse the beans. Mash them lightly with a fork so they stay inside the tortillas.",
+            "Spread the beans and cheddar over one half of each tortilla, dividing the filling evenly. Fold each tortilla over the filling.",
+            "Toast in batches in a dry skillet over medium heat. Flip when the underside is golden and cook until the other side is crisp, the filling is hot and the cheese has melted.",
+            "Cut into wedges and serve two quesadillas per person with salsa for dipping."
+          ]
+        },
+        {
+          "title": "Egg fried rice with vegetables",
+          "amounts": {"rice": 150, "eggs": 4, "veg": 6, "soy": 22},
+          "basics": "2 tsp cooking oil and water for the rice",
+          "steps": [
+            "Cook the rice as directed on the bag. Use a scale for the rice, or measure about 3/4 cup. Prepare 6 oz of vegetables according to the bag, then drain well. Return the rest to the freezer.",
+            "Beat the eggs. Heat the oil in a wide skillet over medium heat and stir the eggs until set.",
+            "Stir in the hot rice and vegetables. Add the soy sauce (about 1 1/2 tbsp) a little at a time and toss until the egg dish reaches 160°F (71°C). Divide between two bowls."
+          ]
+        }
+      ]
+    },
+    {
+      "marketOrder": ["turkey", "onion", "pasta", "marinara", "kidneyBeans", "tomatoes", "seasoning", "tortillas", "cheese", "salsa", "eggs", "veg"],
+      "pantry": "Check for cooking oil and salt. Check what you saved from week 1 before buying replacements.",
+      "setAside": "Split the turkey into two 8 oz portions. Freeze the portion for chili if you will cook it more than 1 to 2 days after shopping. Thaw it in the fridge.",
+      "useUp": "Freeze the remaining half jar of marinara for another pasta night. Use extra tortillas, salsa and eggs for lunch wraps.",
+      "recipes": [
+        {
+          "title": "Turkey marinara penne",
+          "amounts": {"pasta": 8, "turkey": 8, "marinara": 12, "cheese": 1},
+          "basics": "1 tsp cooking oil, salt and water for the pasta",
+          "steps": [
+            "Cook the penne in lightly salted water according to the box, then drain.",
+            "Heat the oil in a skillet over medium heat. Break the turkey into small pieces and cook until it reaches 165°F (74°C) on a food thermometer.",
+            "Add the marinara and bring it to a simmer. Stir in the drained penne, divide between two bowls and top with cheddar."
+          ]
+        },
+        {
+          "title": "Turkey & kidney bean chili",
+          "amounts": {"turkey": 8, "onion": 1, "kidneyBeans": 1, "tomatoes": 1, "seasoning": 0.5},
+          "basics": "1 tsp cooking oil and up to 1/2 cup water",
+          "steps": [
+            "Dice the onion. Drain and rinse the kidney beans.",
+            "Heat the oil in a saucepan over medium heat. Stir in the onion until it starts to soften. Add the turkey and break it up as it cooks. Check that it reaches 165°F (74°C) with a food thermometer.",
+            "Add the beans, the diced tomatoes with their juice, and up to half the packet of seasoning, starting with less if you prefer it mild.",
+            "Bring to a boil, then simmer uncovered until it thickens to your liking. Add a splash of water if it gets too thick. Split between two bowls."
+          ]
+        },
+        {
+          "title": "Egg & salsa wraps",
+          "amounts": {"tortillas": 4, "eggs": 4, "cheese": 2, "salsa": 4, "veg": 6},
+          "basics": "1 tsp cooking oil",
+          "steps": [
+            "Cook 6 oz of the frozen vegetables according to the bag. Warm the tortillas in a dry skillet so they fold without cracking.",
+            "Beat the eggs. Heat the oil in a skillet over medium heat, then stir the eggs gently until set and they reach 160°F (71°C).",
+            "Divide the eggs, thawed cheddar and salsa among the tortillas. Fold them up and serve two wraps per person with the hot vegetables on the side."
+          ]
+        }
+      ]
+    }
+  ]
+}

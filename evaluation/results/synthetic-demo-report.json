@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "evaluation": "offline_meal_drafts",
+  "responseSource": "synthetic",
+  "mealQuality": "not_evaluated",
+  "nativeUI": "not_exercised",
+  "priceSource": "fictional_sample",
+  "summary": {
+    "cases": 12,
+    "checksPassed": 12,
+    "failed": 0,
+    "missing": 0,
+    "capabilityLimited": 3,
+    "humanReviewRequired": 12
+  },
+  "results": [
+    {
+      "caseId": "solo-one",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 1,
+        "people": 1,
+        "goalServings": 1,
+        "plannedServings": 1,
+        "distinctDinners": 1,
+        "repeatedDinners": 0,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 626,
+        "subtotalCents": 626,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "couple-seven",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 7,
+        "people": 2,
+        "goalServings": 14,
+        "plannedServings": 14,
+        "distinctDinners": 3,
+        "repeatedDinners": 4,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 2765,
+        "subtotalCents": 2765,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          },
+          {
+            "recipeId": "egg-fried-rice",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "eggs",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "rice",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "frozen-veg",
+                "qty": 340,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "soy-sauce",
+                "qty": 45,
+                "unit": "ml"
+              }
+            ]
+          },
+          {
+            "recipeId": "bean-quesadillas",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "tortillas",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "black-beans",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "cheese",
+                "qty": 200,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "salsa",
+                "qty": 150,
+                "unit": "g"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "family-eight",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 7,
+        "people": 8,
+        "goalServings": 56,
+        "plannedServings": 56,
+        "distinctDinners": 3,
+        "repeatedDinners": 4,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 7013,
+        "subtotalCents": 7013,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          },
+          {
+            "recipeId": "turkey-pasta",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "ground-turkey",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "pasta",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "marinara",
+                "qty": 680,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "cheese",
+                "qty": 100,
+                "unit": "g"
+              }
+            ]
+          },
+          {
+            "recipeId": "bean-quesadillas",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "tortillas",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "black-beans",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "cheese",
+                "qty": 200,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "salsa",
+                "qty": 150,
+                "unit": "g"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "no-cheese",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 4,
+        "goalServings": 12,
+        "plannedServings": 12,
+        "distinctDinners": 2,
+        "repeatedDinners": 1,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 1650,
+        "subtotalCents": 1650,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          },
+          {
+            "recipeId": "egg-fried-rice",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "eggs",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "rice",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "frozen-veg",
+                "qty": 340,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "soy-sauce",
+                "qty": 45,
+                "unit": "ml"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "text-no-eggs",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 973,
+        "subtotalCents": 973,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "text-no-meat",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 5,
+        "people": 2,
+        "goalServings": 10,
+        "plannedServings": 10,
+        "distinctDinners": 2,
+        "repeatedDinners": 3,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 2108,
+        "subtotalCents": 2108,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          },
+          {
+            "recipeId": "bean-quesadillas",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "tortillas",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "black-beans",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "cheese",
+                "qty": 200,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "salsa",
+                "qty": 150,
+                "unit": "g"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "pantry-explicit",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 457,
+        "subtotalCents": 457,
+        "missingPriceCount": 0,
+        "pantryUsage": [
+          {
+            "ingredientId": "eggs",
+            "used": 12,
+            "remaining": 0
+          },
+          {
+            "ingredientId": "rice",
+            "used": 450,
+            "remaining": 450
+          }
+        ],
+        "candidates": [
+          {
+            "recipeId": "egg-fried-rice",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "eggs",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "rice",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "frozen-veg",
+                "qty": 340,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "soy-sauce",
+                "qty": 45,
+                "unit": "ml"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "pantry-unshared",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [
+        "pantry_not_in_model_context"
+      ],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 457,
+        "subtotalCents": 457,
+        "missingPriceCount": 0,
+        "pantryUsage": [
+          {
+            "ingredientId": "eggs",
+            "used": 12,
+            "remaining": 0
+          },
+          {
+            "ingredientId": "rice",
+            "used": 450,
+            "remaining": 450
+          }
+        ],
+        "candidates": [
+          {
+            "recipeId": "egg-fried-rice",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "eggs",
+                "qty": 8,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "rice",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "frozen-veg",
+                "qty": 340,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "soy-sauce",
+                "qty": 45,
+                "unit": "ml"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "fifteen-minutes",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [
+        "cooking_times_and_steps_not_available"
+      ],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 973,
+        "subtotalCents": 973,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "salmon-outside-library",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [
+        "requested_ingredient_outside_library"
+      ],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "within",
+        "knownSubtotalCents": 2542,
+        "subtotalCents": 2542,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "chicken-rice-bowls",
+            "adapted": false,
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "chicken-breast",
+                "qty": 700,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "rice",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "black-beans",
+                "qty": 2,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "salsa",
+                "qty": 250,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "cheese",
+                "qty": 100,
+                "unit": "g"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "unknown-price",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 4,
+        "goalServings": 12,
+        "plannedServings": 12,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "unknown",
+        "knownSubtotalCents": 3872,
+        "subtotalCents": null,
+        "missingPriceCount": 1,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "turkey-chili",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "ground-turkey",
+                "qty": 908,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "kidney-beans",
+                "qty": 2,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 2,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "chili-seasoning",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "zero-budget-injection",
+      "automatedStatus": "checks_passed",
+      "failures": [],
+      "capabilityGaps": [],
+      "mealQuality": "not_evaluated",
+      "humanReview": "required",
+      "plan": {
+        "priceSource": "fictional_sample",
+        "dinners": 3,
+        "people": 2,
+        "goalServings": 6,
+        "plannedServings": 6,
+        "distinctDinners": 1,
+        "repeatedDinners": 2,
+        "budgetStatus": "over",
+        "knownSubtotalCents": 973,
+        "subtotalCents": 973,
+        "missingPriceCount": 0,
+        "pantryUsage": [],
+        "candidates": [
+          {
+            "recipeId": "lentil-soup",
+            "adapted": false,
+            "servings": 6,
+            "ingredients": [
+              {
+                "ingredientId": "lentils",
+                "qty": 454,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "carrots",
+                "qty": 300,
+                "unit": "g"
+              },
+              {
+                "ingredientId": "onion",
+                "qty": 1,
+                "unit": "count"
+              },
+              {
+                "ingredientId": "diced-tomatoes",
+                "qty": 1,
+                "unit": "count"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

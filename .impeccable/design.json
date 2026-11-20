@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T21:53:47+00:00",
+  "title": "Design System: Pantry Plan",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0031 88.6)",
+          "oklch(26% 0.0051 88.6)",
+          "oklch(38% 0.0064 88.6)",
+          "oklch(50% 0.0069 88.6)",
+          "oklch(62% 0.0064 88.6)",
+          "oklch(74% 0.0051 88.6)",
+          "oklch(86% 0.0030 88.6)",
+          "oklch(95% 0.0011 88.6)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0012 67.7)",
+          "oklch(26% 0.0019 67.7)",
+          "oklch(38% 0.0024 67.7)",
+          "oklch(50% 0.0026 67.7)",
+          "oklch(62% 0.0024 67.7)",
+          "oklch(74% 0.0019 67.7)",
+          "oklch(86% 0.0011 67.7)",
+          "oklch(95% 0.0004 67.7)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0044 87.5)",
+          "oklch(26% 0.0072 87.5)",
+          "oklch(38% 0.0092 87.5)",
+          "oklch(50% 0.0098 87.5)",
+          "oklch(62% 0.0092 87.5)",
+          "oklch(74% 0.0072 87.5)",
+          "oklch(86% 0.0042 87.5)",
+          "oklch(95% 0.0016 87.5)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 78.2)",
+          "oklch(26% 0.0047 78.2)",
+          "oklch(38% 0.0060 78.2)",
+          "oklch(50% 0.0064 78.2)",
+          "oklch(62% 0.0060 78.2)",
+          "oklch(74% 0.0047 78.2)",
+          "oklch(86% 0.0028 78.2)",
+          "oklch(95% 0.0010 78.2)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.0064 88.7)",
+          "oklch(26% 0.0104 88.7)",
+          "oklch(38% 0.0132 88.7)",
+          "oklch(50% 0.0142 88.7)",
+          "oklch(62% 0.0132 88.7)",
+          "oklch(74% 0.0104 88.7)",
+          "oklch(86% 0.0061 88.7)",
+          "oklch(95% 0.0023 88.7)"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0043 80.7)",
+          "oklch(26% 0.0070 80.7)",
+          "oklch(38% 0.0089 80.7)",
+          "oklch(50% 0.0095 80.7)",
+          "oklch(62% 0.0089 80.7)",
+          "oklch(74% 0.0070 80.7)",
+          "oklch(86% 0.0041 80.7)",
+          "oklch(95% 0.0015 80.7)"
+        ]
+      },
+      "input-edge": {
+        "role": "neutral",
+        "displayName": "Input edge",
+        "tonalRamp": [
+          "oklch(15% 0.0050 72.6)",
+          "oklch(26% 0.0081 72.6)",
+          "oklch(38% 0.0103 72.6)",
+          "oklch(50% 0.0111 72.6)",
+          "oklch(62% 0.0103 72.6)",
+          "oklch(74% 0.0081 72.6)",
+          "oklch(86% 0.0048 72.6)",
+          "oklch(95% 0.0018 72.6)"
+        ]
+      },
+      "input-edge-dark": {
+        "role": "neutral",
+        "displayName": "Input edge (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0060 79.8)",
+          "oklch(26% 0.0097 79.8)",
+          "oklch(38% 0.0123 79.8)",
+          "oklch(50% 0.0132 79.8)",
+          "oklch(62% 0.0123 79.8)",
+          "oklch(74% 0.0097 79.8)",
+          "oklch(86% 0.0057 79.8)",
+          "oklch(95% 0.0021 79.8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 84.6)",
+          "oklch(26% 0.0063 84.6)",
+          "oklch(38% 0.0080 84.6)",
+          "oklch(50% 0.0086 84.6)",
+          "oklch(62% 0.0080 84.6)",
+          "oklch(74% 0.0063 84.6)",
+          "oklch(86% 0.0037 84.6)",
+          "oklch(95% 0.0014 84.6)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary ink",
+        "tonalRamp": [
+          "oklch(15% 0.0056 81.8)",
+          "oklch(26% 0.0091 81.8)",
+          "oklch(38% 0.0115 81.8)",
+          "oklch(50% 0.0124 81.8)",
+          "oklch(62% 0.0115 81.8)",
+          "oklch(74% 0.0091 81.8)",
+          "oklch(86% 0.0053 81.8)",
+          "oklch(95% 0.0020 81.8)"
+        ]
+      },
+      "ink-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary ink (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0075 82.8)",
+          "oklch(26% 0.0122 82.8)",
+          "oklch(38% 0.0156 82.8)",
+          "oklch(50% 0.0168 82.8)",
+          "oklch(62% 0.0156 82.8)",
+          "oklch(74% 0.0122 82.8)",
+          "oklch(86% 0.0072 82.8)",
+          "oklch(95% 0.0027 82.8)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Ink action",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Ink action (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 84.6)",
+          "oklch(26% 0.0063 84.6)",
+          "oklch(38% 0.0080 84.6)",
+          "oklch(50% 0.0086 84.6)",
+          "oklch(62% 0.0080 84.6)",
+          "oklch(74% 0.0063 84.6)",
+          "oklch(86% 0.0037 84.6)",
+          "oklch(95% 0.0014 84.6)"
+        ]
+      },
+      "action-fill": {
+        "role": "primary",
+        "displayName": "Ink action fill",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "action-fill-dark": {
+        "role": "primary",
+        "displayName": "Ink action fill (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 84.6)",
+          "oklch(26% 0.0063 84.6)",
+          "oklch(38% 0.0080 84.6)",
+          "oklch(50% 0.0086 84.6)",
+          "oklch(62% 0.0080 84.6)",
+          "oklch(74% 0.0063 84.6)",
+          "oklch(86% 0.0037 84.6)",
+          "oklch(95% 0.0014 84.6)"
+        ]
+      },
+      "on-action": {
+        "role": "primary",
+        "displayName": "On action",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(50% 0.0000 89.9)",
+          "oklch(62% 0.0000 89.9)",
+          "oklch(74% 0.0000 89.9)",
+          "oklch(86% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "on-action-dark": {
+        "role": "primary",
+        "displayName": "On action (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0012 67.7)",
+          "oklch(26% 0.0019 67.7)",
+          "oklch(38% 0.0024 67.7)",
+          "oklch(50% 0.0026 67.7)",
+          "oklch(62% 0.0024 67.7)",
+          "oklch(74% 0.0019 67.7)",
+          "oklch(86% 0.0011 67.7)",
+          "oklch(95% 0.0004 67.7)"
+        ]
+      },
+      "action-soft": {
+        "role": "primary",
+        "displayName": "Soft action tint",
+        "tonalRamp": [
+          "oklch(15% 0.0076 88.0)",
+          "oklch(26% 0.0124 88.0)",
+          "oklch(38% 0.0158 88.0)",
+          "oklch(50% 0.0169 88.0)",
+          "oklch(62% 0.0158 88.0)",
+          "oklch(74% 0.0124 88.0)",
+          "oklch(86% 0.0073 88.0)",
+          "oklch(95% 0.0027 88.0)"
+        ]
+      },
+      "action-soft-dark": {
+        "role": "primary",
+        "displayName": "Soft action tint (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0038 75.2)",
+          "oklch(26% 0.0061 75.2)",
+          "oklch(38% 0.0078 75.2)",
+          "oklch(50% 0.0084 75.2)",
+          "oklch(62% 0.0078 75.2)",
+          "oklch(74% 0.0061 75.2)",
+          "oklch(86% 0.0036 75.2)",
+          "oklch(95% 0.0013 75.2)"
+        ]
+      },
+      "highlight": {
+        "role": "secondary",
+        "displayName": "Saffron highlight",
+        "tonalRamp": [
+          "oklch(15% 0.0460 91.9)",
+          "oklch(26% 0.0746 91.9)",
+          "oklch(38% 0.0950 91.9)",
+          "oklch(50% 0.1022 91.9)",
+          "oklch(62% 0.0950 91.9)",
+          "oklch(74% 0.0746 91.9)",
+          "oklch(86% 0.0439 91.9)",
+          "oklch(95% 0.0163 91.9)"
+        ]
+      },
+      "highlight-dark": {
+        "role": "secondary",
+        "displayName": "Saffron highlight (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0156 90.6)",
+          "oklch(26% 0.0253 90.6)",
+          "oklch(38% 0.0322 90.6)",
+          "oklch(50% 0.0346 90.6)",
+          "oklch(62% 0.0322 90.6)",
+          "oklch(74% 0.0253 90.6)",
+          "oklch(86% 0.0149 90.6)",
+          "oklch(95% 0.0055 90.6)"
+        ]
+      },
+      "highlight-track": {
+        "role": "secondary",
+        "displayName": "Saffron meter track",
+        "tonalRamp": [
+          "oklch(15% 0.0512 91.8)",
+          "oklch(26% 0.0831 91.8)",
+          "oklch(38% 0.1058 91.8)",
+          "oklch(50% 0.1138 91.8)",
+          "oklch(62% 0.1058 91.8)",
+          "oklch(74% 0.0831 91.8)",
+          "oklch(86% 0.0489 91.8)",
+          "oklch(95% 0.0182 91.8)"
+        ]
+      },
+      "highlight-track-dark": {
+        "role": "secondary",
+        "displayName": "Saffron meter track (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0221 90.5)",
+          "oklch(26% 0.0358 90.5)",
+          "oklch(38% 0.0456 90.5)",
+          "oklch(50% 0.0491 90.5)",
+          "oklch(62% 0.0456 90.5)",
+          "oklch(74% 0.0358 90.5)",
+          "oklch(86% 0.0211 90.5)",
+          "oklch(95% 0.0079 90.5)"
+        ]
+      },
+      "highlight-meter": {
+        "role": "secondary",
+        "displayName": "Saffron card meter",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "highlight-meter-dark": {
+        "role": "secondary",
+        "displayName": "Saffron card meter (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0712 85.8)",
+          "oklch(26% 0.1155 85.8)",
+          "oklch(38% 0.1472 85.8)",
+          "oklch(50% 0.1583 85.8)",
+          "oklch(62% 0.1472 85.8)",
+          "oklch(74% 0.1155 85.8)",
+          "oklch(86% 0.0681 85.8)",
+          "oklch(95% 0.0253 85.8)"
+        ]
+      },
+      "progress": {
+        "role": "secondary",
+        "displayName": "Progress fill",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "progress-dark": {
+        "role": "secondary",
+        "displayName": "Progress fill (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0712 85.8)",
+          "oklch(26% 0.1155 85.8)",
+          "oklch(38% 0.1472 85.8)",
+          "oklch(50% 0.1583 85.8)",
+          "oklch(62% 0.1472 85.8)",
+          "oklch(74% 0.1155 85.8)",
+          "oklch(86% 0.0681 85.8)",
+          "oklch(95% 0.0253 85.8)"
+        ]
+      },
+      "progress-track": {
+        "role": "secondary",
+        "displayName": "Progress track",
+        "tonalRamp": [
+          "oklch(15% 0.0058 86.8)",
+          "oklch(26% 0.0094 86.8)",
+          "oklch(38% 0.0120 86.8)",
+          "oklch(50% 0.0129 86.8)",
+          "oklch(62% 0.0120 86.8)",
+          "oklch(74% 0.0094 86.8)",
+          "oklch(86% 0.0055 86.8)",
+          "oklch(95% 0.0021 86.8)"
+        ]
+      },
+      "progress-track-dark": {
+        "role": "secondary",
+        "displayName": "Progress track (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0043 80.7)",
+          "oklch(26% 0.0070 80.7)",
+          "oklch(38% 0.0089 80.7)",
+          "oklch(50% 0.0095 80.7)",
+          "oklch(62% 0.0089 80.7)",
+          "oklch(74% 0.0070 80.7)",
+          "oklch(86% 0.0041 80.7)",
+          "oklch(95% 0.0015 80.7)"
+        ]
+      },
+      "toggle-on": {
+        "role": "secondary",
+        "displayName": "Switch on",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "toggle-on-dark": {
+        "role": "secondary",
+        "displayName": "Switch on (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0623 85.3)",
+          "oklch(26% 0.1011 85.3)",
+          "oklch(38% 0.1287 85.3)",
+          "oklch(50% 0.1384 85.3)",
+          "oklch(62% 0.1287 85.3)",
+          "oklch(74% 0.1011 85.3)",
+          "oklch(86% 0.0595 85.3)",
+          "oklch(95% 0.0221 85.3)"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "oklch(15% 0.0860 29.6)",
+          "oklch(26% 0.1395 29.6)",
+          "oklch(38% 0.1777 29.6)",
+          "oklch(50% 0.1911 29.6)",
+          "oklch(62% 0.1777 29.6)",
+          "oklch(74% 0.1395 29.6)",
+          "oklch(86% 0.0822 29.6)",
+          "oklch(95% 0.0306 29.6)"
+        ]
+      },
+      "danger-dark": {
+        "role": "error",
+        "displayName": "Danger (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0646 26.1)",
+          "oklch(26% 0.1048 26.1)",
+          "oklch(38% 0.1335 26.1)",
+          "oklch(50% 0.1435 26.1)",
+          "oklch(62% 0.1335 26.1)",
+          "oklch(74% 0.1048 26.1)",
+          "oklch(86% 0.0617 26.1)",
+          "oklch(95% 0.0230 26.1)"
+        ]
+      },
+      "danger-tint": {
+        "role": "error",
+        "displayName": "Danger tint",
+        "tonalRamp": [
+          "oklch(15% 0.0090 28.9)",
+          "oklch(26% 0.0147 28.9)",
+          "oklch(38% 0.0187 28.9)",
+          "oklch(50% 0.0201 28.9)",
+          "oklch(62% 0.0187 28.9)",
+          "oklch(74% 0.0147 28.9)",
+          "oklch(86% 0.0086 28.9)",
+          "oklch(95% 0.0032 28.9)"
+        ]
+      },
+      "danger-tint-dark": {
+        "role": "error",
+        "displayName": "Danger tint (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0247 28.3)",
+          "oklch(26% 0.0400 28.3)",
+          "oklch(38% 0.0510 28.3)",
+          "oklch(50% 0.0548 28.3)",
+          "oklch(62% 0.0510 28.3)",
+          "oklch(74% 0.0400 28.3)",
+          "oklch(86% 0.0236 28.3)",
+          "oklch(95% 0.0088 28.3)"
+        ]
+      },
+      "caution": {
+        "role": "warning",
+        "displayName": "Caution",
+        "tonalRamp": [
+          "oklch(15% 0.0448 68.1)",
+          "oklch(26% 0.0727 68.1)",
+          "oklch(38% 0.0927 68.1)",
+          "oklch(50% 0.0996 68.1)",
+          "oklch(62% 0.0927 68.1)",
+          "oklch(74% 0.0727 68.1)",
+          "oklch(86% 0.0428 68.1)",
+          "oklch(95% 0.0159 68.1)"
+        ]
+      },
+      "caution-dark": {
+        "role": "warning",
+        "displayName": "Caution (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0593 86.6)",
+          "oklch(26% 0.0961 86.6)",
+          "oklch(38% 0.1225 86.6)",
+          "oklch(50% 0.1317 86.6)",
+          "oklch(62% 0.1225 86.6)",
+          "oklch(74% 0.0961 86.6)",
+          "oklch(86% 0.0566 86.6)",
+          "oklch(95% 0.0211 86.6)"
+        ]
+      },
+      "caution-tint": {
+        "role": "warning",
+        "displayName": "Caution tint",
+        "tonalRamp": [
+          "oklch(15% 0.0180 88.2)",
+          "oklch(26% 0.0292 88.2)",
+          "oklch(38% 0.0372 88.2)",
+          "oklch(50% 0.0400 88.2)",
+          "oklch(62% 0.0372 88.2)",
+          "oklch(74% 0.0292 88.2)",
+          "oklch(86% 0.0172 88.2)",
+          "oklch(95% 0.0064 88.2)"
+        ]
+      },
+      "caution-tint-dark": {
+        "role": "warning",
+        "displayName": "Caution tint (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0188 83.0)",
+          "oklch(26% 0.0304 83.0)",
+          "oklch(38% 0.0388 83.0)",
+          "oklch(50% 0.0417 83.0)",
+          "oklch(62% 0.0388 83.0)",
+          "oklch(74% 0.0304 83.0)",
+          "oklch(86% 0.0179 83.0)",
+          "oklch(95% 0.0067 83.0)"
+        ]
+      },
+      "good-tint": {
+        "role": "neutral",
+        "displayName": "Good tint",
+        "tonalRamp": [
+          "oklch(15% 0.0044 87.5)",
+          "oklch(26% 0.0072 87.5)",
+          "oklch(38% 0.0092 87.5)",
+          "oklch(50% 0.0098 87.5)",
+          "oklch(62% 0.0092 87.5)",
+          "oklch(74% 0.0072 87.5)",
+          "oklch(86% 0.0042 87.5)",
+          "oklch(95% 0.0016 87.5)"
+        ]
+      },
+      "good-tint-dark": {
+        "role": "neutral",
+        "displayName": "Good tint (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 75.2)",
+          "oklch(26% 0.0063 75.2)",
+          "oklch(38% 0.0080 75.2)",
+          "oklch(50% 0.0086 75.2)",
+          "oklch(62% 0.0080 75.2)",
+          "oklch(74% 0.0063 75.2)",
+          "oklch(86% 0.0037 75.2)",
+          "oklch(95% 0.0014 75.2)"
+        ]
+      },
+      "cook-card": {
+        "role": "secondary",
+        "displayName": "Cook step card",
+        "tonalRamp": [
+          "oklch(15% 0.0235 92.9)",
+          "oklch(26% 0.0381 92.9)",
+          "oklch(38% 0.0485 92.9)",
+          "oklch(50% 0.0522 92.9)",
+          "oklch(62% 0.0485 92.9)",
+          "oklch(74% 0.0381 92.9)",
+          "oklch(86% 0.0224 92.9)",
+          "oklch(95% 0.0083 92.9)"
+        ]
+      },
+      "cook-card-dark": {
+        "role": "secondary",
+        "displayName": "Cook step card (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 78.2)",
+          "oklch(26% 0.0047 78.2)",
+          "oklch(38% 0.0060 78.2)",
+          "oklch(50% 0.0064 78.2)",
+          "oklch(62% 0.0060 78.2)",
+          "oklch(74% 0.0047 78.2)",
+          "oklch(86% 0.0028 78.2)",
+          "oklch(95% 0.0010 78.2)"
+        ]
+      },
+      "cook-ink": {
+        "role": "secondary",
+        "displayName": "Cook card ink",
+        "tonalRamp": [
+          "oklch(15% 0.0027 91.6)",
+          "oklch(26% 0.0043 91.6)",
+          "oklch(38% 0.0055 91.6)",
+          "oklch(50% 0.0059 91.6)",
+          "oklch(62% 0.0055 91.6)",
+          "oklch(74% 0.0043 91.6)",
+          "oklch(86% 0.0026 91.6)",
+          "oklch(95% 0.0009 91.6)"
+        ]
+      },
+      "cook-ink-dark": {
+        "role": "secondary",
+        "displayName": "Cook card ink (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 84.6)",
+          "oklch(26% 0.0063 84.6)",
+          "oklch(38% 0.0080 84.6)",
+          "oklch(50% 0.0086 84.6)",
+          "oklch(62% 0.0080 84.6)",
+          "oklch(74% 0.0063 84.6)",
+          "oklch(86% 0.0037 84.6)",
+          "oklch(95% 0.0014 84.6)"
+        ]
+      },
+      "cook-secondary": {
+        "role": "secondary",
+        "displayName": "Cook card secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0292 89.3)",
+          "oklch(26% 0.0474 89.3)",
+          "oklch(38% 0.0604 89.3)",
+          "oklch(50% 0.0650 89.3)",
+          "oklch(62% 0.0604 89.3)",
+          "oklch(74% 0.0474 89.3)",
+          "oklch(86% 0.0279 89.3)",
+          "oklch(95% 0.0104 89.3)"
+        ]
+      },
+      "cook-secondary-dark": {
+        "role": "secondary",
+        "displayName": "Cook card secondary (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0075 82.8)",
+          "oklch(26% 0.0122 82.8)",
+          "oklch(38% 0.0156 82.8)",
+          "oklch(50% 0.0168 82.8)",
+          "oklch(62% 0.0156 82.8)",
+          "oklch(74% 0.0122 82.8)",
+          "oklch(86% 0.0072 82.8)",
+          "oklch(95% 0.0027 82.8)"
+        ]
+      },
+      "cook-quiet": {
+        "role": "secondary",
+        "displayName": "Cook Back button",
+        "tonalRamp": [
+          "oklch(15% 0.0284 92.5)",
+          "oklch(26% 0.0461 92.5)",
+          "oklch(38% 0.0588 92.5)",
+          "oklch(50% 0.0632 92.5)",
+          "oklch(62% 0.0588 92.5)",
+          "oklch(74% 0.0461 92.5)",
+          "oklch(86% 0.0272 92.5)",
+          "oklch(95% 0.0101 92.5)"
+        ]
+      },
+      "cook-quiet-dark": {
+        "role": "secondary",
+        "displayName": "Cook Back button (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0034 84.6)",
+          "oklch(26% 0.0055 84.6)",
+          "oklch(38% 0.0070 84.6)",
+          "oklch(50% 0.0075 84.6)",
+          "oklch(62% 0.0070 84.6)",
+          "oklch(74% 0.0055 84.6)",
+          "oklch(86% 0.0032 84.6)",
+          "oklch(95% 0.0012 84.6)"
+        ]
+      },
+      "dinner-fajitas": {
+        "role": "accent",
+        "displayName": "Saffron (fajitas)",
+        "tonalRamp": [
+          "oklch(15% 0.0517 89.1)",
+          "oklch(26% 0.0839 89.1)",
+          "oklch(38% 0.1069 89.1)",
+          "oklch(50% 0.1149 89.1)",
+          "oklch(62% 0.1069 89.1)",
+          "oklch(74% 0.0839 89.1)",
+          "oklch(86% 0.0494 89.1)",
+          "oklch(95% 0.0184 89.1)"
+        ]
+      },
+      "dinner-fajitas-dark": {
+        "role": "accent",
+        "displayName": "Saffron (fajitas) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0320 86.3)",
+          "oklch(26% 0.0520 86.3)",
+          "oklch(38% 0.0662 86.3)",
+          "oklch(50% 0.0712 86.3)",
+          "oklch(62% 0.0662 86.3)",
+          "oklch(74% 0.0520 86.3)",
+          "oklch(86% 0.0306 86.3)",
+          "oklch(95% 0.0114 86.3)"
+        ]
+      },
+      "dinner-bowls": {
+        "role": "accent",
+        "displayName": "Terracotta (burrito bowls)",
+        "tonalRamp": [
+          "oklch(15% 0.0320 43.8)",
+          "oklch(26% 0.0518 43.8)",
+          "oklch(38% 0.0660 43.8)",
+          "oklch(50% 0.0710 43.8)",
+          "oklch(62% 0.0660 43.8)",
+          "oklch(74% 0.0518 43.8)",
+          "oklch(86% 0.0305 43.8)",
+          "oklch(95% 0.0114 43.8)"
+        ]
+      },
+      "dinner-bowls-dark": {
+        "role": "accent",
+        "displayName": "Terracotta (burrito bowls) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0312 40.5)",
+          "oklch(26% 0.0506 40.5)",
+          "oklch(38% 0.0645 40.5)",
+          "oklch(50% 0.0693 40.5)",
+          "oklch(62% 0.0645 40.5)",
+          "oklch(74% 0.0506 40.5)",
+          "oklch(86% 0.0298 40.5)",
+          "oklch(95% 0.0111 40.5)"
+        ]
+      },
+      "dinner-fried-rice": {
+        "role": "accent",
+        "displayName": "Plum (fried rice)",
+        "tonalRamp": [
+          "oklch(15% 0.0192 308.6)",
+          "oklch(26% 0.0311 308.6)",
+          "oklch(38% 0.0396 308.6)",
+          "oklch(50% 0.0426 308.6)",
+          "oklch(62% 0.0396 308.6)",
+          "oklch(74% 0.0311 308.6)",
+          "oklch(86% 0.0183 308.6)",
+          "oklch(95% 0.0068 308.6)"
+        ]
+      },
+      "dinner-fried-rice-dark": {
+        "role": "accent",
+        "displayName": "Plum (fried rice) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0308 316.2)",
+          "oklch(26% 0.0500 316.2)",
+          "oklch(38% 0.0637 316.2)",
+          "oklch(50% 0.0685 316.2)",
+          "oklch(62% 0.0637 316.2)",
+          "oklch(74% 0.0500 316.2)",
+          "oklch(86% 0.0295 316.2)",
+          "oklch(95% 0.0110 316.2)"
+        ]
+      },
+      "dinner-quesadillas": {
+        "role": "accent",
+        "displayName": "Sky (quesadillas)",
+        "tonalRamp": [
+          "oklch(15% 0.0259 68.7)",
+          "oklch(26% 0.0420 68.7)",
+          "oklch(38% 0.0536 68.7)",
+          "oklch(50% 0.0576 68.7)",
+          "oklch(62% 0.0536 68.7)",
+          "oklch(74% 0.0420 68.7)",
+          "oklch(86% 0.0248 68.7)",
+          "oklch(95% 0.0092 68.7)"
+        ]
+      },
+      "dinner-quesadillas-dark": {
+        "role": "accent",
+        "displayName": "Sky (quesadillas) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0247 63.6)",
+          "oklch(26% 0.0401 63.6)",
+          "oklch(38% 0.0511 63.6)",
+          "oklch(50% 0.0550 63.6)",
+          "oklch(62% 0.0511 63.6)",
+          "oklch(74% 0.0401 63.6)",
+          "oklch(86% 0.0236 63.6)",
+          "oklch(95% 0.0088 63.6)"
+        ]
+      },
+      "dinner-penne": {
+        "role": "accent",
+        "displayName": "Rose (turkey penne)",
+        "tonalRamp": [
+          "oklch(15% 0.0246 5.4)",
+          "oklch(26% 0.0400 5.4)",
+          "oklch(38% 0.0509 5.4)",
+          "oklch(50% 0.0548 5.4)",
+          "oklch(62% 0.0509 5.4)",
+          "oklch(74% 0.0400 5.4)",
+          "oklch(86% 0.0235 5.4)",
+          "oklch(95% 0.0088 5.4)"
+        ]
+      },
+      "dinner-penne-dark": {
+        "role": "accent",
+        "displayName": "Rose (turkey penne) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0324 360.0)",
+          "oklch(26% 0.0526 360.0)",
+          "oklch(38% 0.0670 360.0)",
+          "oklch(50% 0.0720 360.0)",
+          "oklch(62% 0.0670 360.0)",
+          "oklch(74% 0.0526 360.0)",
+          "oklch(86% 0.0310 360.0)",
+          "oklch(95% 0.0115 360.0)"
+        ]
+      },
+      "dinner-sausage-rice": {
+        "role": "accent",
+        "displayName": "Sand (red beans and rice)",
+        "tonalRamp": [
+          "oklch(15% 0.0114 81.1)",
+          "oklch(26% 0.0185 81.1)",
+          "oklch(38% 0.0235 81.1)",
+          "oklch(50% 0.0253 81.1)",
+          "oklch(62% 0.0235 81.1)",
+          "oklch(74% 0.0185 81.1)",
+          "oklch(86% 0.0109 81.1)",
+          "oklch(95% 0.0040 81.1)"
+        ]
+      },
+      "dinner-sausage-rice-dark": {
+        "role": "accent",
+        "displayName": "Sand (red beans and rice) (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.0116 74.0)",
+          "oklch(26% 0.0189 74.0)",
+          "oklch(38% 0.0240 74.0)",
+          "oklch(50% 0.0259 74.0)",
+          "oklch(62% 0.0240 74.0)",
+          "oklch(74% 0.0189 74.0)",
+          "oklch(86% 0.0111 74.0)",
+          "oklch(95% 0.0041 74.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral": {
+        "displayName": "Rounded black numerals",
+        "purpose": "Sample total, shopping count, dinner numbers and amounts; tabular digits."
+      },
+      "headline": {
+        "displayName": "Rounded black headline",
+        "purpose": "Mode headlines and the recipe name in Cook."
+      },
+      "dinner": {
+        "displayName": "Rounded bold dinner name",
+        "purpose": "Dinner names on tiles and swap options; button labels."
+      },
+      "step": {
+        "displayName": "Rounded semibold step",
+        "purpose": "Cooking step text on the cook card."
+      },
+      "row": {
+        "displayName": "Shop row",
+        "purpose": "Package names in Shop, title 3 semibold for arm's-length reading."
+      },
+      "body": {
+        "displayName": "System text",
+        "purpose": "Ingredients, package sizes, notes and links."
+      },
+      "kicker": {
+        "displayName": "Section label",
+        "purpose": "Bold subheadline in sentence case for section labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "enabled-press",
+        "value": "scale 0.98, opacity 0.8; ease-out 150ms",
+        "purpose": "Primary button and chip feedback; no scale when Reduce Motion is on."
+      },
+      {
+        "name": "row-to-cart",
+        "value": "snappy spring",
+        "purpose": "A checked shop row moves to In the cart."
+      },
+      {
+        "name": "undo-rise",
+        "value": "move from bottom with opacity",
+        "purpose": "The undo bar after Generate or Swap."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Mode Bar",
+      "kind": "navigation",
+      "description": "Plan, Shop and Cook at the bottom of every screen.",
+      "html": "<nav class=\"ds-modebar\"><span class=\"is-on\">Plan</span><span>Shop</span><span>Cook</span></nav>",
+      "css": ".ds-modebar{display:flex;gap:6px;padding:6px;border-radius:999px;background:#F4F1EA;border:1px solid #DEDAD0;} .ds-modebar span{flex:1;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:700;font-size:15px;color:#1B1A17;} .ds-modebar span.is-on{background:#1B1A17;color:#FFFFFF;}",
+      "refersTo": "mode-bar"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "description": "The one filled action in a region: Generate 5 dinners, Send to Walmart, Save.",
+      "html": "<button class=\"ds-primary\">Generate 5 dinners</button>",
+      "css": ".ds-primary{font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;background:#1B1A17;color:#FFFFFF;border:0;border-radius:999px;padding:0 16px;min-height:56px;width:100%;font-size:17px;font-weight:700;transition:transform 150ms ease-out,opacity 150ms ease-out;} .ds-primary:focus-visible{outline:2px solid #1B1A17;outline-offset:3px;} .ds-primary:active{transform:scale(.98);opacity:.8;} .ds-primary:disabled{background:#F4F1EA;color:#55514A;} @media(prefers-reduced-motion:reduce){.ds-primary{transition:none;} .ds-primary:active{transform:none;}}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Chip",
+      "kind": "button",
+      "description": "Small pill actions and choices: Swap, Cook, Household, shopping days, tastes.",
+      "html": "<button class=\"ds-chip\">Swap</button> <button class=\"ds-chip is-on\">Chicken</button>",
+      "css": ".ds-chip{font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #DEDAD0;background:#FFFDF8;color:#1B1A17;font-size:15px;font-weight:600;} .ds-chip.is-on{background:#1B1A17;border-color:transparent;color:#FFFFFF;} .ds-chip:focus-visible{outline:2px solid #1B1A17;outline-offset:3px;}",
+      "refersTo": "chip"
+    },
+    {
+      "name": "Dinner Tile",
+      "kind": "card",
+      "description": "One dinner: number in its color block, name, what it uses, favorite, Swap and Cook.",
+      "html": "<article class=\"ds-tile\"><div class=\"tone\">1</div><div class=\"body\"><h3>Sheet-pan chicken fajitas</h3><p>Frozen chicken breasts, bell peppers, yellow onions</p></div></article>",
+      "css": ".ds-tile{display:flex;border-radius:22px;overflow:hidden;background:#F4F1EA;} .ds-tile .tone{width:68px;background:#F9D77E;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:900;font-size:34px;color:#1B1A17;text-align:center;padding-top:14px;} .ds-tile .body{padding:14px;} .ds-tile h3{margin:0;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:700;font-size:20px;line-height:25px;color:#1B1A17;} .ds-tile p{margin:8px 0 0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:20px;color:#55514A;}",
+      "refersTo": "dinner-tile"
+    },
+    {
+      "name": "Cost Block",
+      "kind": "summary",
+      "description": "Plan's inverted sample total against the budget.",
+      "html": "<section class=\"ds-cost\"><small>SAMPLE GROCERY ESTIMATE</small><strong>$42.07</strong><p>$2.07 over your $40.00 budget</p></section>",
+      "css": ".ds-cost{border-radius:26px;background:#FFE596;color:#1B1A17;padding:18px;display:flex;flex-direction:column;gap:10px;} .ds-cost small{font-weight:800;letter-spacing:1.2px;font-size:12px;opacity:.85;} .ds-cost strong{font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:900;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;} .ds-cost p{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:15px;}",
+      "refersTo": "cost-block"
+    },
+    {
+      "name": "Cost Box",
+      "kind": "summary",
+      "description": "Shop's Sample and Actual totals, kept in separate boxes.",
+      "html": "<div class=\"ds-costbox\"><small>SAMPLE</small><strong>$44.56</strong></div><div class=\"ds-costbox is-actual\"><small>ACTUAL</small><strong>Not entered</strong></div>",
+      "css": ".ds-costbox{display:inline-flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:#F4F1EA;color:#1B1A17;min-width:140px;} .ds-costbox.is-actual{background:transparent;border:2px solid #1B1A17;} .ds-costbox small{font-weight:800;letter-spacing:1.2px;font-size:12px;color:#55514A;} .ds-costbox.is-actual small{color:#1B1A17;} .ds-costbox strong{font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:900;font-size:28px;}",
+      "refersTo": "cost-box"
+    },
+    {
+      "name": "Shop Row",
+      "kind": "list-item",
+      "description": "One package line sized for one thumb in an aisle.",
+      "html": "<div class=\"ds-row\"><span class=\"qty\">3×</span><span class=\"name\">Bell peppers<small>1 pepper</small></span><span class=\"check\"></span></div>",
+      "css": ".ds-row{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 14px;background:#F4F1EA;border-radius:22px;} .ds-row .qty{width:48px;height:48px;border-radius:50%;background:#FFFDF8;display:grid;place-items:center;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:900;font-size:20px;color:#1B1A17;} .ds-row .name{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:20px;color:#1B1A17;display:flex;flex-direction:column;} .ds-row small{font-weight:400;font-size:15px;color:#55514A;} .ds-row .check{margin-left:auto;width:30px;height:30px;border-radius:50%;border:2.5px solid #75706A;}",
+      "refersTo": "shop-row"
+    },
+    {
+      "name": "Undo Bar",
+      "kind": "feedback",
+      "description": "Ink pill after Generate or Swap with one Undo.",
+      "html": "<div class=\"ds-undo\"><span>Swapped egg fried rice</span><button>Undo</button></div>",
+      "css": ".ds-undo{display:flex;align-items:center;gap:12px;padding:6px 16px;border-radius:999px;background:#1B1A17;color:#FFFDF8;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:15px;} .ds-undo button{margin-left:auto;min-height:44px;min-width:56px;background:none;border:0;color:#FFFDF8;text-decoration:underline;font-weight:700;font-size:15px;} .ds-undo button:focus-visible{outline:2px solid #FFFDF8;outline-offset:2px;}",
+      "refersTo": "undo-bar"
+    },
+    {
+      "name": "Step Panel",
+      "kind": "card",
+      "description": "One cooking step at a time on a pale saffron card (a plain dark card in dark mode).",
+      "html": "<section class=\"ds-step\"><small>STEP 2 OF 3</small><p>Toss the chicken and vegetables with oil and taco seasoning on a sheet pan.</p><div><button>Back</button><button class=\"next\">Next step</button></div></section>",
+      "css": ".ds-step{border-radius:28px;background:#FFF3CC;color:#1B1A17;padding:18px;display:flex;flex-direction:column;gap:16px;} .ds-step small{font-weight:800;letter-spacing:1.2px;font-size:12px;color:#5A4A1E;} .ds-step p{margin:0;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:600;font-size:22px;line-height:28px;} .ds-step div{display:flex;gap:10px;} .ds-step button{flex:1;min-height:60px;border-radius:999px;border:0;background:#F2E3B4;color:#1B1A17;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:700;font-size:17px;} .ds-step button.next{background:#1B1A17;color:#FFFFFF;}",
+      "refersTo": "step-panel"
+    },
+    {
+      "name": "Gather Tile",
+      "kind": "list-item",
+      "description": "An ingredient to gather, amount first, tinted with the dinner's color.",
+      "html": "<div class=\"ds-gather\"><b>340 g</b><span>Frozen chicken breasts</span></div>",
+      "css": ".ds-gather{display:inline-flex;flex-direction:column;gap:2px;padding:12px;min-height:64px;min-width:150px;border-radius:16px;background:rgba(249,215,126,.55);color:#1B1A17;} .ds-gather b{font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-weight:800;font-size:17px;} .ds-gather span{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;color:#55514A;}",
+      "refersTo": "gather-tile"
+    },
+    {
+      "name": "Caution Note",
+      "kind": "feedback",
+      "description": "Something the shopper must act on after a Walmart send.",
+      "html": "<p class=\"ds-caution\">The Walmart app didn’t open, so nothing was added. Install it, or use your browser signed in to Walmart.</p>",
+      "css": ".ds-caution{font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0;padding:12px 14px;border-radius:18px;background:#FFF3D6;color:#8A5100;font-size:13px;line-height:18px;}",
+      "refersTo": "caution-note"
+    }
+  ],
+  "narrative": {
+    "northStar": "Three places in a kitchen week",
+    "overview": "Plan on the couch, Shop in an aisle, Cook at the counter: three modes over one week, in warm paper with ink actions, a saffron highlight, heavy rounded numerals and a color block per dinner.",
+    "keyCharacteristics": [
+      "Rounded black numerals carry the hierarchy.",
+      "Ink for everything tappable and selected; saffron highlights but never signals.",
+      "A color block per dinner, used for that dinner only.",
+      "A saffron cost card and a saffron cooking card (dark in dark mode).",
+      "Sample and actual costs never share a number or a box.",
+      "Plain words and labeled icons so the app works for any age."
+    ],
+    "rules": [
+      {
+        "name": "The Numeral Rule",
+        "body": "Numbers that answer the screen's question are its biggest element, in SF Pro Rounded black with tabular digits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sample Rule",
+        "body": "Every invented price says Sample or at sample prices; Actual is only what the shopper entered from their cart.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Rule",
+        "body": "Every icon has a visible word beside it, and every warning carries a triangle icon and words, never color alone.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep Pick 5 new dinners as the first full-width action on Plan at every text size.",
+      "Do put a visible word beside every icon, and use the words people already say.",
+      "Do label every invented price Sample and keep Actual to the shopper's own cart.",
+      "Do use a dinner's color block for that dinner only, with ink text.",
+      "Do keep shop rows at least 68 points and cooking buttons 60.",
+      "Do ask before a second Walmart send in the same week."
+    ],
+    "donts": [
+      "Don't present a Walmart handoff as an order or a verified live price.",
+      "Don't add green, shadows or a colored edge stripe on cards.",
+      "Don't put more than one filled ink button in a region.",
+      "Don't let a kicker grow into a headline at large text sizes.",
+      "Don't give saffron a meaning, or use the dinner colors or red for actions."
+    ]
+  }
+}

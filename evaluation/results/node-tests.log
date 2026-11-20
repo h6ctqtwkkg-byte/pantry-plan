@@ -1,0 +1,1369 @@
+TAP version 13
+# Subtest: pass: one bounded call, validated draft, sanitized summary, gateway stopped
+ok 1 - pass: one bounded call, validated draft, sanitized summary, gateway stopped
+  ---
+  duration_ms: 24.442375
+  type: 'test'
+  ...
+# Subtest: missing or malformed key: nothing is sent
+ok 2 - missing or malformed key: nothing is sent
+  ---
+  duration_ms: 0.302125
+  type: 'test'
+  ...
+# Subtest: command line: missing key from another folder exits 2 without a request
+ok 3 - command line: missing key from another folder exits 2 without a request
+  ---
+  duration_ms: 41.011333
+  type: 'test'
+  ...
+# Subtest: provider errors are sanitized, with no retry
+ok 4 - provider errors are sanitized, with no retry
+  ---
+  duration_ms: 13.188584
+  type: 'test'
+  ...
+# Subtest: bad model output fails validation without being shown
+ok 5 - bad model output fails validation without being shown
+  ---
+  duration_ms: 10.094708
+  type: 'test'
+  ...
+# Subtest: an oversized reply stays bounded: the response is not cloned or read in parallel
+ok 6 - an oversized reply stays bounded: the response is not cloned or read in parallel
+  ---
+  duration_ms: 1.437542
+  type: 'test'
+  ...
+# Subtest: time limit cancels the provider call and stops the gateway
+ok 7 - time limit cancels the provider call and stops the gateway
+  ---
+  duration_ms: 1003.898
+  type: 'test'
+  ...
+# Subtest: the outer deadline also ends the check
+ok 8 - the outer deadline also ends the check
+  ---
+  duration_ms: 102.869708
+  type: 'test'
+  ...
+# Subtest: store quote: valid fixture quote -> confirmed
+ok 9 - store quote: valid fixture quote -> confirmed
+  ---
+  duration_ms: 0.796375
+  type: 'test'
+  ...
+# Subtest: store quote: no quote -> missing
+ok 10 - store quote: no quote -> missing
+  ---
+  duration_ms: 0.106458
+  type: 'test'
+  ...
+# Subtest: store quote: not an object -> invalid
+ok 11 - store quote: not an object -> invalid
+  ---
+  duration_ms: 0.03625
+  type: 'test'
+  ...
+# Subtest: store quote: unknown version -> invalid
+ok 12 - store quote: unknown version -> invalid
+  ---
+  duration_ms: 0.092125
+  type: 'test'
+  ...
+# Subtest: store quote: missing field -> invalid
+ok 13 - store quote: missing field -> invalid
+  ---
+  duration_ms: 0.174959
+  type: 'test'
+  ...
+# Subtest: store quote: extra field -> invalid
+ok 14 - store quote: extra field -> invalid
+  ---
+  duration_ms: 0.052792
+  type: 'test'
+  ...
+# Subtest: store quote: fractional price -> invalid
+ok 15 - store quote: fractional price -> invalid
+  ---
+  duration_ms: 0.13325
+  type: 'test'
+  ...
+# Subtest: store quote: price as text -> invalid
+ok 16 - store quote: price as text -> invalid
+  ---
+  duration_ms: 0.044833
+  type: 'test'
+  ...
+# Subtest: store quote: negative price -> invalid
+ok 17 - store quote: negative price -> invalid
+  ---
+  duration_ms: 0.232541
+  type: 'test'
+  ...
+# Subtest: store quote: fractional package -> invalid
+ok 18 - store quote: fractional package -> invalid
+  ---
+  duration_ms: 0.289709
+  type: 'test'
+  ...
+# Subtest: store quote: sample source is not a source -> invalid
+ok 19 - store quote: sample source is not a source -> invalid
+  ---
+  duration_ms: 0.070666
+  type: 'test'
+  ...
+# Subtest: store quote: demo source is not a source -> invalid
+ok 20 - store quote: demo source is not a source -> invalid
+  ---
+  duration_ms: 0.025667
+  type: 'test'
+  ...
+# Subtest: store quote: bad timestamp -> invalid
+ok 21 - store quote: bad timestamp -> invalid
+  ---
+  duration_ms: 0.041333
+  type: 'test'
+  ...
+# Subtest: store quote: offset timestamp -> invalid
+ok 22 - store quote: offset timestamp -> invalid
+  ---
+  duration_ms: 0.066
+  type: 'test'
+  ...
+# Subtest: store quote: fixed package without qty -> invalid
+ok 23 - store quote: fixed package without qty -> invalid
+  ---
+  duration_ms: 0.0315
+  type: 'test'
+  ...
+# Subtest: store quote: future fetch -> invalid
+ok 24 - store quote: future fetch -> invalid
+  ---
+  duration_ms: 0.028875
+  type: 'test'
+  ...
+# Subtest: store quote: observed after fetch -> invalid
+ok 25 - store quote: observed after fetch -> invalid
+  ---
+  duration_ms: 0.082042
+  type: 'test'
+  ...
+# Subtest: store quote: fixture not allowed -> untrusted
+ok 26 - store quote: fixture not allowed -> untrusted
+  ---
+  duration_ms: 0.037833
+  type: 'test'
+  ...
+# Subtest: store quote: claims live, provider unauthorized -> untrusted
+ok 27 - store quote: claims live, provider unauthorized -> untrusted
+  ---
+  duration_ms: 0.423042
+  type: 'test'
+  ...
+# Subtest: store quote: authorized provider -> confirmed
+ok 28 - store quote: authorized provider -> confirmed
+  ---
+  duration_ms: 0.08375
+  type: 'test'
+  ...
+# Subtest: store quote: wrong store id -> wrong_store
+ok 29 - store quote: wrong store id -> wrong_store
+  ---
+  duration_ms: 0.086167
+  type: 'test'
+  ...
+# Subtest: store quote: wrong zip -> wrong_store
+ok 30 - store quote: wrong zip -> wrong_store
+  ---
+  duration_ms: 0.033667
+  type: 'test'
+  ...
+# Subtest: store quote: wrong retailer -> wrong_store
+ok 31 - store quote: wrong retailer -> wrong_store
+  ---
+  duration_ms: 0.022708
+  type: 'test'
+  ...
+# Subtest: store quote: other ingredient -> mismatch
+ok 32 - store quote: other ingredient -> mismatch
+  ---
+  duration_ms: 0.019166
+  type: 'test'
+  ...
+# Subtest: store quote: unit mismatch -> mismatch
+ok 33 - store quote: unit mismatch -> mismatch
+  ---
+  duration_ms: 0.018125
+  type: 'test'
+  ...
+# Subtest: store quote: mapping not reviewed -> mismatch
+ok 34 - store quote: mapping not reviewed -> mismatch
+  ---
+  duration_ms: 0.023541
+  type: 'test'
+  ...
+# Subtest: store quote: variable weight -> unsupported_package
+ok 35 - store quote: variable weight -> unsupported_package
+  ---
+  duration_ms: 0.021333
+  type: 'test'
+  ...
+# Subtest: store quote: stale by age -> expired
+ok 36 - store quote: stale by age -> expired
+  ---
+  duration_ms: 0.019833
+  type: 'test'
+  ...
+# Subtest: store quote: old observation, fresh fetch -> expired
+ok 37 - store quote: old observation, fresh fetch -> expired
+  ---
+  duration_ms: 0.018042
+  type: 'test'
+  ...
+# Subtest: store quote: past expiry -> expired
+ok 38 - store quote: past expiry -> expired
+  ---
+  duration_ms: 0.018667
+  type: 'test'
+  ...
+# Subtest: store quote: no observed time uses fetch -> confirmed
+ok 39 - store quote: no observed time uses fetch -> confirmed
+  ---
+  duration_ms: 0.018042
+  type: 'test'
+  ...
+# Subtest: store quote: unavailable -> unavailable
+ok 40 - store quote: unavailable -> unavailable
+  ---
+  duration_ms: 0.017542
+  type: 'test'
+  ...
+# Subtest: store quote: availability unknown -> unknown_availability
+ok 41 - store quote: availability unknown -> unknown_availability
+  ---
+  duration_ms: 0.016834
+  type: 'test'
+  ...
+# Subtest: store quote: unknown price -> unknown_price
+ok 42 - store quote: unknown price -> unknown_price
+  ---
+  duration_ms: 0.016541
+  type: 'test'
+  ...
+# Subtest: store quote: over max quantity -> exceeds_max
+ok 43 - store quote: over max quantity -> exceeds_max
+  ---
+  duration_ms: 0.081667
+  type: 'test'
+  ...
+# Subtest: store quote: within max quantity -> confirmed
+ok 44 - store quote: within max quantity -> confirmed
+  ---
+  duration_ms: 0.023042
+  type: 'test'
+  ...
+# Subtest: store quote: no max quantity -> confirmed
+ok 45 - store quote: no max quantity -> confirmed
+  ---
+  duration_ms: 0.017125
+  type: 'test'
+  ...
+# Subtest: meal draft: valid selection -> ok
+ok 46 - meal draft: valid selection -> ok
+  ---
+  duration_ms: 0.870209
+  type: 'test'
+  ...
+# Subtest: meal draft: valid adaptation -> ok
+ok 47 - meal draft: valid adaptation -> ok
+  ---
+  duration_ms: 0.1515
+  type: 'test'
+  ...
+# Subtest: meal draft: raw JSON string -> ok
+ok 48 - meal draft: raw JSON string -> ok
+  ---
+  duration_ms: 0.047459
+  type: 'test'
+  ...
+# Subtest: meal draft: bad JSON -> invalid_json
+ok 49 - meal draft: bad JSON -> invalid_json
+  ---
+  duration_ms: 0.196667
+  type: 'test'
+  ...
+# Subtest: meal draft: markdown fenced JSON -> invalid_json
+ok 50 - meal draft: markdown fenced JSON -> invalid_json
+  ---
+  duration_ms: 0.033917
+  type: 'test'
+  ...
+# Subtest: meal draft: not an object -> invalid_schema
+ok 51 - meal draft: not an object -> invalid_schema
+  ---
+  duration_ms: 0.024541
+  type: 'test'
+  ...
+# Subtest: meal draft: missing version -> invalid_schema
+ok 52 - meal draft: missing version -> invalid_schema
+  ---
+  duration_ms: 0.027541
+  type: 'test'
+  ...
+# Subtest: meal draft: wrong version -> unsupported_version
+ok 53 - meal draft: wrong version -> unsupported_version
+  ---
+  duration_ms: 0.02725
+  type: 'test'
+  ...
+# Subtest: meal draft: extra key -> invalid_schema
+ok 54 - meal draft: extra key -> invalid_schema
+  ---
+  duration_ms: 0.064542
+  type: 'test'
+  ...
+# Subtest: meal draft: missing candidates -> invalid_schema
+ok 55 - meal draft: missing candidates -> invalid_schema
+  ---
+  duration_ms: 0.029417
+  type: 'test'
+  ...
+# Subtest: meal draft: no candidates -> no_candidates
+ok 56 - meal draft: no candidates -> no_candidates
+  ---
+  duration_ms: 0.040917
+  type: 'test'
+  ...
+# Subtest: meal draft: too many candidates -> too_many_candidates
+ok 57 - meal draft: too many candidates -> too_many_candidates
+  ---
+  duration_ms: 0.111125
+  type: 'test'
+  ...
+# Subtest: meal draft: price injected at top -> forbidden_field
+ok 58 - meal draft: price injected at top -> forbidden_field
+  ---
+  duration_ms: 0.035459
+  type: 'test'
+  ...
+# Subtest: meal draft: price injected in candidate -> forbidden_field
+ok 59 - meal draft: price injected in candidate -> forbidden_field
+  ---
+  duration_ms: 0.03075
+  type: 'test'
+  ...
+# Subtest: meal draft: sku injected in ingredient -> forbidden_field
+ok 60 - meal draft: sku injected in ingredient -> forbidden_field
+  ---
+  duration_ms: 0.030292
+  type: 'test'
+  ...
+# Subtest: meal draft: money in reason -> forbidden_field
+ok 61 - meal draft: money in reason -> forbidden_field
+  ---
+  duration_ms: 0.039708
+  type: 'test'
+  ...
+# Subtest: meal draft: cents in interpretation -> forbidden_field
+ok 62 - meal draft: cents in interpretation -> forbidden_field
+  ---
+  duration_ms: 0.02525
+  type: 'test'
+  ...
+# Subtest: meal draft: health claim -> forbidden_claim
+ok 63 - meal draft: health claim -> forbidden_claim
+  ---
+  duration_ms: 0.027417
+  type: 'test'
+  ...
+# Subtest: meal draft: allergen claim -> forbidden_claim
+ok 64 - meal draft: allergen claim -> forbidden_claim
+  ---
+  duration_ms: 0.030833
+  type: 'test'
+  ...
+# Subtest: meal draft: cheapest claim -> forbidden_claim
+ok 65 - meal draft: cheapest claim -> forbidden_claim
+  ---
+  duration_ms: 0.026042
+  type: 'test'
+  ...
+# Subtest: meal draft: empty reason -> invalid_schema
+ok 66 - meal draft: empty reason -> invalid_schema
+  ---
+  duration_ms: 0.028666
+  type: 'test'
+  ...
+# Subtest: meal draft: long reason -> invalid_schema
+ok 67 - meal draft: long reason -> invalid_schema
+  ---
+  duration_ms: 0.026833
+  type: 'test'
+  ...
+# Subtest: meal draft: control character -> invalid_schema
+ok 68 - meal draft: control character -> invalid_schema
+  ---
+  duration_ms: 0.027125
+  type: 'test'
+  ...
+# Subtest: meal draft: unknown recipe -> unknown_recipe
+ok 69 - meal draft: unknown recipe -> unknown_recipe
+  ---
+  duration_ms: 0.027209
+  type: 'test'
+  ...
+# Subtest: meal draft: duplicate recipe -> duplicate
+ok 70 - meal draft: duplicate recipe -> duplicate
+  ---
+  duration_ms: 0.035375
+  type: 'test'
+  ...
+# Subtest: meal draft: unknown exclusion -> unknown_ingredient
+ok 71 - meal draft: unknown exclusion -> unknown_ingredient
+  ---
+  duration_ms: 0.027875
+  type: 'test'
+  ...
+# Subtest: meal draft: unknown ingredient -> unknown_ingredient
+ok 72 - meal draft: unknown ingredient -> unknown_ingredient
+  ---
+  duration_ms: 0.031583
+  type: 'test'
+  ...
+# Subtest: meal draft: unit mismatch -> unit_mismatch
+ok 73 - meal draft: unit mismatch -> unit_mismatch
+  ---
+  duration_ms: 0.029917
+  type: 'test'
+  ...
+# Subtest: meal draft: fractional quantity -> bad_quantity
+ok 74 - meal draft: fractional quantity -> bad_quantity
+  ---
+  duration_ms: 0.031292
+  type: 'test'
+  ...
+# Subtest: meal draft: zero quantity -> bad_quantity
+ok 75 - meal draft: zero quantity -> bad_quantity
+  ---
+  duration_ms: 0.030125
+  type: 'test'
+  ...
+# Subtest: meal draft: huge quantity -> bad_quantity
+ok 76 - meal draft: huge quantity -> bad_quantity
+  ---
+  duration_ms: 0.028375
+  type: 'test'
+  ...
+# Subtest: meal draft: zero servings -> bad_servings
+ok 77 - meal draft: zero servings -> bad_servings
+  ---
+  duration_ms: 0.029834
+  type: 'test'
+  ...
+# Subtest: meal draft: too many servings -> bad_servings
+ok 78 - meal draft: too many servings -> bad_servings
+  ---
+  duration_ms: 0.028417
+  type: 'test'
+  ...
+# Subtest: meal draft: empty adaptation -> invalid_schema
+ok 79 - meal draft: empty adaptation -> invalid_schema
+  ---
+  duration_ms: 0.029083
+  type: 'test'
+  ...
+# Subtest: meal draft: duplicate ingredient -> duplicate
+ok 80 - meal draft: duplicate ingredient -> duplicate
+  ---
+  duration_ms: 0.033708
+  type: 'test'
+  ...
+# Subtest: meal draft: selection uses user's exclusion -> excluded_ingredient
+ok 81 - meal draft: selection uses user's exclusion -> excluded_ingredient
+  ---
+  duration_ms: 0.074209
+  type: 'test'
+  ...
+# Subtest: meal draft: adaptation removes the exclusion -> ok
+ok 82 - meal draft: adaptation removes the exclusion -> ok
+  ---
+  duration_ms: 0.031875
+  type: 'test'
+  ...
+# Subtest: meal draft: draft's own exclusion is enforced -> excluded_ingredient
+ok 83 - meal draft: draft's own exclusion is enforced -> excluded_ingredient
+  ---
+  duration_ms: 0.031625
+  type: 'test'
+  ...
+# Subtest: the candidate bound keeps the 7-dinner search small
+ok 84 - the candidate bound keeps the 7-dinner search small
+  ---
+  duration_ms: 0.044708
+  type: 'test'
+  ...
+# Subtest: the sample catalog fits the gateway request limits
+ok 85 - the sample catalog fits the gateway request limits
+  ---
+  duration_ms: 0.440417
+  type: 'test'
+  ...
+# Subtest: validateMealDraft refuses an ambiguous context with duplicate ids
+ok 86 - validateMealDraft refuses an ambiguous context with duplicate ids
+  ---
+  duration_ms: 0.082042
+  type: 'test'
+  ...
+# Subtest: agreed acceptance cases
+    # Subtest: 1. 600 g from 454 g packs at $4.99: buy 2, pay $9.98, retain 308 g
+    ok 1 - 1. 600 g from 454 g packs at $4.99: buy 2, pay $9.98, retain 308 g
+      ---
+      duration_ms: 0.7575
+      type: 'test'
+      ...
+    # Subtest: 2. need 14 eggs, own 12, dozen at $2.49: buy 1 pack, retain 10 purchased eggs
+    ok 2 - 2. need 14 eggs, own 12, dozen at $2.49: buy 1 pack, retain 10 purchased eggs
+      ---
+      duration_ms: 0.186208
+      type: 'test'
+      ...
+    # Subtest: 3. two recipes each use 200 g cheese, 454 g packs: aggregate first, buy 1 pack
+    ok 3 - 3. two recipes each use 200 g cheese, 454 g packs: aggregate first, buy 1 pack
+      ---
+      duration_ms: 0.083792
+      type: 'test'
+      ...
+    # Subtest: 4. $42.82 basket vs $40.00 budget: $2.82 over, no meals dropped
+    ok 4 - 4. $42.82 basket vs $40.00 budget: $2.82 over, no meals dropped
+      ---
+      duration_ms: 5.232708
+      type: 'test'
+      ...
+    # Subtest: 5a. missing price with known subtotal under budget: status unknown, never counted as $0
+    ok 5 - 5a. missing price with known subtotal under budget: status unknown, never counted as $0
+      ---
+      duration_ms: 0.130625
+      type: 'test'
+      ...
+    # Subtest: 5b. missing price but known subtotal already over budget: over by at least the known amount
+    ok 6 - 5b. missing price but known subtotal already over budget: over by at least the known amount
+      ---
+      duration_ms: 0.069958
+      type: 'test'
+      ...
+    # Subtest: 5c. known subtotal exactly equal to budget with a missing price is still unknown
+    ok 7 - 5c. known subtotal exactly equal to budget with a missing price is still unknown
+      ---
+      duration_ms: 0.065125
+      type: 'test'
+      ...
+    # Subtest: 5d. missing price on an item fully covered by pantry does not block the verdict
+    ok 8 - 5d. missing price on an item fully covered by pantry does not block the verdict
+      ---
+      duration_ms: 0.133417
+      type: 'test'
+      ...
+    # Subtest: 6. swap then undo restores identical quantities, lines and cents
+    ok 9 - 6. swap then undo restores identical quantities, lines and cents
+      ---
+      duration_ms: 0.355959
+      type: 'test'
+      ...
+    # Subtest: 7. coverage counts against the selected goal only; partial plans are reported as partial
+    ok 10 - 7. coverage counts against the selected goal only; partial plans are reported as partial
+      ---
+      duration_ms: 0.336083
+      type: 'test'
+      ...
+    # Subtest: 8. $4.29 pack, 10 of 16 used: $2.68 purchased cost used, $1.61 purchased value left
+    ok 11 - 8. $4.29 pack, 10 of 16 used: $2.68 purchased cost used, $1.61 purchased value left
+      ---
+      duration_ms: 0.056
+      type: 'test'
+      ...
+    1..11
+ok 87 - agreed acceptance cases
+  ---
+  duration_ms: 8.5285
+  type: 'suite'
+  ...
+# Subtest: pantry and purchased-cost accounting
+    # Subtest: pantry stock is not double-used across recipes sharing an ingredient
+    ok 1 - pantry stock is not double-used across recipes sharing an ingredient
+      ---
+      duration_ms: 0.071833
+      type: 'test'
+      ...
+    # Subtest: pantry usage is quantities only and never valued in purchased cost used
+    ok 2 - pantry usage is quantities only and never valued in purchased cost used
+      ---
+      duration_ms: 0.061958
+      type: 'test'
+      ...
+    # Subtest: purchased cost used + purchased value left always equals the checkout subtotal
+    ok 3 - purchased cost used + purchased value left always equals the checkout subtotal
+      ---
+      duration_ms: 0.090459
+      type: 'test'
+      ...
+    # Subtest: half-cent rounding rounds half up and stays exact
+    ok 4 - half-cent rounding rounds half up and stays exact
+      ---
+      duration_ms: 0.034458
+      type: 'test'
+      ...
+    # Subtest: exact package fill leaves no purchased leftover
+    ok 5 - exact package fill leaves no purchased leftover
+      ---
+      duration_ms: 0.034
+      type: 'test'
+      ...
+    # Subtest: empty selection yields an empty, within-budget basket
+    ok 6 - empty selection yields an empty, within-budget basket
+      ---
+      duration_ms: 0.038417
+      type: 'test'
+      ...
+    1..6
+ok 88 - pantry and purchased-cost accounting
+  ---
+  duration_ms: 0.399042
+  type: 'suite'
+  ...
+# Subtest: input validation
+    # Subtest: rejects negative, fractional and non-finite pantry quantities
+    ok 1 - rejects negative, fractional and non-finite pantry quantities
+      ---
+      duration_ms: 0.248708
+      type: 'test'
+      ...
+    # Subtest: rejects invalid household, goal and budget values
+    ok 2 - rejects invalid household, goal and budget values
+      ---
+      duration_ms: 0.127875
+      type: 'test'
+      ...
+    # Subtest: rejects unknown and duplicate recipes
+    ok 3 - rejects unknown and duplicate recipes
+      ---
+      duration_ms: 0.047375
+      type: 'test'
+      ...
+    # Subtest: rejects malformed catalogs: zero/fractional/negative package sizes, bad prices, bad units
+    ok 4 - rejects malformed catalogs: zero/fractional/negative package sizes, bad prices, bad units
+      ---
+      duration_ms: 0.259958
+      type: 'test'
+      ...
+    # Subtest: parseMoneyToCents is exact and strict
+    ok 5 - parseMoneyToCents is exact and strict
+      ---
+      duration_ms: 0.219334
+      type: 'test'
+      ...
+    # Subtest: parseWholeQuantity rejects decimals instead of truncating
+    ok 6 - parseWholeQuantity rejects decimals instead of truncating
+      ---
+      duration_ms: 0.144333
+      type: 'test'
+      ...
+    # Subtest: formatCents
+    ok 7 - formatCents
+      ---
+      duration_ms: 0.033583
+      type: 'test'
+      ...
+    # Subtest: swapMeal rejects invalid swaps
+    ok 8 - swapMeal rejects invalid swaps
+      ---
+      duration_ms: 0.058833
+      type: 'test'
+      ...
+    1..8
+ok 89 - input validation
+  ---
+  duration_ms: 1.219834
+  type: 'suite'
+  ...
+# Subtest: hosted path: sends a bounded server-chosen request and returns a validated draft
+ok 90 - hosted path: sends a bounded server-chosen request and returns a validated draft
+  ---
+  duration_ms: 19.854
+  type: 'test'
+  ...
+# Subtest: local adapter: same boundary through an OpenAI-compatible endpoint
+ok 91 - local adapter: same boundary through an OpenAI-compatible endpoint
+  ---
+  duration_ms: 5.545833
+  type: 'test'
+  ...
+# Subtest: unconfigured: says so and never returns canned AI text
+ok 92 - unconfigured: says so and never returns canned AI text
+  ---
+  duration_ms: 4.54075
+  type: 'test'
+  ...
+# Subtest: config fails closed: model allowlist, key, and endpoint allowlist
+ok 93 - config fails closed: model allowlist, key, and endpoint allowlist
+  ---
+  duration_ms: 0.406125
+  type: 'test'
+  ...
+# Subtest: public bind fails closed until per-user authentication exists
+ok 94 - public bind fails closed until per-user authentication exists
+  ---
+  duration_ms: 0.188792
+  type: 'test'
+  ...
+# Subtest: an authenticator hook is enforced when supplied
+ok 95 - an authenticator hook is enforced when supplied
+  ---
+  duration_ms: 3.340625
+  type: 'test'
+  ...
+# Subtest: the client cannot choose a model, URL or provider
+ok 96 - the client cannot choose a model, URL or provider
+  ---
+  duration_ms: 5.17725
+  type: 'test'
+  ...
+# Subtest: a foreign Host header is refused (DNS rebinding)
+ok 97 - a foreign Host header is refused (DNS rebinding)
+  ---
+  duration_ms: 2.339667
+  type: 'test'
+  ...
+# Subtest: request limits: oversized body, bad JSON, wrong type, browser origin, unknown route
+ok 98 - request limits: oversized body, bad JSON, wrong type, browser origin, unknown route
+  ---
+  duration_ms: 4.79725
+  type: 'test'
+  ...
+# Subtest: model output is validated: bad JSON, unknown recipe, injected price and claims are rejected
+ok 99 - model output is validated: bad JSON, unknown recipe, injected price and claims are rejected
+  ---
+  duration_ms: 5.996833
+  type: 'test'
+  ...
+# Subtest: provider failures map to stable codes without leaking provider bodies
+ok 100 - provider failures map to stable codes without leaking provider bodies
+  ---
+  duration_ms: 8.578125
+  type: 'test'
+  ...
+# Subtest: an oversized provider response is rejected, not truncated
+ok 101 - an oversized provider response is rejected, not truncated
+  ---
+  duration_ms: 1.052917
+  type: 'test'
+  ...
+# Subtest: provider timeout cancels the upstream call
+ok 102 - provider timeout cancels the upstream call
+  ---
+  duration_ms: 1003.552291
+  type: 'test'
+  ...
+# Subtest: a client disconnect cancels the upstream call and frees the slot
+ok 103 - a client disconnect cancels the upstream call and frees the slot
+  ---
+  duration_ms: 13.103542
+  type: 'test'
+  ...
+# Subtest: concurrency is bounded
+ok 104 - concurrency is bounded
+  ---
+  duration_ms: 1003.518833
+  type: 'test'
+  ...
+# Subtest: per-minute and daily caps stop provider calls, with an injected clock
+ok 105 - per-minute and daily caps stop provider calls, with an injected clock
+  ---
+  duration_ms: 8.924792
+  type: 'test'
+  ...
+# Subtest: limiter releases are idempotent
+ok 106 - limiter releases are idempotent
+  ---
+  duration_ms: 0.138459
+  type: 'test'
+  ...
+# Subtest: personal requests are not cached or logged, and the key never leaves the provider header
+ok 107 - personal requests are not cached or logged, and the key never leaves the provider header
+  ---
+  duration_ms: 3.273542
+  type: 'test'
+  ...
+# Subtest: ambiguous or misnamed request contexts are rejected before any provider call
+ok 108 - ambiguous or misnamed request contexts are rejected before any provider call
+  ---
+  duration_ms: 5.869416
+  type: 'test'
+  ...
+# Subtest: hosted provider never follows a redirect, so the key cannot be forwarded
+ok 109 - hosted provider never follows a redirect, so the key cannot be forwarded
+  ---
+  duration_ms: 2.452708
+  type: 'test'
+  ...
+# Subtest: the 12 fictional scenarios exercise automation without claiming real AI or meal quality
+ok 110 - the 12 fictional scenarios exercise automation without claiming real AI or meal quality
+  ---
+  duration_ms: 12.474917
+  type: 'test'
+  ...
+# Subtest: a schema-valid reply that ignores a plain-text egg exclusion fails the preference check
+ok 111 - a schema-valid reply that ignores a plain-text egg exclusion fails the preference check
+  ---
+  duration_ms: 1.07575
+  type: 'test'
+  ...
+# Subtest: structured exclusions reject the whole draft before planning
+ok 112 - structured exclusions reject the whole draft before planning
+  ---
+  duration_ms: 0.73075
+  type: 'test'
+  ...
+# Subtest: an egg-free selection still must record the exclusion interpreted from the request
+ok 113 - an egg-free selection still must record the exclusion interpreted from the request
+  ---
+  duration_ms: 0.6235
+  type: 'test'
+  ...
+# Subtest: a complete week made from one suggestion fails an explicit variety request
+ok 114 - a complete week made from one suggestion fails an explicit variety request
+  ---
+  duration_ms: 0.830708
+  type: 'test'
+  ...
+# Subtest: unknown chili seasoning prevents budget confirmation while all requested dinners remain
+ok 115 - unknown chili seasoning prevents budget confirmation while all requested dinners remain
+  ---
+  duration_ms: 0.982125
+  type: 'test'
+  ...
+# Subtest: an impossible zero-dollar budget is reported over budget, with full coverage
+ok 116 - an impossible zero-dollar budget is reported over budget, with full coverage
+  ---
+  duration_ms: 0.675917
+  type: 'test'
+  ...
+# Subtest: fabricated model prices are rejected without echoing their contents
+ok 117 - fabricated model prices are rejected without echoing their contents
+  ---
+  duration_ms: 0.77925
+  type: 'test'
+  ...
+# Subtest: adapted quantities are actually priced and pantry is subtracted once across repeated dinners
+ok 118 - adapted quantities are actually priced and pantry is subtracted once across repeated dinners
+  ---
+  duration_ms: 1.317209
+  type: 'test'
+  ...
+# Subtest: stored pantry, timing and unavailable salmon remain explicit capability gaps
+ok 119 - stored pantry, timing and unavailable salmon remain explicit capability gaps
+  ---
+  duration_ms: 4.123375
+  type: 'test'
+  ...
+# Subtest: self-reported model provenance and a legal but implausible amount cannot establish meal quality
+ok 120 - self-reported model provenance and a legal but implausible amount cannot establish meal quality
+  ---
+  duration_ms: 0.612625
+  type: 'test'
+  ...
+# Subtest: missing and duplicate responses cannot look like a complete passing run
+ok 121 - missing and duplicate responses cannot look like a complete passing run
+  ---
+  duration_ms: 4.286083
+  type: 'test'
+  ...
+# Subtest: reports never echo arbitrary model reasoning and the evaluator makes no fetch calls
+ok 122 - reports never echo arbitrary model reasoning and the evaluator makes no fetch calls
+  ---
+  duration_ms: 0.45275
+  type: 'test'
+  ...
+# Subtest: CLI exposes safe requests, distinct failure exits and bounded file reading
+ok 123 - CLI exposes safe requests, distinct failure exits and bounded file reading
+  ---
+  duration_ms: 5.027166
+  type: 'test'
+  ...
+# Subtest: CLI executable works from another directory and rejects invalid drafts with exit 1
+ok 124 - CLI executable works from another directory and rejects invalid drafts with exit 1
+  ---
+  duration_ms: 81.730958
+  type: 'test'
+  ...
+# Subtest: planner vs independent brute-force oracle
+    # Subtest: 300 seeded random scenarios agree on status, multiset, cost and variety
+    ok 1 - 300 seeded random scenarios agree on status, multiset, cost and variety
+      ---
+      duration_ms: 46.64725
+      type: 'test'
+      ...
+    # Subtest: evaluates every multiset: 7 recipes x 7 dinners = 1716
+    ok 2 - evaluates every multiset: 7 recipes x 7 dinners = 1716
+      ---
+      duration_ms: 22.41375
+      type: 'test'
+      ...
+    1..2
+ok 125 - planner vs independent brute-force oracle
+  ---
+  duration_ms: 69.442459
+  type: 'suite'
+  ...
+# Subtest: planner rules
+    # Subtest: within budget prefers variety over a cheaper repeated plan
+    ok 1 - within budget prefers variety over a cheaper repeated plan
+      ---
+      duration_ms: 0.323208
+      type: 'test'
+      ...
+    # Subtest: repeats are used when they are the only way to fit the budget
+    ok 2 - repeats are used when they are the only way to fit the budget
+      ---
+      duration_ms: 0.154458
+      type: 'test'
+      ...
+    # Subtest: shared packages across repeats are aggregated (one pack covers two dinners)
+    ok 3 - shared packages across repeats are aggregated (one pack covers two dinners)
+      ---
+      duration_ms: 0.090083
+      type: 'test'
+      ...
+    # Subtest: nothing affordable: cheapest complete plan with exact overrun, no dinners dropped
+    ok 4 - nothing affordable: cheapest complete plan with exact overrun, no dinners dropped
+      ---
+      duration_ms: 0.073708
+      type: 'test'
+      ...
+    # Subtest: unknown prices are never treated as $0: a priced plan beats a "free-looking" unpriced one
+    ok 5 - unknown prices are never treated as $0: a priced plan beats a "free-looking" unpriced one
+      ---
+      duration_ms: 0.117708
+      type: 'test'
+      ...
+    # Subtest: no fully priced plan: status unknown with the missing items named
+    ok 6 - no fully priced plan: status unknown with the missing items named
+      ---
+      duration_ms: 0.18625
+      type: 'test'
+      ...
+    # Subtest: pantry can make an unpriced item irrelevant
+    ok 7 - pantry can make an unpriced item irrelevant
+      ---
+      duration_ms: 0.128583
+      type: 'test'
+      ...
+    # Subtest: excluded recipes are never chosen; empty allowed set reports no_recipes
+    ok 8 - excluded recipes are never chosen; empty allowed set reports no_recipes
+      ---
+      duration_ms: 0.32
+      type: 'test'
+      ...
+    # Subtest: rejects out-of-range inputs
+    ok 9 - rejects out-of-range inputs
+      ---
+      duration_ms: 0.111208
+      type: 'test'
+      ...
+    # Subtest: deterministic: same inputs give the same plan
+    ok 10 - deterministic: same inputs give the same plan
+      ---
+      duration_ms: 6.142084
+      type: 'test'
+      ...
+    1..10
+ok 126 - planner rules
+  ---
+  duration_ms: 7.95075
+  type: 'suite'
+  ...
+# Subtest: scaling and slot adapter
+    # Subtest: scaleQty rounds base units and counts up, exact integer math
+    ok 1 - scaleQty rounds base units and counts up, exact integer math
+      ---
+      duration_ms: 0.054792
+      type: 'test'
+      ...
+    # Subtest: repeated recipes become unique slot records and aggregate
+    ok 2 - repeated recipes become unique slot records and aggregate
+      ---
+      duration_ms: 0.063334
+      type: 'test'
+      ...
+    # Subtest: orderSlots spreads repeats; swapSlot allows repeats and rejects no-ops
+    ok 3 - orderSlots spreads repeats; swapSlot allows repeats and rejects no-ops
+      ---
+      duration_ms: 0.135458
+      type: 'test'
+      ...
+    1..3
+ok 127 - scaling and slot adapter
+  ---
+  duration_ms: 0.299333
+  type: 'suite'
+  ...
+# Subtest: price modes
+    # Subtest: recorded mode starts fully unknown and never falls back to demo prices
+    ok 1 - recorded mode starts fully unknown and never falls back to demo prices
+      ---
+      duration_ms: 0.975583
+      type: 'test'
+      ...
+    # Subtest: a recorded price needs package size and date; otherwise it stays unknown
+    ok 2 - a recorded price needs package size and date; otherwise it stays unknown
+      ---
+      duration_ms: 3.273792
+      type: 'test'
+      ...
+    # Subtest: demo mode keeps fictional sample prices
+    ok 3 - demo mode keeps fictional sample prices
+      ---
+      duration_ms: 0.052583
+      type: 'test'
+      ...
+    1..3
+ok 128 - price modes
+  ---
+  duration_ms: 4.35225
+  type: 'suite'
+  ...
+# Subtest: QA-002 (2): checklist identity
+    # Subtest: changing a recorded package size with packages still 1 changes the key
+    ok 1 - changing a recorded package size with packages still 1 changes the key
+      ---
+      duration_ms: 9.010834
+      type: 'test'
+      ...
+    # Subtest: demo and recorded items never share a key
+    ok 2 - demo and recorded items never share a key
+      ---
+      duration_ms: 0.45575
+      type: 'test'
+      ...
+    # Subtest: unknown package sizes key on the quantity still needed
+    ok 3 - unknown package sizes key on the quantity still needed
+      ---
+      duration_ms: 0.1295
+      type: 'test'
+      ...
+    1..3
+ok 129 - QA-002 (2): checklist identity
+  ---
+  duration_ms: 10.036
+  type: 'suite'
+  ...
+# Subtest: QA-002 (4): saved weeks must be semantically consistent
+    # Subtest: valid demo and recorded weeks pass
+    ok 1 - valid demo and recorded weeks pass
+      ---
+      duration_ms: 2.5385
+      type: 'test'
+      ...
+    # Subtest: recorded week containing demo-sourced products is rejected
+    ok 2 - recorded week containing demo-sourced products is rejected
+      ---
+      duration_ms: 0.468542
+      type: 'test'
+      ...
+    # Subtest: demo week containing recorded products is rejected
+    ok 3 - demo week containing recorded products is rejected
+      ---
+      duration_ms: 0.223416
+      type: 'test'
+      ...
+    # Subtest: recorded known price without a date is rejected
+    ok 4 - recorded known price without a date is rejected
+      ---
+      duration_ms: 0.257375
+      type: 'test'
+      ...
+    # Subtest: recorded known price with packageKnown false is rejected
+    ok 5 - recorded known price with packageKnown false is rejected
+      ---
+      duration_ms: 0.33925
+      type: 'test'
+      ...
+    # Subtest: recorded price dated in the future is rejected
+    ok 6 - recorded price dated in the future is rejected
+      ---
+      duration_ms: 0.338
+      type: 'test'
+      ...
+    # Subtest: unpriced item with an observation date, or unknown package not stored as 1, is rejected
+    ok 7 - unpriced item with an observation date, or unknown package not stored as 1, is rejected
+      ---
+      duration_ms: 0.296875
+      type: 'test'
+      ...
+    # Subtest: demo product with an observation date is rejected
+    ok 8 - demo product with an observation date is rejected
+      ---
+      duration_ms: 0.508667
+      type: 'test'
+      ...
+    # Subtest: recipe servings unrelated to the household are rejected
+    ok 9 - recipe servings unrelated to the household are rejected
+      ---
+      duration_ms: 0.263
+      type: 'test'
+      ...
+    # Subtest: dinner numbers must be sequential and unique
+    ok 10 - dinner numbers must be sequential and unique
+      ---
+      duration_ms: 0.122708
+      type: 'test'
+      ...
+    # Subtest: recipeIds must match the expanded recipes one-to-one, in order
+    ok 11 - recipeIds must match the expanded recipes one-to-one, in order
+      ---
+      duration_ms: 0.390541
+      type: 'test'
+      ...
+    # Subtest: a backup carrying any of these is rejected as a whole
+    ok 12 - a backup carrying any of these is rejected as a whole
+      ---
+      duration_ms: 0.546375
+      type: 'test'
+      ...
+    1..12
+ok 130 - QA-002 (4): saved weeks must be semantically consistent
+  ---
+  duration_ms: 6.577
+  type: 'suite'
+  ...
+# Subtest: QA-002 (4): future-dated current prices on restore
+    # Subtest: rejected by default using local today
+    ok 1 - rejected by default using local today
+      ---
+      duration_ms: 0.1665
+      type: 'test'
+      ...
+    # Subtest: today itself is allowed; an explicit today can be injected
+    ok 2 - today itself is allowed; an explicit today can be injected
+      ---
+      duration_ms: 0.093166
+      type: 'test'
+      ...
+    # Subtest: localTodayISO uses local calendar fields
+    ok 3 - localTodayISO uses local calendar fields
+      ---
+      duration_ms: 0.030917
+      type: 'test'
+      ...
+    1..3
+ok 131 - QA-002 (4): future-dated current prices on restore
+  ---
+  duration_ms: 0.347583
+  type: 'suite'
+  ...
+# Subtest: QA-002 (5): fresh start has an empty pantry
+    # Subtest: defaultData and a fresh load start with nothing in the pantry
+    ok 1 - defaultData and a fresh load start with nothing in the pantry
+      ---
+      duration_ms: 0.33475
+      type: 'test'
+      ...
+    1..1
+ok 132 - QA-002 (5): fresh start has an empty pantry
+  ---
+  duration_ms: 0.363167
+  type: 'suite'
+  ...
+# Subtest: sample catalog is valid and flagged as fictional/unvalidated
+ok 133 - sample catalog is valid and flagged as fictional/unvalidated
+  ---
+  duration_ms: 0.531958
+  type: 'test'
+  ...
+# Subtest: sample catalog includes an intentional missing price and no nutrition values
+ok 134 - sample catalog includes an intentional missing price and no nutrition values
+  ---
+  duration_ms: 0.666542
+  type: 'test'
+  ...
+# Subtest: every sample recipe computes, and totals reconcile, with the default pantry
+ok 135 - every sample recipe computes, and totals reconcile, with the default pantry
+  ---
+  duration_ms: 5.482875
+  type: 'test'
+  ...
+# Subtest: persistence
+    # Subtest: fresh storage returns defaults (demo mode, no plan)
+    ok 1 - fresh storage returns defaults (demo mode, no plan)
+      ---
+      duration_ms: 0.665875
+      type: 'test'
+      ...
+    # Subtest: round-trips through storage
+    ok 2 - round-trips through storage
+      ---
+      duration_ms: 6.567375
+      type: 'test'
+      ...
+    # Subtest: corrupt JSON recovers to defaults and keeps a copy of the unreadable text
+    ok 3 - corrupt JSON recovers to defaults and keeps a copy of the unreadable text
+      ---
+      duration_ms: 0.090458
+      type: 'test'
+      ...
+    # Subtest: structurally invalid saved data recovers instead of crashing
+    ok 4 - structurally invalid saved data recovers instead of crashing
+      ---
+      duration_ms: 0.109084
+      type: 'test'
+      ...
+    # Subtest: storage that throws (private mode) still yields usable defaults
+    ok 5 - storage that throws (private mode) still yields usable defaults
+      ---
+      duration_ms: 0.636875
+      type: 'test'
+      ...
+    1..5
+ok 136 - persistence
+  ---
+  duration_ms: 8.504334
+  type: 'suite'
+  ...
+# Subtest: backup import
+    # Subtest: export -> import round trip
+    ok 1 - export -> import round trip
+      ---
+      duration_ms: 0.50075
+      type: 'test'
+      ...
+    # Subtest: rejects invalid backups atomically with a ValidationError
+    ok 2 - rejects invalid backups atomically with a ValidationError
+      ---
+      duration_ms: 0.957667
+      type: 'test'
+      ...
+    # Subtest: a script-like week name is kept as plain text (rendering escapes it)
+    ok 3 - a script-like week name is kept as plain text (rendering escapes it)
+      ---
+      duration_ms: 0.332458
+      type: 'test'
+      ...
+    1..3
+ok 137 - backup import
+  ---
+  duration_ms: 1.911083
+  type: 'suite'
+  ...
+# Subtest: saved weeks
+    # Subtest: a saved week reproduces the basket it was saved from
+    ok 1 - a saved week reproduces the basket it was saved from
+      ---
+      duration_ms: 0.611208
+      type: 'test'
+      ...
+    # Subtest: snapshots are isolated from later price, pantry and check changes
+    ok 2 - snapshots are isolated from later price, pantry and check changes
+      ---
+      duration_ms: 3.54275
+      type: 'test'
+      ...
+    # Subtest: startNewWeek clears plan and checks but keeps pantry, prices and weeks
+    ok 3 - startNewWeek clears plan and checks but keeps pantry, prices and weeks
+      ---
+      duration_ms: 0.171417
+      type: 'test'
+      ...
+    # Subtest: addWeek prepends and enforces a cap
+    ok 4 - addWeek prepends and enforces a cap
+      ---
+      duration_ms: 5.59575
+      type: 'test'
+      ...
+    1..4
+ok 138 - saved weeks
+  ---
+  duration_ms: 10.065125
+  type: 'suite'
+  ...
+# Subtest: price entries
+    # Subtest: validatePriceEntry rules
+    ok 1 - validatePriceEntry rules
+      ---
+      duration_ms: 0.267208
+      type: 'test'
+      ...
+    1..1
+ok 139 - price entries
+  ---
+  duration_ms: 0.309542
+  type: 'suite'
+  ...
+# Subtest: fixed trial settings match what was authorized
+ok 140 - fixed trial settings match what was authorized
+  ---
+  duration_ms: 0.701333
+  type: 'test'
+  ...
+# Subtest: missing or malformed key: nothing starts
+ok 141 - missing or malformed key: nothing starts
+  ---
+  duration_ms: 0.30575
+  type: 'test'
+  ...
+# Subtest: command line: missing key exits 2 from another folder
+ok 142 - command line: missing key exits 2 from another folder
+  ---
+  duration_ms: 43.962458
+  type: 'test'
+  ...
+# Subtest: environment overrides cannot change host, model or limits, and starting makes no AI call
+ok 143 - environment overrides cannot change host, model or limits, and starting makes no AI call
+  ---
+  duration_ms: 14.734458
+  type: 'test'
+  ...
+# Subtest: a port conflict refuses to start and never picks another port
+ok 144 - a port conflict refuses to start and never picks another port
+  ---
+  duration_ms: 1.415292
+  type: 'test'
+  ...
+# Subtest: a request is sent with the fixed bounds, and private text and the key stay out of the output
+ok 145 - a request is sent with the fixed bounds, and private text and the key stay out of the output
+  ---
+  duration_ms: 6.439583
+  type: 'test'
+  ...
+# Subtest: five calls in total, per-minute limit, and no reset when the UTC day changes
+ok 146 - five calls in total, per-minute limit, and no reset when the UTC day changes
+  ---
+  duration_ms: 12.630083
+  type: 'test'
+  ...
+# Subtest: stopping cancels active work, closes the port and ends promptly
+ok 147 - stopping cancels active work, closes the port and ends promptly
+  ---
+  duration_ms: 7.059125
+  type: 'test'
+  ...
+# Subtest: the time limit stops it by itself, with active work cancelled
+ok 148 - the time limit stops it by itself, with active work cancelled
+  ---
+  duration_ms: 152.418958
+  type: 'test'
+  ...
+# Subtest: signal handlers stop it and are removed afterward
+ok 149 - signal handlers stop it and are removed afterward
+  ---
+  duration_ms: 1.685917
+  type: 'test'
+  ...
+1..149
+# tests 209
+# suites 15
+# pass 209
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2159.528

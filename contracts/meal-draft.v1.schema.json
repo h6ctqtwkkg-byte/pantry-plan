@@ -1,0 +1,49 @@
+{
+  "$comment": "Structured-output shape for a model's meal draft. Numeric and length bounds are enforced by the validators (src/mealDraft.js, ios/PantryPlan/Core/MealDraft.swift), which run on every draft regardless of this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "interpretation", "excludedIngredientIds", "candidates"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "enum": [1] },
+    "interpretation": { "type": "string" },
+    "excludedIngredientIds": { "type": "array", "items": { "type": "string" } },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["recipeId", "reason", "adaptation"],
+        "properties": {
+          "recipeId": { "type": "string" },
+          "reason": { "type": "string" },
+          "adaptation": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["servings", "ingredients"],
+                "properties": {
+                  "servings": { "type": "integer" },
+                  "ingredients": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["ingredientId", "unit", "qty"],
+                      "properties": {
+                        "ingredientId": { "type": "string" },
+                        "unit": { "type": "string", "enum": ["g", "ml", "count"] },
+                        "qty": { "type": "integer" }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

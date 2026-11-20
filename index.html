@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#234d36">
+  <meta name="description" content="Plan this week's dinners around your budget and pantry, priced by whole packages.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pantry Plan">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Pantry Plan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#plan" aria-label="Pantry Plan home">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <span>Pantry Plan</span>
+      </a>
+      <nav class="tabs-desktop" aria-label="Main"></nav>
+      <a class="settings-link" href="#settings" id="settings-link">Settings</a>
+    </div>
+  </header>
+  <div id="banners" class="banners"></div>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabs-mobile" aria-label="Main"></nav>
+  <div id="live" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="wrap">Pantry Plan needs JavaScript.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

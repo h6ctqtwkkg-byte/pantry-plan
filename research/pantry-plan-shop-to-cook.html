@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping list to dinner · Pantry Plan prototype</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --desk: #eae5d9; --canvas: #faf8f2; --surface: #efebe1;
+    --ink: #1e2430; --muted: #53596a; --line: #d9d4c8; --edge: #817c70;
+    --accent: #283d63; --fill: #283d63; --soft: #e5eaf3;
+    --caution: #704500; --caution-bg: #fff3d6;
+    --paper-shadow: #382c1c24;
+    font: 100%/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --desk: #0f131d; --canvas: #141823; --surface: #252b39;
+      --ink: #f0edf0; --muted: #bec4d3; --line: #424a5a; --edge: #838b9b;
+      --accent: #adc5ff; --fill: #5775a5; --soft: #25334d;
+      --caution: #f2c35f; --caution-bg: #342810;
+      --paper-shadow: #0006;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--desk); color: var(--ink); }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: none; }
+  ::selection { background: var(--soft); color: var(--ink); }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { letter-spacing: -.026em; line-height: 1.13; }
+  .workspace {
+    display: grid; grid-template-columns: minmax(14rem, 18.25rem) minmax(0, 26rem);
+    gap: clamp(2rem, 6vw, 5rem); align-items: start; justify-content: center;
+    padding: clamp(1.5rem, 5vh, 3.5rem) 1.5rem;
+  }
+  .brief { padding-top: clamp(1rem, 8vh, 5rem); }
+  .brand { display: flex; align-items: center; gap: .625rem; font-weight: 700; margin-bottom: 1.375rem; }
+  .brand svg { flex: none; width: 2rem; height: 2rem; }
+  .brief h2 { font-size: 2.625rem; text-wrap: balance; }
+  .brief p { color: var(--muted); margin-top: .875rem; }
+  .brief details { border-top: 1px solid var(--edge); margin-top: 1.75rem; padding-top: .5rem; }
+  .brief summary { min-height: 2.75rem; align-content: center; cursor: pointer; color: var(--accent); font-weight: 650; }
+  .brief ol { margin: .375rem 0 .75rem; padding-left: 1.375rem; color: var(--muted); }
+  .brief li + li { margin-top: .375rem; }
+  .reset { margin-top: .75rem; }
+  .phone {
+    height: min(51rem, max(36rem, calc(100dvh - 2 * clamp(1.5rem, 5vh, 3.5rem))));
+    background: var(--canvas); border-radius: 1.75rem; box-shadow: 0 18px 55px var(--paper-shadow);
+    display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+  }
+  .screen { overflow: auto; flex: 1; scrollbar-color: var(--line) var(--canvas); }
+  .content { padding: 1.5rem 1.25rem; }
+  .top { margin-bottom: 1.375rem; }
+  h1 { font-size: 2rem; overflow-wrap: anywhere; }
+  .meta { margin-top: .4375rem; font-size: .9375rem; color: var(--muted); }
+  .nav { display: flex; min-height: 3rem; align-items: center; border-bottom: 1px solid var(--line); padding: .125rem 1.25rem; }
+  .text-button {
+    border: 0; background: transparent; padding: .375rem 0; min-height: 2.75rem;
+    color: var(--accent); font-weight: 650; text-align: left;
+  }
+  .text-button:hover, .quiet:hover { text-decoration: underline; text-underline-offset: .19em; }
+  .primary, .secondary {
+    display: block; width: 100%; border: 0; border-radius: .75rem; padding: .6875rem .875rem;
+    min-height: 3rem; font-weight: 700; text-align: center;
+  }
+  .primary { background: var(--fill); color: #fff; }
+  .secondary { background: var(--soft); color: var(--accent); }
+  .primary:hover, .secondary:hover { text-decoration: underline; text-underline-offset: .19em; }
+  .primary:active, .secondary:active { transform: scale(.99); }
+  .progress { margin-bottom: 1.125rem; font-weight: 700; }
+  progress { display: block; width: 100%; height: .375rem; margin-top: .625rem; appearance: none; border: 0; background: var(--line); border-radius: 1rem; }
+  progress::-webkit-progress-bar { background: var(--line); border-radius: 1rem; }
+  progress::-webkit-progress-value { background: var(--fill); border-radius: 1rem; }
+  progress::-moz-progress-bar { background: var(--fill); border-radius: 1rem; }
+  .filter { display: flex; flex-wrap: wrap; gap: .25rem; background: var(--surface); padding: .1875rem; border-radius: .75rem; margin-bottom: 1.25rem; }
+  .filter button { flex: 1; min-height: 2.75rem; border: 1px solid transparent; background: transparent; border-radius: .5625rem; padding: .25rem .5rem; font-size: .9375rem; font-weight: 650; }
+  .filter button[aria-pressed="true"] { color: var(--accent); background: var(--canvas); border-color: var(--line); }
+  .filter button:hover { text-decoration: underline; text-underline-offset: .19em; }
+  .group + .group, .cook-group + .cook-group { margin-top: 1.5rem; }
+  .group h2, .cook-group h2 { font-size: 1.125rem; margin-bottom: .5rem; }
+  .group ul, .cook-group ul, .summary-list, .ingredient-list { list-style: none; padding: 0; margin: 0; }
+  .grocery {
+    display: flex; align-items: stretch; background: var(--surface); border-bottom: 1px solid var(--line);
+    min-height: 4.125rem;
+  }
+  .grocery:first-child { border-radius: .75rem .75rem 0 0; }
+  .grocery:last-child { border-radius: 0 0 .75rem .75rem; border-bottom: 0; }
+  .grocery:only-child { border-radius: .75rem; }
+  .grocery button { border: 0; background: transparent; }
+  .row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: .625rem; padding: .625rem .6875rem; text-align: left; }
+  .row-main:hover strong, .row-more:hover { text-decoration: underline; text-underline-offset: .19em; }
+  .row-main strong { display: block; font-weight: 650; overflow-wrap: anywhere; }
+  .row-main small { display: block; margin-top: .0625rem; font-size: .875rem; color: var(--muted); }
+  .row-more { color: var(--accent); flex: none; padding: .375rem .6875rem; min-width: 2.75rem; font-size: .875rem; font-weight: 650; }
+  .check { display: grid; place-items: center; flex: 0 0 1.375rem; height: 1.375rem; border: 1.5px solid var(--edge); border-radius: 50%; }
+  .check.picked { background: var(--fill); color: #fff; border-color: var(--fill); }
+  .check.missing { color: var(--caution); border-color: var(--caution); background: var(--caution-bg); }
+  .check svg, .nav svg, .chevron { width: 1rem; height: 1rem; flex: none; }
+  .row-main .missing-label { color: var(--caution); }
+  .dock { display: grid; gap: .375rem; padding: .75rem 1.25rem max(.875rem, env(safe-area-inset-bottom)); background: var(--canvas); border-top: 1px solid var(--line); }
+  .dock-note { font-size: .8125rem; color: var(--muted); text-align: center; }
+  .notice { color: var(--caution); background: var(--caution-bg); border-radius: .625rem; padding: .875rem 1rem; margin: 1rem 0; }
+  .notice h2 { font-size: 1rem; margin-bottom: .375rem; }
+  .summary-list li { display: flex; justify-content: space-between; align-items: baseline; gap: .375rem 1rem; flex-wrap: wrap; padding: .375rem 0; border-top: 1px solid currentColor; }
+  .summary-list li:first-child { border-top: 0; }
+  .summary-list small { font-size: .8125rem; }
+  .cook-group li { border-bottom: 1px solid var(--line); }
+  .meal { display: flex; width: 100%; gap: .75rem; justify-content: space-between; align-items: center; text-align: left; padding: .875rem 0; min-height: 3rem; border: 0; background: transparent; }
+  .meal small { display: block; margin-top: .25rem; color: var(--muted); font-size: .875rem; }
+  .meal:hover strong { text-decoration: underline; text-underline-offset: .19em; }
+  .meal .chevron { color: var(--accent); }
+  .empty { color: var(--muted); padding: .75rem 0; }
+  .guide { padding-left: 1.375rem; margin: .75rem 0 1.75rem; }
+  .guide li { padding-left: .375rem; margin-bottom: .75rem; }
+  .guide li::marker { color: var(--muted); font-weight: 700; }
+  .ingredient-list li { display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; padding: .625rem 0; border-bottom: 1px solid var(--line); }
+  .ingredient-list b { font-variant-numeric: tabular-nums; }
+  .quiet { color: var(--accent); display: inline-flex; align-items: center; gap: .375rem; }
+  dialog {
+    position: fixed; inset: auto 0 max(1rem, env(safe-area-inset-bottom)); width: min(calc(100% - 1.5rem), 24rem); max-height: calc(100dvh - 2rem);
+    border: 1px solid var(--line); border-radius: 1.125rem; background: var(--canvas); color: var(--ink);
+    padding: 1.125rem; box-shadow: 0 16px 44px var(--paper-shadow);
+  }
+  dialog::backdrop { background: #12182969; }
+  dialog h2 { font-size: 1.375rem; }
+  dialog .meta { margin-bottom: 1rem; }
+  dialog .text-button { width: 100%; text-align: center; margin-top: .25rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .mobile-reset { display: none; }
+  @media (max-width: 46rem) {
+    .workspace { grid-template-columns: minmax(0, 26rem); gap: 1.125rem; }
+    .brief { padding-top: 0; }
+    .brief h2 { font-size: 1.75rem; }
+    .brand { margin-bottom: .5rem; }
+    .brief details { margin-top: .75rem; }
+  }
+  @media (max-width: 30rem) {
+    .workspace { display: block; padding: 0; }
+    .brief { display: none; }
+    .phone { height: 100dvh; border-radius: 0; box-shadow: none; }
+    .mobile-reset { display: inline-flex; margin-top: 1rem; }
+    .content { padding-inline: 1rem; }
+    .dock { padding-inline: 1rem; }
+  }
+  @media (max-width: 20rem) {
+    .row-more { padding-inline: .4375rem; }
+    .row-main { gap: .4375rem; padding-inline: .5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .primary:active, .secondary:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="workspace">
+  <aside class="brief" aria-label="About this prototype">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="12" cy="17" r="9" fill="#f9a825"/>
+        <circle cx="12" cy="17" r="6.7" fill="none" stroke="#fff3d6" stroke-width="1.1"/>
+        <path d="M12 11v12m-5-9 10 6m0-6-10 6" stroke="#fff3d6" stroke-width="1.1"/>
+        <path d="M18 12c-4 3-1 10 5 13 5-3 8-9 4-13-2-2-4-2-5-1-2-1-3 0-4 1Z" fill="#d81e4a"/>
+        <path d="m22 12-4-3 4 1 1-4 1 4 4-1-4 4" fill="#7b3f8c"/>
+        <path d="M21 16h.1m4 1h.1m-2 4h.1" stroke="#fff3d6" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      Pantry Plan
+    </div>
+    <h2>When the shelf is empty</h2>
+    <p>You’ve picked up almost everything for three dinners. The store is out of flour tortillas. Decide what to do, then find a dinner you can cook tonight.</p>
+    <details>
+      <summary>Walk through the prototype</summary>
+      <ol>
+        <li>Open the options for flour tortillas.</li>
+        <li>Mark them as unavailable and finish shopping.</li>
+        <li>Open the steps for a dinner you can make.</li>
+      </ol>
+    </details>
+    <button type="button" class="text-button reset" data-action="reset">Restart prototype</button>
+  </aside>
+  <main class="phone" aria-label="Pantry Plan interactive prototype">
+    <div class="screen" id="screen"></div>
+    <div class="dock" id="dock"></div>
+  </main>
+</div>
+<p class="sr-only" id="announcement" role="status"></p>
+<dialog id="item-options" aria-labelledby="item-title"></dialog>
+<script>
+  // Three dinners and package sizes from Pantry Plan's sample catalog.
+  const groceries = [
+    ["carrots", "Carrots", "1 × 907 g bag", "Produce"],
+    ["onion", "Yellow onion", "1 × bag of 3", "Produce"],
+    ["eggs", "Eggs", "1 × dozen (12)", "Dairy & eggs"],
+    ["cheese", "Shredded cheese", "1 × 454 g bag", "Dairy & eggs"],
+    ["tortillas", "Flour tortillas", "1 × pack of 10", "Pantry staples"],
+    ["beans", "Black beans", "1 × 439 g can", "Pantry staples"],
+    ["tomatoes", "Diced tomatoes", "1 × 411 g can", "Pantry staples"],
+    ["lentils", "Dry lentils", "1 × 454 g bag", "Pantry staples"],
+    ["rice", "White rice", "1 × 907 g bag", "Pantry staples"],
+    ["salsa", "Salsa", "1 × 454 g jar", "Pantry staples"],
+    ["soy", "Soy sauce", "1 × 296 ml bottle", "Pantry staples"],
+    ["vegetables", "Frozen mixed vegetables", "1 × 340 g bag", "Frozen"]
+  ].map(([id, name, pack, aisle]) => ({id, name, pack, aisle}));
+  const dinners = [
+    {
+      id: "fried-rice", name: "Egg fried rice with vegetables",
+      ingredients: {eggs: "4", rice: "150 g dry", vegetables: "170 g", soy: "23 ml"},
+      pantry: "Have a little cooking oil and water on hand. They aren’t on the shopping list.",
+      steps: [
+        "Measure the listed rice while it’s dry. Cook it with water as directed on the rice package.",
+        "Cook the frozen vegetables according to the bag. Drain excess water so it doesn’t pool in the skillet.",
+        "Beat the eggs. Warm a little oil in a large skillet over medium heat and stir the eggs until set with no liquid egg left.",
+        "Add the hot rice and vegetables. Stir in the soy sauce a little at a time and heat until the egg mixture reaches 160°F (71°C). Work in batches if the skillet is crowded."
+      ]
+    },
+    {
+      id: "quesadillas", name: "Black bean & cheese quesadillas",
+      ingredients: {tortillas: "4", beans: "½ can", cheese: "100 g", salsa: "75 g"},
+      steps: [
+        "Drain and rinse the black beans, then measure the portion shown in Ingredients. Lightly mash that portion so it stays put when you flip the tortillas.",
+        "Spread the beans and cheese over half of each tortilla, dividing the filling evenly. Fold the tortillas over the filling.",
+        "Toast in batches in a dry skillet over medium heat. Flip when the underside is golden and cook the other side until crisp and the filling is hot and the cheese has melted.",
+        "Cut into wedges and serve with the salsa."
+      ]
+    },
+    {
+      id: "lentil-soup", name: "Lentil, carrot & tomato soup",
+      ingredients: {lentils: "152 g dry", onion: "⅓ onion", carrots: "100 g", tomatoes: "⅓ can"},
+      pantry: "Have water and any seasonings you want on hand. They aren’t on the shopping list.",
+      steps: [
+        "Pick through the dry lentils and rinse them. Dice the listed portion of onion and cut the carrots into small pieces.",
+        "Put the lentils, onion and carrots in a large pot with about 750 ml of water. Bring to a boil, then lower to a gentle simmer and partly cover.",
+        "Stir occasionally and add water if needed to keep the lentils submerged. When the lentils and carrots are tender, add the listed portion of diced tomatoes with their juices and return to a simmer.",
+        "Add a little hot water if you want a thinner soup. Taste and season before serving."
+      ]
+    }
+  ];
+
+  const screen = document.querySelector("#screen");
+  const dock = document.querySelector("#dock");
+  const dialog = document.querySelector("#item-options");
+  const announcement = document.querySelector("#announcement");
+  const grocery = id => groceries.find(item => item.id === id);
+  const initialStatuses = () => new Map(groceries.map(item => [item.id, item.id === "tortillas" ? "open" : "picked"]));
+  const icons = {
+    check: '<path d="m3.5 8 3 3 6-6"/>',
+    dash: '<path d="M4.5 8h7"/>',
+    back: '<path d="M12 8H4m0 0 4 4M4 8l4-4"/>',
+    next: '<path d="m6 3.5 4.5 4.5L6 12.5"/>'
+  };
+  let statuses = initialStatuses();
+  let filter = "left";
+  let page = "list";
+  let selectedDinner = null;
+  let optionsButton = null;
+  let listScrollTop = 0;
+  let returnToItem = null;
+
+  function icon(name, css = "") {
+    return `<svg class="${css}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+  }
+
+  function nav(label, target) {
+    return `<nav class="nav" aria-label="Back"><button type="button" class="text-button quiet" data-action="go" data-target="${target}">${icon("back")}${label}</button></nav>`;
+  }
+
+  function header(title, meta = "") {
+    return `<header class="top"><h1 tabindex="-1">${title}</h1>${meta ? `<p class="meta">${meta}</p>` : ""}</header>`;
+  }
+
+  function restartButton() {
+    return '<button type="button" class="text-button mobile-reset" data-action="reset">Restart prototype</button>';
+  }
+
+  function remainingFor(dinner) {
+    return Object.keys(dinner.ingredients).filter(id => statuses.get(id) !== "picked");
+  }
+
+  function openGroceries() {
+    return groceries.filter(item => statuses.get(item.id) !== "picked");
+  }
+
+  function groceryRow(item) {
+    const status = statuses.get(item.id);
+    const checked = status === "picked";
+    const missing = status === "missing";
+    const marker = checked ? icon("check") : missing ? icon("dash") : "";
+    const stateLabel = missing ? "Couldn’t find it" : checked ? "Picked up" : "Still to buy";
+    return `<li class="grocery">
+      <button type="button" class="row-main" data-action="toggle" data-id="${item.id}" aria-pressed="${checked}"
+        aria-label="${item.name}, ${item.pack}, ${stateLabel}">
+        <span class="check ${status}" aria-hidden="true">${marker}</span>
+        <span><strong>${item.name}</strong><small>${item.pack}</small>${missing ? '<small class="missing-label">Couldn’t find it</small>' : ""}</span>
+      </button>
+      <button type="button" class="row-more" data-action="options" data-id="${item.id}" aria-label="Options for ${item.name}">Options</button>
+    </li>`;
+  }
+
+  function renderList() {
+    const open = openGroceries();
+    const visible = filter === "all" ? groceries : open;
+    const picked = groceries.length - open.length;
+    const groups = [...new Set(visible.map(item => item.aisle))];
+    const filters = [["left", "Left to buy"], ["all", "All groceries"]].map(([id, label]) =>
+      `<button type="button" data-action="filter" data-target="${id}" aria-pressed="${filter === id}">${label}</button>`).join("");
+    screen.innerHTML = `<div class="content">
+      ${header("Shopping List", "3 dinners · 2 people")}
+      <div class="progress"><p id="pickup-progress">${picked} of ${groceries.length} picked up</p>
+      <progress max="${groceries.length}" value="${picked}" aria-labelledby="pickup-progress"></progress></div>
+      <div class="filter" role="group" aria-label="Show groceries">${filters}</div>
+      ${groups.map(aisle => `<section class="group"><h2>${aisle}</h2><ul>${visible.filter(item => item.aisle === aisle).map(groceryRow).join("")}</ul></section>`).join("")}
+      ${visible.length ? "" : '<p class="empty">You picked up everything on this list.</p>'}
+      ${restartButton()}
+    </div>`;
+    dock.innerHTML = '<button type="button" class="primary" data-action="go" data-target="review">Finish shopping</button>';
+  }
+
+  function renderReview() {
+    const open = openGroceries();
+    const picked = groceries.length - open.length;
+    screen.innerHTML = `${nav("Shopping List", "list")}<div class="content">
+      ${header("Finish shopping?", `${picked} of ${groceries.length} groceries picked up`)}
+      ${open.length ? `<section class="notice"><h2>${open.length} still to buy</h2>
+        <ul class="summary-list">${open.map(item => `<li><strong>${item.name}</strong><small>${statuses.get(item.id) === "missing" ? "Couldn’t find it" : "Not picked up"}</small></li>`).join("")}</ul>
+      </section><p>These groceries stay on your list. You can still see which dinners you have ingredients for.</p>`
+        : "<p>All dinner groceries are checked off. Choose a dinner to see its cooking steps.</p>"}
+    </div>`;
+    dock.innerHTML = '<button type="button" class="primary" data-action="go" data-target="cook">See what I can cook</button>';
+  }
+
+  function renderCook() {
+    const ready = dinners.filter(dinner => remainingFor(dinner).length === 0);
+    const blocked = dinners.filter(dinner => remainingFor(dinner).length > 0);
+    const readyRows = ready.map(dinner => `<li><button type="button" class="meal" data-action="recipe" data-id="${dinner.id}">
+      <span><strong>${dinner.name}</strong><small>See cooking steps</small></span>${icon("next", "chevron")}</button></li>`).join("");
+    const blockedRows = blocked.map(dinner => `<li><div class="meal"><span><strong>${dinner.name}</strong>
+      <small>Still need ${remainingFor(dinner).map(id => grocery(id).name.toLowerCase()).join(", ")}</small></span></div></li>`).join("");
+    screen.innerHTML = `${nav("Shopping List", "list")}<div class="content">
+      ${header("Cook tonight", "Based on what you checked off.")}
+      <section class="cook-group"><h2>Ready to cook</h2>
+        ${ready.length ? `<ul>${readyRows}</ul>` : '<p class="empty">Each dinner still needs something from your list.</p>'}</section>
+      ${blocked.length ? `<section class="cook-group"><h2>Still missing ingredients</h2><ul>${blockedRows}</ul></section>` : ""}
+      ${restartButton()}
+    </div>`;
+    dock.innerHTML = openGroceries().length
+      ? '<button type="button" class="secondary" data-action="remaining">See what’s left to buy</button>' : "";
+  }
+
+  function renderRecipe() {
+    const dinner = selectedDinner;
+    screen.innerHTML = `${nav("Cook tonight", "cook")}<article class="content">
+      ${header(dinner.name, "2 servings · Sample recipe, unvalidated")}
+      <h2>Cooking steps</h2>
+      ${dinner.pantry ? `<p class="meta">${dinner.pantry}</p>` : ""}
+      <ol class="guide">${dinner.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+      <h2>Ingredients</h2>
+      <ul class="ingredient-list">${Object.entries(dinner.ingredients).map(([id, amount]) =>
+        `<li><span>${grocery(id).name}</span><b>${amount}</b></li>`).join("")}</ul>
+      ${restartButton()}
+    </article>`;
+    dock.innerHTML = "";
+  }
+
+  function render({focusHeading = false, restoreScroll = false} = {}) {
+    if (page === "list") renderList();
+    if (page === "review") renderReview();
+    if (page === "cook") renderCook();
+    if (page === "recipe") renderRecipe();
+    dock.hidden = dock.children.length === 0;
+    if (restoreScroll) screen.scrollTop = listScrollTop;
+    if (focusHeading) {
+      if (!restoreScroll) screen.scrollTop = 0;
+      screen.querySelector("h1").focus({preventScroll: true});
+    }
+  }
+
+  function go(target) {
+    if (page === "list") listScrollTop = screen.scrollTop;
+    page = target;
+    render({focusHeading: true, restoreScroll: page === "list"});
+  }
+
+  function showOptions(button) {
+    optionsButton = button;
+    const id = button.dataset.id;
+    const item = grocery(id);
+    const missing = statuses.get(id) === "missing";
+    const usedIn = dinners.filter(dinner => id in dinner.ingredients).map(dinner => dinner.name).join(", ");
+    const option = missing ? "Put back on list" : "Couldn’t find it";
+    dialog.innerHTML = `<h2 id="item-title">${item.name}</h2>
+      <p class="meta">${item.pack} · Used in ${usedIn}</p>
+      <button type="button" class="secondary" data-action="availability" autofocus>${option}</button>
+      <form method="dialog"><button class="text-button">Cancel</button></form>`;
+    dialog.showModal();
+  }
+
+  function updateGrocery(id, status, refocusAction) {
+    statuses.set(id, status);
+    listScrollTop = screen.scrollTop;
+    render({restoreScroll: true});
+    const fallback = screen.querySelector('[data-action="filter"][aria-pressed="true"]');
+    const button = screen.querySelector(`[data-action="${refocusAction}"][data-id="${id}"]`);
+    (button ?? fallback).focus({preventScroll: true});
+    const stateLabel = {picked: "picked up", missing: "couldn’t find it", open: "back on the list"}[status];
+    announcement.textContent = `${grocery(id).name}, ${stateLabel}. ${groceries.length - openGroceries().length} of ${groceries.length} groceries picked up.`;
+  }
+
+  dialog.addEventListener("close", () => {
+    if (returnToItem) {
+      const {id, status} = returnToItem;
+      returnToItem = null;
+      updateGrocery(id, status, "options");
+    } else {
+      optionsButton?.focus({preventScroll: true});
+    }
+    optionsButton = null;
+  });
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const {action, id, target} = button.dataset;
+    switch (action) {
+      case "go": go(target); break;
+      case "remaining":
+        filter = "left";
+        listScrollTop = 0;
+        go("list");
+        break;
+      case "filter":
+        filter = target;
+        render();
+        screen.querySelector(`[data-target="${target}"]`).focus();
+        break;
+      case "toggle": updateGrocery(id, statuses.get(id) === "picked" ? "open" : "picked", "toggle"); break;
+      case "options": showOptions(button); break;
+      case "availability": {
+        const itemID = optionsButton.dataset.id;
+        returnToItem = {id: itemID, status: statuses.get(itemID) === "missing" ? "open" : "missing"};
+        dialog.close();
+        break;
+      }
+      case "recipe":
+        selectedDinner = dinners.find(dinner => dinner.id === id);
+        if (selectedDinner && remainingFor(selectedDinner).length === 0) go("recipe");
+        break;
+      case "reset":
+        statuses = initialStatuses();
+        filter = "left";
+        listScrollTop = 0;
+        selectedDinner = null;
+        page = "list";
+        render({focusHeading: true});
+        announcement.textContent = "Prototype restarted.";
+        break;
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,899 @@
+{
+ "$comment": "Contract tests only. These are not model output and must never be shown as AI results.",
+ "context": {
+  "ingredients": [
+   {
+    "id": "rice",
+    "name": "White rice",
+    "unit": "g"
+   },
+   {
+    "id": "eggs",
+    "name": "Eggs",
+    "unit": "count"
+   },
+   {
+    "id": "soy-sauce",
+    "name": "Soy sauce",
+    "unit": "ml"
+   },
+   {
+    "id": "black-beans",
+    "name": "Black beans",
+    "unit": "count"
+   }
+  ],
+  "recipes": [
+   {
+    "id": "egg-fried-rice",
+    "name": "Egg fried rice",
+    "servings": 4,
+    "ingredients": [
+     {
+      "ingredientId": "rice",
+      "qty": 400
+     },
+     {
+      "ingredientId": "eggs",
+      "qty": 4
+     },
+     {
+      "ingredientId": "soy-sauce",
+      "qty": 30
+     }
+    ]
+   },
+   {
+    "id": "bean-rice",
+    "name": "Beans and rice",
+    "servings": 4,
+    "ingredients": [
+     {
+      "ingredientId": "rice",
+      "qty": 300
+     },
+     {
+      "ingredientId": "black-beans",
+      "qty": 2
+     }
+    ]
+   }
+  ],
+  "excludedIngredientIds": []
+ },
+ "cases": [
+  {
+   "name": "valid selection",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "ok",
+   "contextOverride": {},
+   "shape": {
+    "candidates": 1,
+    "adapted": 0
+   }
+  },
+  {
+   "name": "valid adaptation",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        },
+        {
+         "ingredientId": "eggs",
+         "unit": "count",
+         "qty": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "ok",
+   "contextOverride": {},
+   "shape": {
+    "candidates": 1,
+    "adapted": 1
+   }
+  },
+  {
+   "name": "raw JSON string",
+   "draft": "{\"schemaVersion\": 1, \"interpretation\": \"Simple rice dinners\", \"excludedIngredientIds\": [], \"candidates\": [{\"recipeId\": \"egg-fried-rice\", \"reason\": \"Simple and uses rice\", \"adaptation\": null}]}",
+   "expect": "ok",
+   "contextOverride": {},
+   "shape": {
+    "candidates": 1,
+    "adapted": 0
+   }
+  },
+  {
+   "name": "bad JSON",
+   "draft": "{not json",
+   "expect": "invalid_json",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "markdown fenced JSON",
+   "draft": "```json\n{}\n```",
+   "expect": "invalid_json",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "not an object",
+   "draft": [
+    1
+   ],
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "missing version",
+   "draft": {
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "wrong version",
+   "draft": {
+    "schemaVersion": 2,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "unsupported_version",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "extra key",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ],
+    "extra": 1
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "missing candidates",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": []
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "no candidates",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": []
+   },
+   "expect": "no_candidates",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "too many candidates",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "r0",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r1",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r2",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r3",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r4",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r5",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r6",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r7",
+      "reason": "x",
+      "adaptation": null
+     },
+     {
+      "recipeId": "r8",
+      "reason": "x",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "too_many_candidates",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "price injected at top",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ],
+    "totalCents": 500
+   },
+   "expect": "forbidden_field",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "price injected in candidate",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null,
+      "priceCents": 199
+     }
+    ]
+   },
+   "expect": "forbidden_field",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "sku injected in ingredient",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200,
+         "sku": "ABC"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "forbidden_field",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "money in reason",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Only $4.99 this week",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "forbidden_field",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "cents in interpretation",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "About 500 cents a meal",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "forbidden_field",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "health claim",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "A healthy choice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "forbidden_claim",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "allergen claim",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "This is nut-free",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "forbidden_claim",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "cheapest claim",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "The cheapest dinner",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "forbidden_claim",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "empty reason",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "  ",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "long reason",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "control character",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "a\u0007b",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "unknown recipe",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "lobster",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "unknown_recipe",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "duplicate recipe",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     },
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "duplicate",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "unknown exclusion",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [
+     "saffron"
+    ],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "unknown_ingredient",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "unknown ingredient",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "saffron",
+         "unit": "g",
+         "qty": 1
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "unknown_ingredient",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "unit mismatch",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "ml",
+         "qty": 200
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "unit_mismatch",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "fractional quantity",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 1.5
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "bad_quantity",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "zero quantity",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "bad_quantity",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "huge quantity",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 20001
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "bad_quantity",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "zero servings",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 0,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        },
+        {
+         "ingredientId": "eggs",
+         "unit": "count",
+         "qty": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "bad_servings",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "too many servings",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 13,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        },
+        {
+         "ingredientId": "eggs",
+         "unit": "count",
+         "qty": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "bad_servings",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "empty adaptation",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": []
+      }
+     }
+    ]
+   },
+   "expect": "invalid_schema",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "duplicate ingredient",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        },
+        {
+         "ingredientId": "eggs",
+         "unit": "count",
+         "qty": 2
+        },
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        },
+        {
+         "ingredientId": "eggs",
+         "unit": "count",
+         "qty": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "duplicate",
+   "contextOverride": {},
+   "shape": null
+  },
+  {
+   "name": "selection uses user's exclusion",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "excluded_ingredient",
+   "contextOverride": {
+    "excludedIngredientIds": [
+     "eggs"
+    ]
+   },
+   "shape": null
+  },
+  {
+   "name": "adaptation removes the exclusion",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": {
+       "servings": 2,
+       "ingredients": [
+        {
+         "ingredientId": "rice",
+         "unit": "g",
+         "qty": 200
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": "ok",
+   "contextOverride": {
+    "excludedIngredientIds": [
+     "eggs"
+    ]
+   },
+   "shape": {
+    "candidates": 1,
+    "adapted": 1
+   }
+  },
+  {
+   "name": "draft's own exclusion is enforced",
+   "draft": {
+    "schemaVersion": 1,
+    "interpretation": "Simple rice dinners",
+    "excludedIngredientIds": [
+     "eggs"
+    ],
+    "candidates": [
+     {
+      "recipeId": "egg-fried-rice",
+      "reason": "Simple and uses rice",
+      "adaptation": null
+     }
+    ]
+   },
+   "expect": "excluded_ingredient",
+   "contextOverride": {},
+   "shape": null
+  }
+ ]
+}

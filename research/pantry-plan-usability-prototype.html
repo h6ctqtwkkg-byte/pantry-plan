@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pantry Plan usability prototype</title>
+<!--
+  Pantry Plan usability prototype. Standalone, offline, no external files.
+  Study: ../PANTRY-PLAN-DESIGN-STUDY.md   Frame map: pantry-plan-figma-frame-map.md
+
+  EVERYTHING HERE IS SAMPLE DATA. Prices are made up. Store data is invented in the style of
+  the app's "Example Kroger" captures. Nothing is saved, and nothing is sent anywhere.
+
+  Editing: every screen is a <section class="screen" id="..."> with its copy in plain HTML.
+  Grocery rows carry their numbers in data- attributes; totals are added up from data-cents,
+  so change a price in one place and every total follows.
+  Open any state directly with query parameters, for example
+    ?screen=list1&swapped=1&check=w1.tortillas.1&mod=0&theme=dark
+  Run the built-in checks with ?selftest=1
+-->
+<style>
+:root{
+  --canvas:#FAF8F2; --surface:#EFEBE1; --hairline:#D9D4C8; --edge:#817C70;
+  --ink:#1E2430; --ink2:#53596A; --action:#283D63; --fill:#283D63; --soft:#E5EAF3; --on:#FFFFFF;
+  --danger:#B3261E; --danger-tint:#FCEBE9; --caution:#8A5100; --caution-tint:#FFF3D6; --desk:#E4DFD3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --canvas:#141823; --surface:#252B39; --hairline:#424A5A; --edge:#838B9B;
+    --ink:#F0EDF0; --ink2:#BEC4D3; --action:#ADC5FF; --fill:#5775A5; --soft:#25334D; --on:#FFFFFF;
+    --danger:#FF8F85; --danger-tint:#3A1814; --caution:#F2C35F; --caution-tint:#342810; --desk:#0B0E15;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --canvas:#141823; --surface:#252B39; --hairline:#424A5A; --edge:#838B9B;
+  --ink:#F0EDF0; --ink2:#BEC4D3; --action:#ADC5FF; --fill:#5775A5; --soft:#25334D; --on:#FFFFFF;
+  --danger:#FF8F85; --danger-tint:#3A1814; --caution:#F2C35F; --caution-tint:#342810; --desk:#0B0E15;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);
+  font:17px/1.38 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,.est-value,.btn-primary,.btn-secondary{font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:30px;line-height:1.15;margin:8px 0 6px;font-weight:700}
+h2{font-size:20px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+
+/* Moderator strip: outside the phone, never part of the design under test */
+.mod{position:sticky;top:0;z-index:30;background:#1E2430;color:#FAF8F2;font-size:13px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 10px}
+.mod-btn{min-height:44px;padding:0 12px;border:1px solid #838B9B;border-radius:10px;background:transparent;color:#FAF8F2;font-weight:600}
+.mod-info{flex:1;min-width:0}
+.mod-panel{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 8px}
+.mod-panel button,.mod-panel select{min-height:48px;border-radius:10px;border:1px solid #838B9B;background:#252B39;color:#FAF8F2;font:inherit;font-weight:600;padding:0 10px}
+.mod-panel label{grid-column:1 / -1;display:flex;align-items:center;gap:8px}
+.mod-panel select{flex:1}
+
+.phone{position:relative;max-width:430px;margin:0 auto;min-height:calc(100dvh - 52px);background:var(--canvas);display:flex;flex-direction:column}
+.screens{flex:1;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;gap:10px;padding:8px 16px 28px}
+.screen.is-active{display:flex}
+@media (max-width:599px){body{background:var(--canvas)}}
+@media (min-width:600px){
+  .phone{margin:16px auto;height:844px;min-height:0;border-radius:36px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .screens{overflow-y:auto}
+}
+
+.bar{display:flex;align-items:center;min-height:48px;gap:8px;margin:0 -6px}
+.back{min-height:48px;min-width:48px;padding:0 8px;border:0;background:none;color:var(--action);font-weight:600;text-align:left}
+.bar-title{font-weight:600;flex:1;text-align:center;padding-right:56px}
+.lead{font-size:19px}
+.sub,.context{color:var(--ink2);margin:0}
+.hint{color:var(--ink2);font-size:15px;margin:0}
+.center{text-align:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin:0}
+.proto-note{font-size:14px;color:var(--ink2);border:1px dashed var(--edge);border-radius:10px;padding:8px 10px;margin:0}
+.card{background:var(--surface);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.est-label{font-size:15px;font-weight:600;color:var(--ink2)}
+.est-value{font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.est-sub{font-size:16px}
+.est-note{font-size:15px;color:var(--ink2)}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.summary .btn-text{white-space:nowrap}
+.sec-head{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:6px}
+.sec-head h2{margin:0}
+
+.btn-primary,.btn-secondary{display:block;width:100%;min-height:54px;border:0;border-radius:12px;font-size:18px;font-weight:600;padding:8px 14px}
+.btn-primary{background:var(--fill);color:var(--on)}
+.btn-primary:disabled{background:var(--surface);color:var(--ink2);cursor:default}
+.btn-secondary{background:var(--soft);color:var(--action)}
+.btn-text{min-height:48px;min-width:48px;border:0;background:none;color:var(--action);font-weight:600;padding:0 6px;text-align:left}
+
+.notice{background:var(--caution-tint);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.notice p{margin:0;flex:1}
+.sim{background:var(--danger-tint);color:var(--danger);font-weight:700;border-radius:12px;padding:10px 12px;margin:0}
+.sim-chip{font-size:14px;font-weight:600;color:var(--caution);background:var(--caution-tint);border-radius:8px;padding:6px 10px;margin:0;align-self:flex-start}
+.badge{align-self:flex-start;font-size:14px;font-weight:600;color:var(--caution);background:var(--caution-tint);border-radius:999px;padding:4px 10px}
+
+.dept{font-size:17px;font-weight:700;margin:14px 0 6px}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden}
+.rows > li + li{border-top:1px solid var(--hairline)}
+.row{display:flex;align-items:stretch}
+.row-check{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 6px 10px 14px;border:0;background:none;text-align:left}
+.tick{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink2);display:grid;place-items:center}
+.row.is-checked .tick{background:var(--fill);border-color:var(--fill)}
+.row.is-checked .tick::after{content:"";width:13px;height:7px;border-left:3px solid var(--on);border-bottom:3px solid var(--on);transform:rotate(-45deg) translate(1px,-1px)}
+.row.is-partial .tick{border-style:dashed;border-color:var(--caution)}
+.row-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-name{font-weight:600}
+.row-qty{font-variant-numeric:tabular-nums}
+.row-note{font-size:14px;font-weight:600;color:var(--caution)}
+.row.is-sent .row-note{color:var(--action)}
+.row.is-checked .row-name{text-decoration:line-through}
+.row.is-checked .row-name,.row.is-checked .row-qty,.row.is-checked .row-price{color:var(--ink2)}
+.row-price{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.row-price.none{font-size:14px;color:var(--caution)}
+.row-why{flex:none;min-width:60px;min-height:66px;border:0;border-left:1px solid var(--hairline);background:none;color:var(--action);font-weight:600}
+
+.rows.nav button,.rows.opts button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:none;text-align:left}
+.krow{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px}
+.grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.num{color:var(--ink2);min-width:18px;font-variant-numeric:tabular-nums}
+.chev{color:var(--ink2);font-weight:700}
+.opt-effect,.row-sub{font-size:15px;color:var(--ink2);font-weight:400}
+.unavail{opacity:.6}
+.unavail .opt-effect{color:var(--danger);font-weight:600}
+.pill{flex:none;background:var(--fill);color:var(--on);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}
+
+.progress{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.progress > span{font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--surface);border-radius:10px;padding:3px}
+.seg button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink2);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink)}
+
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-bottom:1px solid var(--hairline)}
+.field.col{flex-direction:column;align-items:stretch;gap:6px;padding:10px 0;border-bottom:0}
+.field-label{font-weight:600}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:52px;height:48px;border:0;border-radius:10px;background:var(--soft);color:var(--action);font-size:24px;font-weight:600}
+.stepper output{min-width:40px;text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.money{display:flex;align-items:center;gap:6px;border:1.5px solid var(--edge);border-radius:10px;padding:0 12px;min-height:52px;font-size:22px;font-weight:700}
+.money input{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;outline:none}
+
+.kv{list-style:none;margin:0;padding:0}
+.kv li,.kv-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--hairline)}
+.kv li:first-child{border-top:0}
+.kv b,.kv-row b{text-align:right;font-variant-numeric:tabular-nums}
+.uses{list-style:none;margin:0;padding:0 0 4px 0;font-size:15px;color:var(--ink2)}
+.was{font-weight:400;color:var(--ink2)}
+.plain{margin:0;padding-left:20px}
+.plain li{margin:0 0 8px}
+.plain.big{font-size:18px}
+.steps{margin:0;padding-left:24px}
+.steps li{margin:0 0 12px}
+[data-dinner] h2{margin-top:14px}
+
+.tabs{position:sticky;bottom:0;display:flex;background:var(--canvas);border-top:1px solid var(--hairline);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;min-height:58px;border:0;background:none;color:var(--ink2);font-size:13px;font-weight:600}
+.tabs button[aria-current="page"]{color:var(--action)}
+.tabs button::before{content:"";display:block;width:26px;height:4px;border-radius:2px;margin:0 auto 6px;background:transparent}
+.tabs button[aria-current="page"]::before{background:var(--action)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:40;width:calc(100% - 32px);max-width:398px;
+  background:var(--ink);color:var(--canvas);border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast span{flex:1}
+.toast button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--canvas);color:var(--ink);font-weight:700}
+#selftest{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--surface);padding:12px;margin:0}
+</style>
+</head>
+<body>
+
+<header class="mod" id="mod">
+  <button class="mod-btn" data-act="modmenu" aria-expanded="false" aria-controls="mod-panel">Moderator</button>
+  <span class="mod-info">Prototype · sample data · screen <b id="mod-screen">start</b></span>
+  <div class="mod-panel" id="mod-panel" hidden>
+    <button data-act="restart">Restart</button>
+    <button data-act="theme">Light / dark</button>
+    <button data-act="variantA">Start Option A</button>
+    <button data-act="variantB">Start Option B</button>
+    <button data-act="jump2">Jump to "a week later"</button>
+    <button data-act="modmenu">Close</button>
+    <label>Go to <select id="mod-goto" aria-label="Go to screen"></select></label>
+  </div>
+</header>
+
+<div class="phone">
+<div class="screens">
+
+<!-- start · Moderator start -->
+<section class="screen is-active" id="start">
+  <h1>Pantry Plan</h1>
+  <p class="lead">Usability prototype. Sample data only. Prices are made up. Nothing is saved or sent.</p>
+  <div class="card">
+    <h2>For the moderator</h2>
+    <p>Sample household: 2 people, 3 dinners, $60 dinner budget. Choose how this session starts. Both options lead to the same plan.</p>
+    <button class="btn-primary" data-act="variantA">Option A · Plan first</button>
+    <button class="btn-secondary" data-act="variantB">Option B · Three questions first</button>
+  </div>
+  <p class="hint">The dark strip at the top is yours: restart, switch option, jump a week ahead, or change appearance. It is not part of the design.</p>
+</section>
+
+<!-- setup · Option B "Three questions" and Option A "Change" -->
+<section class="screen" id="setup">
+  <div class="bar"><button class="back" data-back>‹ Back</button></div>
+  <h1 id="setup-title">Three quick questions</h1>
+  <p class="sub" id="setup-sub">You can change any of these later.</p>
+  <div class="field">
+    <span class="field-label" id="lbl-people">How many people are eating?</span>
+    <div class="stepper" role="group" aria-labelledby="lbl-people">
+      <button data-act="step" data-field="people" data-delta="-1" aria-label="Fewer people">−</button>
+      <output id="val-people">2</output>
+      <button data-act="step" data-field="people" data-delta="1" aria-label="More people">+</button>
+    </div>
+  </div>
+  <div class="field">
+    <span class="field-label" id="lbl-dinners">How many dinners this week?</span>
+    <div class="stepper" role="group" aria-labelledby="lbl-dinners">
+      <button data-act="step" data-field="dinners" data-delta="-1" aria-label="Fewer dinners">−</button>
+      <output id="val-dinners">3</output>
+      <button data-act="step" data-field="dinners" data-delta="1" aria-label="More dinners">+</button>
+    </div>
+  </div>
+  <label class="field col" for="budget">
+    <span class="field-label">Dinner grocery budget</span>
+    <span class="money"><span aria-hidden="true">$</span><input id="budget" inputmode="decimal" autocomplete="off" placeholder="60" aria-label="Dinner grocery budget in dollars"></span>
+    <span class="hint">For dinner ingredients, before tax. Leave it blank if you're not sure.</span>
+  </label>
+  <button class="btn-primary" id="setup-cta" data-act="setup-done">Make my plan</button>
+  <p class="hint center">Pantry and store come later, on your shopping list.</p>
+</section>
+
+<!-- plan · Dinners -->
+<section class="screen" id="plan" data-tabs data-tab="dinners">
+  <h1>Dinners</h1>
+  <p class="hint" id="plan-hint">A starter plan for this week. Change anything.</p>
+  <p class="proto-note" id="plan-note" hidden>Prototype note: the sample plan is fixed at 3 dinners for 2 people with a $60 budget.</p>
+  <div class="summary">
+    <span id="plan-household">3 dinners for 2 people</span>
+    <button class="btn-text" id="plan-change" data-act="open-setup">Change</button>
+  </div>
+  <div class="card">
+    <span class="est-label">Sample estimate</span>
+    <span class="est-value" id="plan-total">$18.22</span>
+    <span class="est-sub" id="plan-budget">of your $60.00 dinner budget · before tax</span>
+    <span class="est-note">Made-up sample prices, not your store's. Add shelf prices on your list to make this real.</span>
+  </div>
+  <div class="notice" id="plan-banner" hidden><p>Dinner 3 is now Chicken &amp; black bean rice bowls. Your list gained chicken breast and 1 more can of black beans (+$7.88).</p></div>
+  <button class="btn-primary" id="plan-list-btn" data-act="open-list">Shopping list · 8 groceries</button>
+  <div class="sec-head"><h2>This week</h2><button class="btn-text" id="plan-undo" data-act="undo-swap" hidden>Undo swap</button></div>
+  <p class="hint">Tap a dinner to cook it or swap it.</p>
+  <ul class="rows nav">
+    <li><button data-act="open-dinner" data-n="1"><span class="num">1</span><span class="grow">Egg fried rice with vegetables</span><span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button data-act="open-dinner" data-n="2"><span class="num">2</span><span class="grow">Black bean &amp; cheese quesadillas</span><span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button data-act="open-dinner" data-n="3"><span class="num">3</span><span class="grow" id="plan-d3">Egg &amp; salsa breakfast wraps</span><span class="chev" aria-hidden="true">›</span></button></li>
+  </ul>
+</section>
+
+<!-- dinner · Dinner detail, one block per dinner. data-w1 = amounts for 2, data-w2 = for 4 -->
+<section class="screen" id="dinner">
+  <div class="bar"><button class="back" data-back>‹ Dinners</button><span class="bar-title" id="dinner-title">Dinner 3</span></div>
+
+  <div data-dinner="fried-rice"><h1>Egg fried rice with vegetables</h1><p class="context" data-w1="2 servings" data-w2="4 servings">2 servings</p></div>
+  <div data-dinner="quesadillas"><h1>Black bean &amp; cheese quesadillas</h1><p class="context" data-w1="2 servings" data-w2="4 servings">2 servings</p></div>
+  <div data-dinner="wraps"><h1>Egg &amp; salsa breakfast wraps</h1><p class="context" data-w1="2 servings">2 servings</p></div>
+  <div data-dinner="bowls"><h1>Chicken &amp; black bean rice bowls</h1><p class="context" data-w1="2 servings" data-w2="4 servings">2 servings</p></div>
+  <span class="badge">Sample recipe, not kitchen-tested</span>
+
+  <button class="btn-secondary" id="dinner-swap" data-go="swap">Swap this dinner</button>
+  <button class="btn-secondary" id="dinner-undo" data-act="undo-swap" hidden>Undo swap</button>
+  <p class="proto-note" id="dinner-swap-note" hidden>Prototype note: only dinner 3 can be swapped here, and only in the first week.</p>
+
+  <div data-dinner="fried-rice">
+    <h2>Ingredients</h2>
+    <ul class="kv">
+      <li><span>Eggs</span><b data-w1="4" data-w2="8">4</b></li>
+      <li><span>White rice, dry</span><b data-w1="150 g (5.3 oz)" data-w2="300 g (10.6 oz)">150 g (5.3 oz)</b></li>
+      <li><span>Frozen mixed vegetables</span><b data-w1="170 g (6 oz)" data-w2="340 g (12 oz)">170 g (6 oz)</b></li>
+      <li><span>Soy sauce</span><b data-w1="23 ml (0.8 fl oz)" data-w2="45 ml (1.5 fl oz)">23 ml (0.8 fl oz)</b></li>
+    </ul>
+    <h2>Cooking steps</h2>
+    <p class="hint">Have a little cooking oil and water on hand. They aren't on the list.</p>
+    <ol class="steps">
+      <li>Measure the listed rice while it's dry. Cook it with water as directed on the rice package.</li>
+      <li>Cook the frozen vegetables according to the bag. Drain excess water so it doesn't pool in the skillet.</li>
+      <li>Beat the eggs. Warm a little oil in a large skillet over medium heat and stir the eggs until set with no liquid egg left.</li>
+      <li>Add the hot rice and vegetables. Stir in the soy sauce a little at a time and heat until the egg mixture reaches 160°F (71°C). Work in batches if the skillet is crowded.</li>
+    </ol>
+  </div>
+
+  <div data-dinner="quesadillas">
+    <h2>Ingredients</h2>
+    <ul class="kv">
+      <li><span>Flour tortillas</span><b data-w1="4" data-w2="8">4</b></li>
+      <li><span>Black beans</span><b data-w1="½ can" data-w2="1 can">½ can</b></li>
+      <li><span>Shredded cheese</span><b data-w1="100 g (3.5 oz)" data-w2="200 g (7.1 oz)">100 g (3.5 oz)</b></li>
+      <li><span>Salsa</span><b data-w1="75 g (2.6 oz)" data-w2="150 g (5.3 oz)">75 g (2.6 oz)</b></li>
+    </ul>
+    <h2>Cooking steps</h2>
+    <ol class="steps">
+      <li>Drain and rinse the black beans, then measure the portion shown in Ingredients. Lightly mash that portion so it stays put when you flip the tortillas.</li>
+      <li>Spread the beans and cheese over half of each tortilla, dividing the filling evenly. Fold the tortillas over the filling.</li>
+      <li>Toast in batches in a dry skillet over medium heat. Flip when the underside is golden and cook the other side until crisp and the filling is hot and the cheese has melted.</li>
+      <li>Cut into wedges and serve with the salsa.</li>
+    </ol>
+  </div>
+
+  <div data-dinner="wraps">
+    <h2>Ingredients</h2>
+    <ul class="kv">
+      <li><span>Eggs</span><b data-w1="6">6</b></li>
+      <li><span>Flour tortillas</span><b data-w1="4">4</b></li>
+      <li><span>Shredded cheese</span><b data-w1="60 g (2.1 oz)">60 g (2.1 oz)</b></li>
+      <li><span>Salsa</span><b data-w1="100 g (3.5 oz)">100 g (3.5 oz)</b></li>
+    </ul>
+    <h2>Cooking steps</h2>
+    <p class="hint">Have a little cooking oil on hand if your skillet tends to stick. It isn't on the list.</p>
+    <ol class="steps">
+      <li>Beat the eggs in a bowl.</li>
+      <li>Warm a nonstick skillet over medium heat, adding a little oil if needed. Add the eggs and stir gently until they're firm with no liquid egg left.</li>
+      <li>Warm the tortillas in a dry skillet or the microwave so they fold without cracking.</li>
+      <li>Divide the eggs, cheese and salsa among the tortillas, then roll them up.</li>
+    </ol>
+  </div>
+
+  <div data-dinner="bowls">
+    <h2>Ingredients</h2>
+    <ul class="kv">
+      <li><span>Chicken breast</span><b data-w1="350 g (12.3 oz)" data-w2="700 g (24.7 oz)">350 g (12.3 oz)</b></li>
+      <li><span>White rice, dry</span><b data-w1="150 g (5.3 oz)" data-w2="300 g (10.6 oz)">150 g (5.3 oz)</b></li>
+      <li><span>Black beans</span><b data-w1="1 can" data-w2="2 cans">1 can</b></li>
+      <li><span>Salsa</span><b data-w1="125 g (4.4 oz)" data-w2="250 g (8.8 oz)">125 g (4.4 oz)</b></li>
+      <li><span>Shredded cheese</span><b data-w1="50 g (1.8 oz)" data-w2="100 g (3.5 oz)">50 g (1.8 oz)</b></li>
+    </ul>
+    <h2>Cooking steps</h2>
+    <p class="hint">Have water for the rice, plus a little cooking oil if your skillet tends to stick. They aren't on the list.</p>
+    <ol class="steps">
+      <li>Measure the listed rice while it's dry. Cook it with water as directed on the rice package.</li>
+      <li>Cut the chicken into bite-size pieces. Afterward, wash your hands, knife and cutting board with hot, soapy water.</li>
+      <li>Cook the chicken in a large skillet over medium-high heat, stirring now and then, with a little oil if it sticks. Work in batches if the skillet is crowded. Check the thickest pieces with a food thermometer. The chicken is done at 165°F (74°C).</li>
+      <li>Drain and rinse the black beans, then warm the portion shown in Ingredients in a small pot or the microwave.</li>
+      <li>Divide the rice among bowls. Top with the chicken, beans, salsa and cheese.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- swap · Swap dinner 3. Effects are against the starter plan, for 2 people -->
+<section class="screen" id="swap">
+  <div class="bar"><button class="back" data-back>Cancel</button><span class="bar-title">Swap dinner 3</span></div>
+  <p class="sub">Instead of Egg &amp; salsa breakfast wraps. Each choice shows what it does to your list.</p>
+  <ul class="rows opts">
+    <li><button data-act="swap-bowls"><span class="grow"><b>Chicken &amp; black bean rice bowls</b><span class="opt-effect">+$7.88 · adds chicken breast and 1 more can of black beans</span></span><span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button data-act="swap-other"><span class="grow"><b>Turkey &amp; kidney bean chili</b><span class="opt-effect">+$9.36, and chili seasoning has no sample price · adds 5 groceries</span></span></button></li>
+    <li><button data-act="swap-other"><span class="grow"><b>Egg fried rice with vegetables, again</b><span class="opt-effect">+$0.00 · the same packs cover a second night</span></span></button></li>
+    <li><button data-act="swap-other"><span class="grow"><b>Turkey marinara pasta</b><span class="opt-effect">+$8.77 · adds ground turkey, pasta and marinara sauce</span></span></button></li>
+    <li><button data-act="swap-other"><span class="grow"><b>Black bean &amp; cheese quesadillas, again</b><span class="opt-effect">+$0.00 · the same packs cover a second night</span></span></button></li>
+    <li><button data-act="swap-other"><span class="grow"><b>Lentil, carrot &amp; tomato soup</b><span class="opt-effect">+$6.26 · adds lentils, carrots, onions and diced tomatoes</span></span></button></li>
+  </ul>
+  <p class="proto-note">Prototype note: only the first choice is wired.</p>
+</section>
+
+<!-- list1 · Shopping list, week 1 (two people). Two row sets: w1a = starter plan, w1b = after the swap -->
+<section class="screen" id="list1" data-tabs data-tab="list">
+  <h1>Shopping list</h1>
+  <p class="context">3 dinners · 2 people</p>
+  <div class="card">
+    <span class="est-label">Sample estimate</span>
+    <span class="est-value" data-out="total">$18.22</span>
+    <span class="est-sub"><span data-out="count">8</span> dinner groceries · made-up sample prices, not your store's · before tax</span>
+    <span class="est-note"><b>Not counted:</b> Paper towels (extra, no price yet).</span>
+  </div>
+  <div class="notice" data-out="notice" hidden><p></p><button class="btn-text" data-act="notice-off">OK</button></div>
+  <div class="progress">
+    <span data-out="progress">0 of 9 picked up</span>
+    <div class="seg" role="group" aria-label="Show"><button data-act="filter" data-value="left" aria-pressed="false">Left to buy</button><button data-act="filter" data-value="all" aria-pressed="true">All</button></div>
+  </div>
+  <p class="hint" data-out="alldone" hidden>Everything is picked up.</p>
+  <div class="listblock" data-list="w1a"><!--ROWS:w1a-->
+    <div class="group"><h3 class="dept">Dairy &amp; eggs</h3><ul class="rows">
+      <li class="row" data-list="w1a" data-id="eggs" data-key="w1.eggs.1" data-name="Eggs" data-dept="Dairy &amp; eggs" data-cents="249" data-short="1 dozen" data-need="10 eggs" data-uses="1. Egg fried rice with vegetables — 4 eggs|3. Egg &amp; salsa breakfast wraps — 6 eggs" data-home="None" data-buy="1 dozen (12 eggs)" data-left="2 eggs" data-sentence="One dozen is the smallest pack that covers 10 eggs." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Eggs</span><span class="row-qty">1 dozen</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Eggs">Why?</button>
+      </li>
+      <li class="row" data-list="w1a" data-id="cheese" data-key="w1.cheese.1" data-name="Shredded cheese" data-dept="Dairy &amp; eggs" data-cents="429" data-short="1 bag" data-need="160 g (5.6 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 100 g (3.5 oz)|3. Egg &amp; salsa breakfast wraps — 60 g (2.1 oz)" data-home="None" data-buy="1 bag · 16 oz (454 g)" data-left="294 g (10.4 oz)" data-sentence="One 16 oz bag is the smallest pack that covers 160 g (5.6 oz)." data-price="$4.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Shredded cheese</span><span class="row-qty">1 bag · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$4.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Shredded cheese">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Pantry staples</h3><ul class="rows">
+      <li class="row" data-list="w1a" data-id="black-beans" data-key="w1.black-beans.1" data-name="Black beans" data-dept="Pantry staples" data-cents="89" data-short="1 can" data-need="½ can" data-uses="2. Black bean &amp; cheese quesadillas — ½ can" data-home="None" data-buy="1 can · 15.5 oz (439 g)" data-left="½ can" data-sentence="Stores sell whole cans, so ½ rounds up to 1." data-price="$0.89">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Black beans</span><span class="row-qty">1 can</span><span class="row-note" hidden></span></span><span class="row-price">$0.89</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Black beans">Why?</button>
+      </li>
+      <li class="row" data-list="w1a" data-id="tortillas" data-key="w1.tortillas.1" data-name="Flour tortillas" data-dept="Pantry staples" data-cents="279" data-short="1 pack of 10" data-need="8 tortillas" data-uses="2. Black bean &amp; cheese quesadillas — 4 tortillas|3. Egg &amp; salsa breakfast wraps — 4 tortillas" data-home="None" data-buy="1 pack of 10" data-left="2 tortillas" data-sentence="One pack of 10 is the smallest pack that covers 8 tortillas." data-price="$2.79">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Flour tortillas</span><span class="row-qty">1 pack of 10</span><span class="row-note" hidden></span></span><span class="row-price">$2.79</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Flour tortillas">Why?</button>
+      </li>
+      <li class="row" data-list="w1a" data-id="salsa" data-key="w1.salsa.1" data-name="Salsa" data-dept="Pantry staples" data-cents="249" data-short="1 jar" data-need="175 g (6.2 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 75 g (2.6 oz)|3. Egg &amp; salsa breakfast wraps — 100 g (3.5 oz)" data-home="None" data-buy="1 jar · 16 oz (454 g)" data-left="279 g (9.8 oz)" data-sentence="One 16 oz jar is the smallest pack that covers 175 g (6.2 oz)." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Salsa</span><span class="row-qty">1 jar · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Salsa">Why?</button>
+      </li>
+      <li class="row" data-list="w1a" data-id="soy-sauce" data-key="w1.soy-sauce.1" data-name="Soy sauce" data-dept="Pantry staples" data-cents="199" data-short="1 bottle" data-need="23 ml (0.8 fl oz)" data-uses="1. Egg fried rice with vegetables — 23 ml (0.8 fl oz)" data-home="None" data-buy="1 bottle · 10 fl oz (296 ml)" data-left="273 ml (9.2 fl oz)" data-sentence="One 10 fl oz bottle is the smallest pack that covers 23 ml (0.8 fl oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Soy sauce</span><span class="row-qty">1 bottle · 10 fl oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Soy sauce">Why?</button>
+      </li>
+      <li class="row" data-list="w1a" data-id="rice" data-key="w1.rice.1" data-name="White rice" data-dept="Pantry staples" data-cents="199" data-short="1 bag" data-need="150 g (5.3 oz)" data-uses="1. Egg fried rice with vegetables — 150 g (5.3 oz)" data-home="None" data-buy="1 bag · 2 lb (907 g)" data-left="757 g (26.7 oz)" data-sentence="One 2 lb bag is the smallest pack that covers 150 g (5.3 oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">White rice</span><span class="row-qty">1 bag · 2 lb</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? White rice">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Frozen</h3><ul class="rows">
+      <li class="row" data-list="w1a" data-id="frozen-veg" data-key="w1.frozen-veg.1" data-name="Frozen mixed vegetables" data-dept="Frozen" data-cents="129" data-short="1 bag" data-need="170 g (6 oz)" data-uses="1. Egg fried rice with vegetables — 170 g (6 oz)" data-home="None" data-buy="1 bag · 12 oz (340 g)" data-left="170 g (6 oz)" data-sentence="One 12 oz bag is the smallest pack that covers 170 g (6 oz)." data-price="$1.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Frozen mixed vegetables</span><span class="row-qty">1 bag · 12 oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Frozen mixed vegetables">Why?</button>
+      </li>
+    </ul></div>
+  <!--/ROWS:w1a--></div>
+  <div class="listblock" data-list="w1b" hidden><!--ROWS:w1b-->
+    <div class="group"><h3 class="dept">Meat</h3><ul class="rows">
+      <li class="row" data-list="w1b" data-id="chicken-breast" data-key="w1.chicken-breast.1" data-name="Chicken breast" data-dept="Meat" data-cents="699" data-short="1 tray" data-need="350 g (12.3 oz)" data-uses="3. Chicken &amp; black bean rice bowls — 350 g (12.3 oz)" data-home="None" data-buy="1 tray · 1.5 lb (680 g)" data-left="330 g (11.6 oz)" data-sentence="One 1.5 lb tray is the smallest pack that covers 350 g (12.3 oz)." data-price="$6.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Chicken breast</span><span class="row-qty">1 tray · 1.5 lb</span><span class="row-note" hidden></span></span><span class="row-price">$6.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Chicken breast">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Dairy &amp; eggs</h3><ul class="rows">
+      <li class="row" data-list="w1b" data-id="eggs" data-key="w1.eggs.1" data-name="Eggs" data-dept="Dairy &amp; eggs" data-cents="249" data-short="1 dozen" data-need="4 eggs" data-uses="1. Egg fried rice with vegetables — 4 eggs" data-home="None" data-buy="1 dozen (12 eggs)" data-left="8 eggs" data-sentence="One dozen is the smallest pack that covers 4 eggs." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Eggs</span><span class="row-qty">1 dozen</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Eggs">Why?</button>
+      </li>
+      <li class="row" data-list="w1b" data-id="cheese" data-key="w1.cheese.1" data-name="Shredded cheese" data-dept="Dairy &amp; eggs" data-cents="429" data-short="1 bag" data-need="150 g (5.3 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 100 g (3.5 oz)|3. Chicken &amp; black bean rice bowls — 50 g (1.8 oz)" data-home="None" data-buy="1 bag · 16 oz (454 g)" data-left="304 g (10.7 oz)" data-sentence="One 16 oz bag is the smallest pack that covers 150 g (5.3 oz)." data-price="$4.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Shredded cheese</span><span class="row-qty">1 bag · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$4.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Shredded cheese">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Pantry staples</h3><ul class="rows">
+      <li class="row" data-list="w1b" data-id="black-beans" data-key="w1.black-beans.2" data-prev="w1.black-beans.1" data-name="Black beans" data-dept="Pantry staples" data-cents="178" data-short="2 cans" data-need="1½ cans" data-uses="2. Black bean &amp; cheese quesadillas — ½ can|3. Chicken &amp; black bean rice bowls — 1 can" data-home="None" data-buy="2 cans · 15.5 oz (439 g) each" data-left="½ can" data-sentence="Stores sell whole cans, so 1½ rounds up to 2." data-price="$0.89 each · $1.78 for 2">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Black beans</span><span class="row-qty">2 cans</span><span class="row-note" hidden></span></span><span class="row-price">$1.78</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Black beans">Why?</button>
+      </li>
+      <li class="row" data-list="w1b" data-id="tortillas" data-key="w1.tortillas.1" data-name="Flour tortillas" data-dept="Pantry staples" data-cents="279" data-short="1 pack of 10" data-need="4 tortillas" data-uses="2. Black bean &amp; cheese quesadillas — 4 tortillas" data-home="None" data-buy="1 pack of 10" data-left="6 tortillas" data-sentence="One pack of 10 is the smallest pack that covers 4 tortillas." data-price="$2.79">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Flour tortillas</span><span class="row-qty">1 pack of 10</span><span class="row-note" hidden></span></span><span class="row-price">$2.79</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Flour tortillas">Why?</button>
+      </li>
+      <li class="row" data-list="w1b" data-id="salsa" data-key="w1.salsa.1" data-name="Salsa" data-dept="Pantry staples" data-cents="249" data-short="1 jar" data-need="200 g (7.1 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 75 g (2.6 oz)|3. Chicken &amp; black bean rice bowls — 125 g (4.4 oz)" data-home="None" data-buy="1 jar · 16 oz (454 g)" data-left="254 g (9 oz)" data-sentence="One 16 oz jar is the smallest pack that covers 200 g (7.1 oz)." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Salsa</span><span class="row-qty">1 jar · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Salsa">Why?</button>
+      </li>
+      <li class="row" data-list="w1b" data-id="soy-sauce" data-key="w1.soy-sauce.1" data-name="Soy sauce" data-dept="Pantry staples" data-cents="199" data-short="1 bottle" data-need="23 ml (0.8 fl oz)" data-uses="1. Egg fried rice with vegetables — 23 ml (0.8 fl oz)" data-home="None" data-buy="1 bottle · 10 fl oz (296 ml)" data-left="273 ml (9.2 fl oz)" data-sentence="One 10 fl oz bottle is the smallest pack that covers 23 ml (0.8 fl oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Soy sauce</span><span class="row-qty">1 bottle · 10 fl oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Soy sauce">Why?</button>
+      </li>
+      <li class="row" data-list="w1b" data-id="rice" data-key="w1.rice.1" data-name="White rice" data-dept="Pantry staples" data-cents="199" data-short="1 bag" data-need="300 g (10.6 oz)" data-uses="1. Egg fried rice with vegetables — 150 g (5.3 oz)|3. Chicken &amp; black bean rice bowls — 150 g (5.3 oz)" data-home="None" data-buy="1 bag · 2 lb (907 g)" data-left="607 g (21.4 oz)" data-sentence="One 2 lb bag is the smallest pack that covers 300 g (10.6 oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">White rice</span><span class="row-qty">1 bag · 2 lb</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? White rice">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Frozen</h3><ul class="rows">
+      <li class="row" data-list="w1b" data-id="frozen-veg" data-key="w1.frozen-veg.1" data-name="Frozen mixed vegetables" data-dept="Frozen" data-cents="129" data-short="1 bag" data-need="170 g (6 oz)" data-uses="1. Egg fried rice with vegetables — 170 g (6 oz)" data-home="None" data-buy="1 bag · 12 oz (340 g)" data-left="170 g (6 oz)" data-sentence="One 12 oz bag is the smallest pack that covers 170 g (6 oz)." data-price="$1.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Frozen mixed vegetables</span><span class="row-qty">1 bag · 12 oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Frozen mixed vegetables">Why?</button>
+      </li>
+    </ul></div>
+  <!--/ROWS:w1b--></div>
+  <div data-out="athome" hidden><h3 class="dept">At home, not buying</h3><ul class="rows"></ul></div>
+  <div class="group">
+    <h3 class="dept">Extra groceries</h3>
+    <ul class="rows">
+      <li class="row extra" data-key="w1.extra.paper-towels" data-name="Paper towels">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Paper towels</span><span class="row-qty">1 pack</span><span class="row-note" hidden></span></span><span class="row-price none">No price yet</span></button>
+      </li>
+    </ul>
+  </div>
+  <p class="hint">Extras aren't part of the dinner estimate.</p>
+  <button class="btn-secondary" data-act="open-stores">Shop a local store</button>
+</section>
+
+<!-- item · Why this pack. Filled from the tapped row's data- attributes -->
+<section class="screen" id="item">
+  <div class="bar"><button class="back" data-back>‹ List</button><span class="bar-title">Why this pack</span></div>
+  <h1 id="item-name">Black beans</h1>
+  <p class="context" id="item-dept">Pantry staples</p>
+  <div class="card">
+    <h2 id="item-q">Why 1 can?</h2>
+    <div class="kv-row"><span>Your dinners need</span><b id="item-need">½ can</b></div>
+    <ul class="uses" id="item-uses"></ul>
+    <div class="kv-row"><span>You have at home</span><b id="item-home">None</b></div>
+    <div class="kv-row"><span>So you buy</span><b id="item-buy">1 can</b></div>
+    <div class="kv-row"><span>Left over</span><b id="item-left">½ can</b></div>
+    <p id="item-sentence" style="margin:6px 0 0">Stores sell whole cans, so ½ rounds up to 1.</p>
+  </div>
+  <div class="card">
+    <span class="est-label">Sample price</span>
+    <span class="est-sub" id="item-price">$0.89</span>
+    <span class="est-note">Made-up sample price, not your store's.</span>
+    <button class="btn-text" data-act="toast" data-msg="Entering a shelf price isn't part of this prototype.">Use my shelf price</button>
+  </div>
+  <button class="btn-secondary" id="item-home-btn" data-act="home">I have enough at home</button>
+  <button class="btn-primary" data-back>Back to list</button>
+</section>
+
+<!-- more · stub -->
+<section class="screen" id="more" data-tabs data-tab="more">
+  <h1>More</h1>
+  <ul class="rows nav">
+    <li><button data-act="toast" data-msg="The pantry screen isn't part of this prototype. Open a grocery and use 'I have enough at home'."><span class="grow"><b>Pantry</b><span class="row-sub">What you have at home</span></span></button></li>
+    <li><button data-go="later"><span class="grow"><b>Saved weeks</b><span class="row-sub">Week of Nov 9 · use it again</span></span><span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button data-act="toast" data-msg="Settings aren't part of this prototype."><span class="grow"><b>Settings</b><span class="row-sub">Prices and backup</span></span></button></li>
+  </ul>
+</section>
+
+<!-- later · scenario card between week 1 and week 2 -->
+<section class="screen" id="later">
+  <div class="bar"><button class="back" data-back>‹ Back</button></div>
+  <p class="eyebrow">Scenario card · read aloud</p>
+  <h1>One week later</h1>
+  <p class="lead">You saved last week's dinners: Egg fried rice with vegetables, Black bean &amp; cheese quesadillas, and Chicken &amp; black bean rice bowls.</p>
+  <p class="lead">This week you want the same dinners for <b>four people</b>. You have about <b>100 g (3.5 oz) of rice</b> left at home.</p>
+  <p class="proto-note">Prototype note: the store review uses this second week because its basket has one grocery to sort out. It assumes dinner 3 was swapped to chicken rice bowls.</p>
+  <button class="btn-primary" data-go="reuse">Continue</button>
+</section>
+
+<!-- reuse · Reuse last week for four -->
+<section class="screen" id="reuse">
+  <div class="bar"><button class="back" data-back>Cancel</button><span class="bar-title">Reuse last week</span></div>
+  <h1>Week of Nov 9</h1>
+  <p class="context">Saved for 2 people · 3 dinners</p>
+  <div class="card">
+    <h2>Today</h2>
+    <div class="kv-row"><span>Cooking for</span><b>4 people <span class="was">(was 2)</span></b></div>
+    <div class="kv-row"><span>At home: White rice</span><b>100 g (3.5 oz)</b></div>
+    <div class="kv-row"><span>Sample estimate</span><b>$33.98 of $60.00</b></div>
+  </div>
+  <div class="card">
+    <h2>What changes on the list</h2>
+    <ul class="plain">
+      <li>Chicken breast: 2 trays (was 1)</li>
+      <li>Black beans: 3 cans (was 2)</li>
+      <li>White rice: 1 bag covers the 500 g you still need</li>
+      <li>Everything else: same packs as last week</li>
+    </ul>
+  </div>
+  <div class="notice"><p>Using this plan replaces your current dinners and clears last week's check marks. The saved week stays as it was.</p></div>
+  <button class="btn-primary" data-act="use-plan">Use this plan for 4</button>
+</section>
+
+<!-- list2 · Shopping list, week 2 (four people) -->
+<section class="screen" id="list2" data-tabs data-tab="list">
+  <h1>Shopping list</h1>
+  <p class="context">3 dinners · 4 people</p>
+  <div class="card">
+    <span class="est-label">Sample estimate</span>
+    <span class="est-value" data-out="total">$33.98</span>
+    <span class="est-sub"><span data-out="count">9</span> dinner groceries · made-up sample prices, not your store's · before tax</span>
+    <span class="est-note"><b>Not counted:</b> Paper towels (extra, no price yet).</span>
+    <span class="est-note" data-out="sentnote" hidden></span>
+  </div>
+  <div class="progress">
+    <span data-out="progress">0 of 10 picked up</span>
+    <div class="seg" role="group" aria-label="Show"><button data-act="filter" data-value="left" aria-pressed="false">Left to buy</button><button data-act="filter" data-value="all" aria-pressed="true">All</button></div>
+  </div>
+  <p class="hint" data-out="alldone" hidden>Everything is picked up.</p>
+  <div class="listblock" data-list="w2"><!--ROWS:w2-->
+    <div class="group"><h3 class="dept">Meat</h3><ul class="rows">
+      <li class="row" data-list="w2" data-id="chicken-breast" data-key="w2.chicken-breast.2" data-name="Chicken breast" data-dept="Meat" data-cents="1398" data-short="2 trays" data-need="700 g (24.7 oz)" data-uses="3. Chicken &amp; black bean rice bowls — 700 g (24.7 oz)" data-home="None" data-buy="2 trays · 1.5 lb (680 g) each" data-left="660 g (23.3 oz)" data-sentence="One 1.5 lb tray (680 g) is 20 g short of the 700 g these dinners need, so the list rounds up to 2 trays. If a little less is fine, 1 tray would do." data-price="$6.99 each · $13.98 for 2">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Chicken breast</span><span class="row-qty">2 trays · 1.5 lb each</span><span class="row-note" hidden></span></span><span class="row-price">$13.98</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Chicken breast">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Dairy &amp; eggs</h3><ul class="rows">
+      <li class="row" data-list="w2" data-id="eggs" data-key="w2.eggs.1" data-name="Eggs" data-dept="Dairy &amp; eggs" data-cents="249" data-short="1 dozen" data-need="8 eggs" data-uses="1. Egg fried rice with vegetables — 8 eggs" data-home="None" data-buy="1 dozen (12 eggs)" data-left="4 eggs" data-sentence="One dozen is the smallest pack that covers 8 eggs." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Eggs</span><span class="row-qty">1 dozen</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Eggs">Why?</button>
+      </li>
+      <li class="row" data-list="w2" data-id="cheese" data-key="w2.cheese.1" data-name="Shredded cheese" data-dept="Dairy &amp; eggs" data-cents="429" data-short="1 bag" data-need="300 g (10.6 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 200 g (7.1 oz)|3. Chicken &amp; black bean rice bowls — 100 g (3.5 oz)" data-home="None" data-buy="1 bag · 16 oz (454 g)" data-left="154 g (5.4 oz)" data-sentence="One 16 oz bag is the smallest pack that covers 300 g (10.6 oz)." data-price="$4.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Shredded cheese</span><span class="row-qty">1 bag · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$4.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Shredded cheese">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Pantry staples</h3><ul class="rows">
+      <li class="row" data-list="w2" data-id="black-beans" data-key="w2.black-beans.3" data-name="Black beans" data-dept="Pantry staples" data-cents="267" data-short="3 cans" data-need="3 cans" data-uses="2. Black bean &amp; cheese quesadillas — 1 can|3. Chicken &amp; black bean rice bowls — 2 cans" data-home="None" data-buy="3 cans · 15.5 oz (439 g) each" data-left="None" data-sentence="These dinners use 3 cans exactly, so nothing is left over." data-price="$0.89 each · $2.67 for 3">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Black beans</span><span class="row-qty">3 cans</span><span class="row-note" hidden></span></span><span class="row-price">$2.67</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Black beans">Why?</button>
+      </li>
+      <li class="row" data-list="w2" data-id="tortillas" data-key="w2.tortillas.1" data-name="Flour tortillas" data-dept="Pantry staples" data-cents="279" data-short="1 pack of 10" data-need="8 tortillas" data-uses="2. Black bean &amp; cheese quesadillas — 8 tortillas" data-home="None" data-buy="1 pack of 10" data-left="2 tortillas" data-sentence="One pack of 10 is the smallest pack that covers 8 tortillas." data-price="$2.79">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Flour tortillas</span><span class="row-qty">1 pack of 10</span><span class="row-note" hidden></span></span><span class="row-price">$2.79</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Flour tortillas">Why?</button>
+      </li>
+      <li class="row" data-list="w2" data-id="salsa" data-key="w2.salsa.1" data-name="Salsa" data-dept="Pantry staples" data-cents="249" data-short="1 jar" data-need="400 g (14.1 oz)" data-uses="2. Black bean &amp; cheese quesadillas — 150 g (5.3 oz)|3. Chicken &amp; black bean rice bowls — 250 g (8.8 oz)" data-home="None" data-buy="1 jar · 16 oz (454 g)" data-left="54 g (1.9 oz)" data-sentence="One 16 oz jar is the smallest pack that covers 400 g (14.1 oz)." data-price="$2.49">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Salsa</span><span class="row-qty">1 jar · 16 oz</span><span class="row-note" hidden></span></span><span class="row-price">$2.49</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Salsa">Why?</button>
+      </li>
+      <li class="row" data-list="w2" data-id="soy-sauce" data-key="w2.soy-sauce.1" data-name="Soy sauce" data-dept="Pantry staples" data-cents="199" data-short="1 bottle" data-need="45 ml (1.5 fl oz)" data-uses="1. Egg fried rice with vegetables — 45 ml (1.5 fl oz)" data-home="None" data-buy="1 bottle · 10 fl oz (296 ml)" data-left="251 ml (8.5 fl oz)" data-sentence="One 10 fl oz bottle is the smallest pack that covers 45 ml (1.5 fl oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Soy sauce</span><span class="row-qty">1 bottle · 10 fl oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Soy sauce">Why?</button>
+      </li>
+      <li class="row" data-list="w2" data-id="rice" data-key="w2.rice.1" data-name="White rice" data-dept="Pantry staples" data-cents="199" data-short="1 bag" data-need="600 g (21.2 oz)" data-uses="1. Egg fried rice with vegetables — 300 g (10.6 oz)|3. Chicken &amp; black bean rice bowls — 300 g (10.6 oz)" data-home="100 g (3.5 oz)" data-buy="1 bag · 2 lb (907 g)" data-left="407 g (14.4 oz)" data-sentence="You have 100 g (3.5 oz) at home, so you buy 500 g (17.6 oz). One 2 lb bag is the smallest pack that covers 500 g (17.6 oz)." data-price="$1.99">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">White rice</span><span class="row-qty">1 bag · 2 lb</span><span class="row-note" hidden></span></span><span class="row-price">$1.99</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? White rice">Why?</button>
+      </li>
+    </ul></div>
+    <div class="group"><h3 class="dept">Frozen</h3><ul class="rows">
+      <li class="row" data-list="w2" data-id="frozen-veg" data-key="w2.frozen-veg.1" data-name="Frozen mixed vegetables" data-dept="Frozen" data-cents="129" data-short="1 bag" data-need="340 g (12 oz)" data-uses="1. Egg fried rice with vegetables — 340 g (12 oz)" data-home="None" data-buy="1 bag · 12 oz (340 g)" data-left="None" data-sentence="One 12 oz bag is exactly what these dinners need." data-price="$1.29">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Frozen mixed vegetables</span><span class="row-qty">1 bag · 12 oz</span><span class="row-note" hidden></span></span><span class="row-price">$1.29</span></button>
+        <button class="row-why" data-act="why" aria-label="Why? Frozen mixed vegetables">Why?</button>
+      </li>
+    </ul></div>
+  <!--/ROWS:w2--></div>
+  <div class="group">
+    <h3 class="dept">Extra groceries</h3>
+    <ul class="rows">
+      <li class="row extra" data-key="w2.extra.paper-towels" data-name="Paper towels">
+        <button class="row-check" data-act="toggle" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="row-main"><span class="row-name">Paper towels</span><span class="row-qty">1 pack</span><span class="row-note" hidden></span></span><span class="row-price none">No price yet</span></button>
+      </li>
+    </ul>
+  </div>
+  <p class="hint">Extras aren't part of the dinner estimate.</p>
+  <button class="btn-secondary" data-act="open-stores">Shop a local store</button>
+</section>
+
+<!-- stores · Shop a local store -->
+<section class="screen" id="stores">
+  <div class="bar"><button class="back" data-back>‹ List</button><span class="bar-title">Shop a local store</span></div>
+  <h1>Where are you shopping?</h1>
+  <p class="sub">What Pantry Plan can do depends on the store.</p>
+  <ul class="rows opts">
+    <li><button data-act="store" data-store="kroger"><span class="grow"><b>Kroger</b><span class="opt-effect">Review a pickup basket here, then finish at Kroger.</span></span><span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button data-act="store" data-store="Walmart"><span class="grow"><b>Walmart</b><span class="opt-effect">Opens Walmart. Pantry Plan can't fill a Walmart cart, so keep your checklist open.</span></span></button></li>
+    <li><button data-act="store" data-store="Sam's Club"><span class="grow"><b>Sam's Club</b><span class="opt-effect">Opens Sam's Club, where you need a membership. Keep your checklist open.</span></span></button></li>
+    <li><button data-act="store" data-store="Harps"><span class="grow"><b>Harps</b><span class="opt-effect">Opens Harps online shopping. Keep your checklist open.</span></span></button></li>
+  </ul>
+  <p class="hint">Your shopping list stays in Pantry Plan whichever store you choose.</p>
+</section>
+
+<!-- kroger · Kroger pickup basket review (sample data; week 2). Sums come from data-cents and data-packs -->
+<section class="screen" id="kroger">
+  <div class="bar"><button class="back" data-back>‹ Stores</button><span class="bar-title">Kroger pickup basket</span></div>
+  <p class="sim-chip">Sample store data. Not real Kroger prices.</p>
+  <div class="summary"><span><b>Example Kroger</b> · sample store</span><button class="btn-text" data-go="stores">Change store</button></div>
+  <div class="card">
+    <span class="est-label" id="k-label">Pickup estimate so far</span>
+    <span class="est-value" id="k-total">$20.31</span>
+    <span class="est-sub" id="k-sub">7 of 9 dinner groceries · checked 2:14 PM · before tax and fees</span>
+    <span class="est-note" id="k-note">White rice and chicken breast aren't included yet.</span>
+  </div>
+  <div id="k-needs">
+    <h3 class="dept">Needs your choice (1)</h3>
+    <ul class="rows opts">
+      <li><button data-go="rice"><span class="grow"><b>White rice</b><span class="opt-effect">Buy 500 g (17.6 oz). We couldn't pick a bag for you.</span></span><span class="pill">Choose</span></button></li>
+    </ul>
+  </div>
+  <h3 class="dept" id="k-ready-h">Ready to send (7)</h3>
+  <ul class="rows" id="k-ready">
+    <li class="krow" data-id="eggs" data-cents="279" data-packs="1"><span class="grow"><b>Eggs</b><span class="opt-effect">Large Eggs, 12 ct · 1 pack</span></span><span class="row-price">$2.79</span></li>
+    <li class="krow" data-id="cheese" data-cents="449" data-packs="1"><span class="grow"><b>Shredded cheese</b><span class="opt-effect">Shredded Cheddar Cheese, 16 oz · 1 bag</span></span><span class="row-price">$4.49</span></li>
+    <li class="krow" data-id="black-beans" data-cents="357" data-packs="3"><span class="grow"><b>Black beans</b><span class="opt-effect">Canned Black Beans, 15 oz · 3 cans at $1.19</span></span><span class="row-price">$3.57</span></li>
+    <li class="krow" data-id="tortillas" data-cents="299" data-packs="1"><span class="grow"><b>Flour tortillas</b><span class="opt-effect">Flour Tortillas, 10 ct · 1 pack</span></span><span class="row-price">$2.99</span></li>
+    <li class="krow" data-id="salsa" data-cents="269" data-packs="1"><span class="grow"><b>Salsa</b><span class="opt-effect">Medium Salsa, 16 oz · 1 jar</span></span><span class="row-price">$2.69</span></li>
+    <li class="krow" data-id="soy-sauce" data-cents="229" data-packs="1"><span class="grow"><b>Soy sauce</b><span class="opt-effect">Soy Sauce, 10 fl oz · 1 bottle</span></span><span class="row-price">$2.29</span></li>
+    <li class="krow" data-id="frozen-veg" data-cents="149" data-packs="1"><span class="grow"><b>Frozen mixed vegetables</b><span class="opt-effect">Frozen Mixed Vegetables, 12 oz · 1 bag</span></span><span class="row-price">$1.49</span></li>
+    <li class="krow" id="k-rice" hidden><span class="grow"><b>White rice</b><span class="opt-effect" id="k-rice-detail">Long Grain White Rice, 32 oz · 1 bag</span></span><span class="row-price" id="k-rice-price">$2.49</span><button class="btn-text" data-go="rice">Change</button></li>
+  </ul>
+  <h3 class="dept" id="k-stay-h">Staying on your checklist (2)</h3>
+  <ul class="rows" id="k-stay">
+    <li class="krow"><span class="grow"><b>Chicken breast</b><span class="opt-effect">Sold by weight at this store, so there's no fixed pack to send.</span></span></li>
+    <li class="krow" id="k-stay-rice" hidden><span class="grow"><b>White rice</b><span class="opt-effect">You chose to buy it in the store.</span></span><button class="btn-text" data-go="rice">Change</button></li>
+    <li class="krow"><span class="grow"><b>Paper towels</b><span class="opt-effect">Extra grocery. Extras aren't sent to stores.</span></span></li>
+  </ul>
+  <button class="btn-primary" id="k-continue" data-go="confirm" disabled>Choose a rice to continue</button>
+</section>
+
+<!-- rice · Choose a rice -->
+<section class="screen" id="rice">
+  <div class="bar"><button class="back" data-back>Cancel</button><span class="bar-title">Choose a rice</span></div>
+  <h1>White rice</h1>
+  <p class="sub">Your dinners need 600 g. You have 100 g at home. <b>Buy 500 g (17.6 oz).</b></p>
+  <p class="sim-chip">Sample store data. Not real Kroger prices.</p>
+  <ul class="rows opts">
+    <li><button data-act="rice" data-choice="a"><span class="grow"><b>1 bag · 32 oz</b><span class="opt-effect">Long Grain White Rice · covers it, about 14 oz left</span><span class="opt-effect">Estimate becomes $22.80</span></span><span class="row-price">$2.49</span></button></li>
+    <li><button data-act="rice" data-choice="b"><span class="grow"><b>2 bags · 16 oz each</b><span class="opt-effect">Long Grain White Rice · $1.39 each · covers it, about 14 oz left</span><span class="opt-effect">Estimate becomes $23.09</span></span><span class="row-price">$2.78</span></button></li>
+    <li class="krow unavail"><span class="grow"><b>1 bag · 16 oz</b><span class="opt-effect">1.6 oz short for two rice dinners</span></span><span class="row-price">$1.39</span></li>
+    <li><button data-act="rice" data-choice="keep"><span class="grow"><b>Keep rice on my checklist</b><span class="opt-effect">Buy it in the store yourself. Estimate stays $20.31</span></span></button></li>
+  </ul>
+  <button class="btn-text" data-act="toast" data-msg="Searching the store isn't part of this prototype.">Search Kroger for another rice</button>
+</section>
+
+<!-- confirm · Before you continue -->
+<section class="screen" id="confirm">
+  <div class="bar"><button class="back" data-back>‹ Basket</button><span class="bar-title">Before you continue</span></div>
+  <h1 id="c-title">Add 8 groceries to your Kroger cart?</h1>
+  <ul class="plain big">
+    <li id="c-packs">Adds 10 packs to whatever is already in your Kroger cart.</li>
+    <li>Does <b>not</b> place an order, pay, or pick a pickup time. You do that at Kroger.</li>
+    <li>Kroger's cart shows the real prices. Ours is an estimate from a few minutes ago.</li>
+    <li>Choose Example Kroger as your pickup store there. Pantry Plan can't set it for you.</li>
+    <li id="c-stay">Staying on your Pantry Plan checklist: Chicken breast, Paper towels.</li>
+  </ul>
+  <p class="sim">Simulated in this prototype. Nothing will be sent to Kroger.</p>
+  <button class="btn-primary" data-act="send">Add to Kroger cart</button>
+  <button class="btn-secondary" data-back>Not yet</button>
+</section>
+
+<!-- sent · Sent (simulated), with a "couldn't confirm" variant -->
+<section class="screen" id="sent">
+  <p class="sim">SIMULATED. Nothing was sent to Kroger.</p>
+  <div id="sent-ok" style="display:flex;flex-direction:column;gap:10px">
+    <h1>Sent to your Kroger cart</h1>
+    <p class="context">2:16 PM · <span id="s-count">8 groceries</span> · Example Kroger</p>
+    <div class="card">
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li>Open your Kroger cart and check the <span id="s-count2">8</span> groceries.</li>
+        <li>Choose Example Kroger and a pickup time.</li>
+        <li>Pay at Kroger. That places the order.</li>
+      </ol>
+      <p class="hint">Pantry Plan can't see your Kroger cart or your order.</p>
+    </div>
+    <div class="card"><h2 id="s-stay-h">Still on your checklist (2)</h2><p id="s-stay" style="margin:0">Chicken breast · Paper towels</p></div>
+    <button class="btn-primary" data-act="back-to-list2">Back to shopping list</button>
+    <button class="btn-text" data-act="toast" data-msg="Simulated: this would open your Kroger cart.">Open Kroger cart</button>
+    <button class="btn-text" data-act="unsure-on">Moderator: show the "couldn't confirm" state</button>
+  </div>
+  <div id="sent-unsure" style="display:flex;flex-direction:column;gap:10px" hidden>
+    <h1>We couldn't confirm this reached Kroger</h1>
+    <p class="lead">Look at your Kroger cart before trying again. Sending again would add everything twice.</p>
+    <button class="btn-secondary" data-act="toast" data-msg="Simulated: this would open your Kroger cart.">Open Kroger cart</button>
+    <button class="btn-primary" data-act="unsure-there">I checked: they're there</button>
+    <button class="btn-secondary" data-act="unsure-not">I checked: they're not there</button>
+  </div>
+  <button class="btn-text" data-act="restart">Restart prototype</button>
+</section>
+
+</div><!-- /.screens -->
+
+<nav class="tabs" aria-label="Main" hidden>
+  <button data-act="tab" data-tab="dinners">Dinners</button>
+  <button data-act="tab" data-tab="list">Shopping list</button>
+  <button data-act="tab" data-tab="more">More</button>
+</nav>
+</div><!-- /.phone -->
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-act" hidden></button></div>
+<pre id="selftest" hidden></pre>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const money = c => '$' + (c / 100).toFixed(2);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const out = (scr, name) => $('[data-out="' + name + '"]', scr);
+
+  // Sample store choices for rice (week 2 needs 500 g to buy). Made-up prices.
+  const RICE = {
+    a: { cents: 249, packs: 1, detail: 'Long Grain White Rice, 32 oz · 1 bag' },
+    b: { cents: 278, packs: 2, detail: 'Long Grain White Rice, 16 oz · 2 bags at $1.39' }
+  };
+
+  function fresh() {
+    return { variant: 'A', people: 2, dinners: 3, budget: '60', custom: false, setupFrom: 'start',
+      swapped: false, home: new Set(), homeAtSwap: new Set(), checks: new Set(), filter: 'all', noticeOff: false,
+      week: 1, dinner: 1, itemRow: null, rice: null, sent: false, unsure: false, stack: [] };
+  }
+  let S = fresh();
+
+  /* ---------- navigation ---------- */
+  function show(id) {
+    if (id === 'item' && !S.itemRow) S.itemRow = $('.row[data-list="' + listName() + '"][data-id="black-beans"]');
+    $$('.screen').forEach(s => s.classList.toggle('is-active', s.id === id));
+    render();
+    $('.screens').scrollTop = 0; window.scrollTo(0, 0);
+    $('#mod-screen').textContent = id; $('#mod-goto').value = id;
+  }
+  function go(id) { const cur = $('.screen.is-active'); if (cur && cur.id !== id) S.stack.push(cur.id); show(id); }
+  function back() { show(S.stack.pop() || 'start'); }
+  function root(id) { S.stack = []; show(id); }
+
+  /* ---------- data helpers ---------- */
+  function listName() { return S.week === 2 ? 'w2' : (S.swapped ? 'w1b' : 'w1a'); }
+  function dinnerRows(list) { return $$('.row[data-list="' + list + '"]'); }
+  function isHome(r) { return r.dataset.list !== 'w2' && S.home.has(r.dataset.id); }
+  function stats(list) {
+    const rows = dinnerRows(list).filter(r => !isHome(r));
+    return { cents: rows.reduce((a, r) => a + Number(r.dataset.cents), 0), count: rows.length };
+  }
+  function basket() {
+    const ready = $$('#k-ready .krow[data-cents]');
+    let cents = ready.reduce((a, r) => a + Number(r.dataset.cents), 0);
+    let packs = ready.reduce((a, r) => a + Number(r.dataset.packs), 0);
+    let n = ready.length;
+    const chosen = S.rice === 'a' || S.rice === 'b';
+    if (chosen) { cents += RICE[S.rice].cents; packs += RICE[S.rice].packs; n += 1; }
+    const stay = S.rice === 'keep' ? ['Chicken breast', 'White rice', 'Paper towels'] : ['Chicken breast', 'Paper towels'];
+    const ids = new Set(ready.map(r => r.dataset.id)); if (chosen) ids.add('rice');
+    return { cents, packs, n, stay, ids, chosen };
+  }
+
+  /* ---------- rendering ---------- */
+  function render() {
+    const active = $('.screen.is-active');
+    $('.tabs').hidden = !active.hasAttribute('data-tabs');
+    $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === active.dataset.tab ? 'page' : 'false'));
+    renderSetup(); renderPlan(); renderList('list1'); renderList('list2'); renderDinner(); renderKroger();
+  }
+  function renderSetup() {
+    $('#val-people').textContent = S.people; $('#val-dinners').textContent = S.dinners;
+    const fromPlan = S.setupFrom === 'plan';
+    $('#setup-title').textContent = fromPlan ? 'Change setup' : 'Three quick questions';
+    $('#setup-sub').textContent = fromPlan ? 'Your plan updates when you tap Done.' : 'You can change any of these later.';
+    $('#setup-cta').textContent = fromPlan ? 'Done' : 'Make my plan';
+  }
+  function renderPlan() {
+    const st = stats(listName()); const w2 = S.week === 2;
+    $('#plan-hint').hidden = !(S.variant === 'A' && !w2 && !S.swapped);
+    $('#plan-note').hidden = !(S.custom && !w2);
+    $('#plan-household').textContent = w2 ? '3 dinners for 4 people' : '3 dinners for 2 people';
+    $('#plan-change').hidden = w2;
+    $('#plan-total').textContent = money(st.cents);
+    $('#plan-budget').textContent = (S.budget === '' ? 'No dinner budget set' : 'of your $60.00 dinner budget') + ' · before tax';
+    $('#plan-list-btn').textContent = 'Shopping list · ' + st.count + ' groceries';
+    $('#plan-d3').textContent = (S.swapped || w2) ? 'Chicken & black bean rice bowls' : 'Egg & salsa breakfast wraps';
+    $('#plan-undo').hidden = !(S.swapped && !w2);
+    $('#plan-banner').hidden = !(S.swapped && !w2);
+  }
+  function setRow(r, on, note, partial, sent) {
+    r.classList.toggle('is-checked', on); r.classList.toggle('is-partial', !!partial); r.classList.toggle('is-sent', !!sent);
+    $('.row-check', r).setAttribute('aria-pressed', String(on));
+    const n = $('.row-note', r); n.textContent = note; n.hidden = !note;
+  }
+  function renderList(screenId) {
+    const scr = $('#' + screenId); const w2 = screenId === 'list2';
+    const list = w2 ? 'w2' : (S.swapped ? 'w1b' : 'w1a');
+    $$('.listblock', scr).forEach(b => { b.hidden = b.dataset.list !== list; });
+    const rows = dinnerRows(list); const extras = $$('.row.extra', scr); const b = basket();
+    let picked = 0, total = 0, cents = 0, count = 0, shown = 0;
+    rows.forEach(r => {
+      const home = isHome(r); const on = S.checks.has(r.dataset.key);
+      const partial = !on && r.dataset.prev && S.checks.has(r.dataset.prev);
+      const sent = w2 && S.sent && !on && b.ids.has(r.dataset.id);
+      setRow(r, on, partial ? '1 of 2 in your cart · pick up 1 more' : (sent ? 'In Kroger cart' : ''), partial, sent);
+      r.hidden = home || (S.filter === 'left' && on);
+      if (!home) { total += 1; count += 1; cents += Number(r.dataset.cents); if (on) picked += 1; }
+      if (!r.hidden) shown += 1;
+    });
+    extras.forEach(r => {
+      const on = S.checks.has(r.dataset.key); setRow(r, on, '', false, false);
+      r.hidden = S.filter === 'left' && on; total += 1; if (on) picked += 1; if (!r.hidden) shown += 1;
+    });
+    $$('.group', scr).forEach(g => { g.hidden = !$$('.row', g).some(r => !r.hidden); });
+    out(scr, 'total').textContent = money(cents);
+    out(scr, 'count').textContent = count;
+    out(scr, 'progress').textContent = picked + ' of ' + total + ' picked up';
+    out(scr, 'alldone').hidden = shown > 0;
+    $$('.seg button', scr).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.value === S.filter)));
+
+    const ah = out(scr, 'athome');
+    if (ah) {
+      const homeRows = rows.filter(isHome);
+      ah.hidden = homeRows.length === 0;
+      $('ul', ah).innerHTML = homeRows.map(r => '<li class="krow"><span class="grow"><b>' + esc(r.dataset.name) +
+        '</b><span class="opt-effect">You said you have enough at home.</span></span><button class="btn-text" data-act="home-undo" data-id="' +
+        esc(r.dataset.id) + '">Undo</button></li>').join('');
+    }
+    const nt = out(scr, 'notice');
+    if (nt) {
+      let msg = '';
+      if (S.swapped && !S.noticeOff) {
+        msg = 'Your list changed after the swap. New: Chicken breast. ';
+        msg += (S.checks.has('w1.black-beans.1') && !S.checks.has('w1.black-beans.2'))
+          ? 'Black beans: now 2 cans, and you have 1 in your cart. ' : 'Black beans: now 2 cans (was 1). ';
+        if (S.homeAtSwap.has('rice') && S.home.has('rice')) msg += 'White rice is marked as at home. You now need 300 g (10.6 oz), up from 150 g. Still enough?';
+      }
+      nt.hidden = !msg; $('p', nt).textContent = msg.trim();
+    }
+    const sn = out(scr, 'sentnote');
+    if (sn) { sn.hidden = !S.sent; sn.textContent = 'In your Kroger cart: ' + b.n + ' groceries. Still to buy yourself: ' + b.stay.join(', ') + '.'; }
+  }
+  function renderDinner() {
+    const n = S.dinner; const w2 = S.week === 2;
+    const key = n === 1 ? 'fried-rice' : n === 2 ? 'quesadillas' : ((S.swapped || w2) ? 'bowls' : 'wraps');
+    $('#dinner-title').textContent = 'Dinner ' + n;
+    $$('#dinner [data-dinner]').forEach(el => { el.hidden = el.dataset.dinner !== key; });
+    $$('#dinner [data-w1]').forEach(el => { el.textContent = (w2 && el.dataset.w2) ? el.dataset.w2 : el.dataset.w1; });
+    const canSwap = n === 3 && !w2;
+    $('#dinner-swap').hidden = !(canSwap && !S.swapped);
+    $('#dinner-undo').hidden = !(canSwap && S.swapped);
+    $('#dinner-swap-note').hidden = canSwap;
+  }
+  function fillItem() {
+    const r = S.itemRow; if (!r) return; const d = r.dataset;
+    $('#item-name').textContent = d.name; $('#item-dept').textContent = d.dept;
+    $('#item-q').textContent = 'Why ' + d.short + '?';
+    $('#item-need').textContent = d.need;
+    $('#item-uses').innerHTML = d.uses.split('|').map(u => '<li>' + esc(u) + '</li>').join('');
+    $('#item-home').textContent = d.home; $('#item-buy').textContent = d.buy; $('#item-left').textContent = d.left;
+    $('#item-sentence').textContent = d.sentence; $('#item-price').textContent = d.price;
+    $('#item-home-btn').hidden = d.list === 'w2';
+  }
+  function renderKroger() {
+    const b = basket();
+    $('#k-label').textContent = S.rice ? 'Pickup estimate' : 'Pickup estimate so far';
+    $('#k-total').textContent = money(b.cents);
+    $('#k-sub').textContent = b.n + ' of 9 dinner groceries · checked 2:14 PM · before tax and fees';
+    $('#k-note').textContent = S.rice === 'keep' ? "White rice and chicken breast aren't included."
+      : (S.rice ? "Chicken breast isn't included." : "White rice and chicken breast aren't included yet.");
+    $('#k-needs').hidden = !!S.rice;
+    $('#k-ready-h').textContent = 'Ready to send (' + b.n + ')';
+    $('#k-rice').hidden = !b.chosen;
+    if (b.chosen) { $('#k-rice-detail').textContent = RICE[S.rice].detail; $('#k-rice-price').textContent = money(RICE[S.rice].cents); }
+    $('#k-stay-rice').hidden = S.rice !== 'keep';
+    $('#k-stay-h').textContent = 'Staying on your checklist (' + b.stay.length + ')';
+    const c = $('#k-continue'); c.disabled = !S.rice;
+    c.textContent = S.rice ? 'Continue to Kroger · ' + b.n + ' groceries' : 'Choose a rice to continue';
+    $('#c-title').textContent = 'Add ' + b.n + ' groceries to your Kroger cart?';
+    $('#c-packs').textContent = 'Adds ' + b.packs + ' packs to whatever is already in your Kroger cart.';
+    $('#c-stay').textContent = 'Staying on your Pantry Plan checklist: ' + b.stay.join(', ') + '.';
+    $('#sent-ok').hidden = S.unsure; $('#sent-unsure').hidden = !S.unsure;
+    $('#s-count').textContent = b.n + ' groceries'; $('#s-count2').textContent = b.n;
+    $('#s-stay-h').textContent = 'Still on your checklist (' + b.stay.length + ')';
+    $('#s-stay').textContent = b.stay.join(' · ');
+  }
+
+  /* ---------- toast ---------- */
+  let toastTimer = null;
+  function toast(msg, label, fn) {
+    const t = $('#toast'), a = $('#toast-act');
+    $('#toast-msg').textContent = msg; a.hidden = !label; a.textContent = label || '';
+    a.onclick = () => { t.hidden = true; if (fn) fn(); };
+    t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+  }
+
+  /* ---------- actions ---------- */
+  function startVariant(v) {
+    S = fresh(); S.variant = v;
+    if (v === 'B') { S.budget = ''; S.setupFrom = 'start'; $('#budget').value = ''; S.stack = ['start']; show('setup'); }
+    else root('plan');
+    setMenu(false);
+  }
+  function setMenu(open) { $('#mod-panel').hidden = !open; $('[data-act="modmenu"]').setAttribute('aria-expanded', String(open)); }
+  function act(name, t) {
+    switch (name) {
+      case 'modmenu': setMenu($('#mod-panel').hidden); break;
+      case 'restart': S = fresh(); root('start'); setMenu(false); $('#toast').hidden = true; break;
+      case 'variantA': startVariant('A'); break;
+      case 'variantB': startVariant('B'); break;
+      case 'jump2': root('later'); setMenu(false); break;
+      case 'theme': {
+        const el = document.documentElement;
+        const dark = el.dataset.theme ? el.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        el.dataset.theme = dark ? 'light' : 'dark'; break;
+      }
+      case 'open-setup': S.setupFrom = 'plan'; $('#budget').value = S.budget; go('setup'); break;
+      case 'step': {
+        const f = t.dataset.field, max = f === 'people' ? 8 : 7;
+        S[f] = Math.min(max, Math.max(1, S[f] + Number(t.dataset.delta))); render(); break;
+      }
+      case 'setup-done': {
+        S.budget = $('#budget').value.trim().replace(/^\$/, '');
+        S.custom = S.people !== 2 || S.dinners !== 3 || (S.budget !== '' && Number(S.budget) !== 60);
+        root('plan'); break;
+      }
+      case 'open-list': root(S.week === 2 ? 'list2' : 'list1'); break;
+      case 'tab': root(t.dataset.tab === 'dinners' ? 'plan' : t.dataset.tab === 'more' ? 'more' : (S.week === 2 ? 'list2' : 'list1')); break;
+      case 'open-dinner': S.dinner = Number(t.dataset.n); go('dinner'); break;
+      case 'swap-bowls': S.homeAtSwap = new Set(S.home); S.swapped = true; S.noticeOff = false; root('plan'); break;
+      case 'swap-other': toast('Only Chicken & black bean rice bowls is wired in this prototype.'); break;
+      case 'undo-swap': S.swapped = false; render(); break;
+      case 'toggle': {
+        const row = t.closest('.row'), k = row.dataset.key;
+        if (S.checks.has(k)) { S.checks.delete(k); render(); }
+        else { S.checks.add(k); render(); toast(row.dataset.name + ' picked up', 'Undo', () => { S.checks.delete(k); render(); }); }
+        break;
+      }
+      case 'why': S.itemRow = t.closest('.row'); fillItem(); go('item'); break;
+      case 'home': {
+        const r = S.itemRow; if (!r) break;
+        S.home.add(r.dataset.id); back();
+        toast(r.dataset.name + " moved to 'At home'. The estimate is now " + money(stats(listName()).cents) + '.'); break;
+      }
+      case 'home-undo': S.home.delete(t.dataset.id); render(); break;
+      case 'filter': S.filter = t.dataset.value; render(); break;
+      case 'notice-off': S.noticeOff = true; render(); break;
+      case 'open-stores': go('stores'); break;
+      case 'store':
+        if (t.dataset.store === 'kroger') go(S.week === 2 ? 'kroger' : 'later');
+        else toast('Simulated: this would open ' + t.dataset.store + '. Your checklist stays in Pantry Plan.');
+        break;
+      case 'use-plan': S.week = 2; S.filter = 'all'; root('list2'); toast("Now planning for 4 people. Last week's check marks were cleared."); break;
+      case 'rice': S.rice = t.dataset.choice; back(); break;
+      case 'send': S.sent = true; S.unsure = false; root('sent'); break;
+      case 'back-to-list2': root('list2'); break;
+      case 'unsure-on': S.unsure = true; render(); break;
+      case 'unsure-there': S.unsure = false; render(); break;
+      case 'unsure-not': S.unsure = false; S.sent = false; S.stack = ['kroger']; show('confirm'); break;
+      case 'toast': toast(t.dataset.msg); break;
+    }
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-act],[data-go],[data-back]'); if (!t || t.disabled) return;
+    if (t.dataset.act) act(t.dataset.act, t);
+    else if (t.hasAttribute('data-back')) back();
+    else go(t.dataset.go);
+  });
+
+  /* ---------- moderator "go to" ---------- */
+  const goto = $('#mod-goto');
+  goto.innerHTML = $$('.screen').map(s => '<option>' + s.id + '</option>').join('');
+  goto.addEventListener('change', () => { if (goto.value === 'list2' || goto.value === 'kroger') S.week = 2; root(goto.value); setMenu(false); });
+
+  /* ---------- open a state from the address bar ---------- */
+  function applyState(qs) {
+    const q = new URLSearchParams(qs);
+    const list = k => (q.get(k) || '').split(',').filter(Boolean);
+    S = fresh(); $('#toast').hidden = true;
+    if (q.get('variant') === 'B') { S.variant = 'B'; S.budget = q.has('budget') ? q.get('budget') : ''; }
+    if (q.get('from') === 'plan') S.setupFrom = 'plan';
+    $('#budget').value = S.budget;
+    if (q.get('swapped') === '1') S.swapped = true;
+    list('home').forEach(id => { S.home.add(id); if (q.get('homefirst') === '1') S.homeAtSwap.add(id); });
+    list('check').forEach(k => S.checks.add(k));
+    if (q.get('filter')) S.filter = q.get('filter');
+    if (q.get('week') === '2') S.week = 2;
+    if (q.get('rice')) S.rice = q.get('rice');
+    if (q.get('sent') === '1') S.sent = true;
+    if (q.get('unsure') === '1') S.unsure = true;
+    if (q.get('dinner')) S.dinner = Number(q.get('dinner'));
+    S.stack = list('stack');
+    if (q.get('item')) S.itemRow = $('.row[data-key="' + q.get('item') + '"][data-list="' + listName() + '"]') || $('.row[data-key="' + q.get('item') + '"]');
+    const id = q.get('screen');
+    show(id && document.getElementById(id) ? id : 'start');
+    fillItem();
+  }
+  function applyQuery() {
+    const q = new URLSearchParams(location.search);
+    if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+    if (q.get('mod') === '0') $('#mod').hidden = true;
+    applyState(location.search);
+    if (q.get('selftest') === '1') selfTest();
+    if (q.get('probe')) probe(JSON.parse(q.get('probe')));
+  }
+  /* For the frame map: ?probe={"frames":[query,...],"edges":[{"q":query,"sel":css},...]} reports each
+     frame's visible text and where each tap lands. Used by the checking script, not by people. */
+  function probe(job) {
+    const vis = () => {
+      const a = $('.screen.is-active');
+      return { at: a.id, text: a.innerText, tabs: $('.tabs').hidden ? '' :
+        $$('.tabs button').map(b => b.textContent + (b.getAttribute('aria-current') === 'page' ? ' (active)' : '')).join(' | ') };
+    };
+    const frames = (job.frames || []).map(q => { applyState(q); return Object.assign({ q: q }, vis()); });
+    const edges = (job.edges || []).map(e => {
+      applyState(e.q); const el = $(e.sel);
+      if (!el) return Object.assign({}, e, { got: '(control not found)' });
+      const label = (el.getAttribute('aria-label') || el.innerText || el.textContent).trim().replace(/\s*\n\s*/g, ' / ').replace(/\s+/g, ' ');
+      el.click();
+      return Object.assign({}, e, { label: label, got: $('.screen.is-active').id, toast: $('#toast').hidden ? '' : $('#toast-msg').textContent });
+    });
+    S = fresh(); show('start'); $('#toast').hidden = true;
+    const pre = $('#selftest'); pre.hidden = false; pre.textContent = 'PROBE ' + JSON.stringify({ frames: frames, edges: edges });
+  }
+
+  /* ---------- built-in checks: open with ?selftest=1 ---------- */
+  function selfTest() {
+    const res = [];
+    const ok = (name, cond, got) => res.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' (got: ' + got + ')'));
+    const click = sel => { const el = $(sel); if (!el) { res.push('FAIL missing ' + sel); return; } el.click(); };
+    const at = () => $('.screen.is-active').id;
+    const txt = sel => { const el = $(sel); return el ? el.textContent.trim() : '(missing ' + sel + ')'; };
+    const is = (name, sel, want) => ok(name, txt(sel) === want, txt(sel));
+    const on = (name, want) => ok(name, at() === want, at());
+
+    const ids = new Set($$('.screen').map(s => s.id));
+    $$('[data-go]').forEach(el => ok('tap target exists: ' + el.dataset.go, ids.has(el.dataset.go), 'no such screen'));
+    ok('rows generated', dinnerRows('w1a').length === 8 && dinnerRows('w1b').length === 9 && dinnerRows('w2').length === 9,
+      [dinnerRows('w1a').length, dinnerRows('w1b').length, dinnerRows('w2').length].join('/'));
+
+    // Option A: plan first
+    S = fresh(); show('start');
+    click('#start [data-act="variantA"]'); on('A opens the plan', 'plan');
+    ok('A shows the starter hint', !$('#plan-hint').hidden, 'hidden');
+    is('starter plan total', '#plan-total', '$18.22');
+    is('starter plan button', '#plan-list-btn', 'Shopping list · 8 groceries');
+    click('#plan-list-btn'); on('plan opens list', 'list1');
+    is('list total', '#list1 [data-out="total"]', '$18.22');
+    is('list progress', '#list1 [data-out="progress"]', '0 of 9 picked up');
+    click('.row[data-list="w1a"][data-id="tortillas"] .row-check');
+    click('.row[data-list="w1a"][data-id="black-beans"] .row-check');
+    is('two checks', '#list1 [data-out="progress"]', '2 of 9 picked up');
+    click('.row[data-list="w1a"][data-id="black-beans"] .row-why'); on('why opens item', 'item');
+    is('beans question', '#item-q', 'Why 1 can?'); is('beans need', '#item-need', '½ can'); is('beans left', '#item-left', '½ can');
+    click('#item .btn-primary[data-back]'); on('item back to list', 'list1');
+
+    // Swap dinner 3
+    click('.tabs [data-tab="dinners"]'); click('[data-act="open-dinner"][data-n="3"]'); on('dinner 3 opens', 'dinner');
+    ok('dinner 3 shows wraps', !$('#dinner [data-dinner="wraps"]').hidden, 'hidden');
+    click('#dinner-swap'); on('swap sheet', 'swap');
+    click('[data-act="swap-bowls"]'); on('swap returns to plan', 'plan');
+    is('swapped total', '#plan-total', '$26.10'); is('swapped button', '#plan-list-btn', 'Shopping list · 9 groceries');
+    is('dinner 3 name', '#plan-d3', 'Chicken & black bean rice bowls');
+    click('#plan-list-btn');
+    ok('tortillas check carried', $('.row[data-list="w1b"][data-id="tortillas"]').classList.contains('is-checked'), 'unchecked');
+    ok('beans show 1 of 2', $('.row[data-list="w1b"][data-id="black-beans"]').classList.contains('is-partial'), 'not partial');
+    is('progress after swap', '#list1 [data-out="progress"]', '1 of 10 picked up');
+    ok('change notice shown', !$('#list1 [data-out="notice"]').hidden, 'hidden');
+    click('.row[data-list="w1b"][data-id="black-beans"] .row-why');
+    is('beans question after swap', '#item-q', 'Why 2 cans?'); is('beans need after swap', '#item-need', '1½ cans');
+    click('#item .btn-primary[data-back]');
+    click('.row[data-list="w1b"][data-id="rice"] .row-why'); is('rice need', '#item-need', '300 g (10.6 oz)');
+    click('#item-home-btn'); on('home returns to list', 'list1');
+    is('rice at home total', '#list1 [data-out="total"]', '$24.11'); is('rice at home count', '#list1 [data-out="count"]', '8');
+    is('rice at home progress', '#list1 [data-out="progress"]', '1 of 9 picked up');
+    click('[data-act="home-undo"]'); is('home undone', '#list1 [data-out="total"]', '$26.10');
+    click('.tabs [data-tab="dinners"]'); click('#plan-undo'); is('undo swap', '#plan-total', '$18.22');
+    S.home.add('rice'); render(); is('starter plan with rice at home', '#plan-total', '$16.23'); S.home.delete('rice'); render();
+
+    // Week 1 store path leads to the scenario card
+    click('#plan-list-btn'); click('#list1 [data-act="open-stores"]'); on('stores', 'stores');
+    click('[data-act="store"][data-store="kroger"]'); on('week 1 Kroger goes to the card', 'later');
+    click('#later [data-go="reuse"]'); on('reuse', 'reuse');
+    click('[data-act="use-plan"]'); on('use plan opens week 2 list', 'list2');
+    is('week 2 total', '#list2 [data-out="total"]', '$33.98'); is('week 2 count', '#list2 [data-out="count"]', '9');
+    is('week 2 progress', '#list2 [data-out="progress"]', '0 of 10 picked up');
+    click('.row[data-list="w2"][data-id="rice"] .row-why'); is('week 2 rice home', '#item-home', '100 g (3.5 oz)');
+    ok('no at-home button in week 2', $('#item-home-btn').hidden, 'shown');
+    click('#item .btn-primary[data-back]');
+    click('.tabs [data-tab="dinners"]'); is('week 2 household', '#plan-household', '3 dinners for 4 people'); is('week 2 plan total', '#plan-total', '$33.98');
+    click('#plan-list-btn');
+
+    // Store handoff
+    click('#list2 [data-act="open-stores"]'); click('[data-act="store"][data-store="kroger"]'); on('week 2 Kroger opens basket', 'kroger');
+    is('basket before choice', '#k-total', '$20.31'); ok('continue disabled', $('#k-continue').disabled, 'enabled');
+    click('#k-needs [data-go="rice"]'); on('rice sheet', 'rice');
+    click('[data-act="rice"][data-choice="b"]'); on('choice returns to basket', 'kroger');
+    is('two small bags', '#k-total', '$23.09'); is('ready count b', '#k-ready-h', 'Ready to send (8)');
+    click('#k-rice [data-go="rice"]'); click('[data-act="rice"][data-choice="keep"]');
+    is('keep on checklist', '#k-total', '$20.31'); is('stay count keep', '#k-stay-h', 'Staying on your checklist (3)');
+    is('continue label keep', '#k-continue', 'Continue to Kroger · 7 groceries');
+    click('#k-continue'); is('confirm packs keep', '#c-packs', 'Adds 9 packs to whatever is already in your Kroger cart.');
+    click('#confirm .btn-secondary[data-back]'); on('not yet returns', 'kroger');
+    click('#k-stay-rice [data-go="rice"]'); click('[data-act="rice"][data-choice="a"]');
+    is('one large bag', '#k-total', '$22.80'); is('continue label a', '#k-continue', 'Continue to Kroger · 8 groceries');
+    click('#k-continue'); on('confirm', 'confirm');
+    is('confirm title', '#c-title', 'Add 8 groceries to your Kroger cart?');
+    is('confirm packs', '#c-packs', 'Adds 10 packs to whatever is already in your Kroger cart.');
+    is('confirm stay', '#c-stay', 'Staying on your Pantry Plan checklist: Chicken breast, Paper towels.');
+    click('[data-act="send"]'); on('sent', 'sent');
+    click('[data-act="unsure-on"]'); ok('unsure state', !$('#sent-unsure').hidden && $('#sent-ok').hidden, 'wrong');
+    click('[data-act="unsure-there"]'); ok('back to sent state', $('#sent-unsure').hidden, 'still unsure');
+    click('[data-act="back-to-list2"]'); on('back to week 2 list', 'list2');
+    ok('8 rows tagged In Kroger cart', $$('#list2 .row.is-sent').length === 8, $$('#list2 .row.is-sent').length);
+
+    // Option B: three questions first
+    click('[data-act="variantB"]'); on('B opens setup', 'setup');
+    is('B setup button', '#setup-cta', 'Make my plan');
+    $('#budget').value = '60'; click('#setup-cta'); on('B makes a plan', 'plan');
+    ok('B has no starter hint', $('#plan-hint').hidden, 'shown'); ok('B no prototype note', $('#plan-note').hidden, 'shown');
+    is('B total', '#plan-total', '$18.22'); is('B budget line', '#plan-budget', 'of your $60.00 dinner budget · before tax');
+    click('#plan-change'); on('change opens setup', 'setup'); is('change button', '#setup-cta', 'Done');
+    click('[data-act="step"][data-field="people"][data-delta="1"]'); click('#setup-cta');
+    ok('prototype note after change', !$('#plan-note').hidden, 'hidden');
+
+    S = fresh(); show('start'); $('#toast').hidden = true;
+    const fails = res.filter(r => r.indexOf('FAIL') === 0).length;
+    const pre = $('#selftest'); pre.hidden = false;
+    pre.textContent = 'SELFTEST ' + (fails ? 'FAIL' : 'PASS') + ' · ' + res.length + ' checks, ' + fails + ' failed\n' + res.join('\n');
+    document.documentElement.dataset.selftest = fails ? 'fail' : 'pass';
+  }
+
+  applyQuery();
+})();
+</script>
+</body>
+</html>

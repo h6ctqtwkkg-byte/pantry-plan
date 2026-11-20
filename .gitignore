@@ -1,0 +1,21 @@
+# Generated build output (Xcode, Swift Package Manager, logs)
+ios/build/
+.build/
+DerivedData/
+
+# Per-person Xcode state
+xcuserdata/
+*.xcuserstate
+
+# Node
+node_modules/
+
+# Secrets never belong in the repo
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+
+# macOS
+.DS_Store

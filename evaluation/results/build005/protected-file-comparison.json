@@ -1,0 +1,11 @@
+{
+  "compared": 28,
+  "changed": [
+    "gateway/prompt.js",
+    "ios/PantryPlan/Core/AIGateway.swift",
+    "src/mealDraft.js",
+    "ios/PantryPlan/App/AppModel.swift"
+  ],
+  "storageFormatFileUnchanged": true,
+  "pricingEngineUnchanged": true
+}

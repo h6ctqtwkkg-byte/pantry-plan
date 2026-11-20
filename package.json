@@ -1,0 +1,14 @@
+{
+  "name": "pantry-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pantry Plan: local-first dinner planner PWA priced by whole packages (sample recipes; demo prices are fictional).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "start": "node scripts/serve.js",
+    "icons": "node scripts/make-icons.js",
+    "evaluate:meals": "node scripts/evaluate-meals.js"
+  },
+  "engines": { "node": ">=20" }
+}

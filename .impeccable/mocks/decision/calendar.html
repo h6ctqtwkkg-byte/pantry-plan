@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Calendar</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font:17px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);position:relative;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.status{height:50px;padding:18px 32px 0;font-size:16px;font-weight:600}
+.nav{height:44px;padding:0 16px;display:flex;justify-content:flex-end;align-items:center;font-size:17px;color:var(--tint)}
+h1{font-size:34px;line-height:40px;font-weight:700;letter-spacing:.01em;padding:0 16px 8px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:83px;padding-top:7px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute)}
+.tab.on{color:var(--tint)}
+:root{--bg:#fff;--ink:#172237;--tint:#2659C5;--mute:#566079;--line:#E3E7F0;--bar:#fff}
+h1,.money,li i{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+.money{padding:0 16px;font-size:20px;font-weight:600}
+.setup{padding:2px 16px 10px;font-size:14px;color:var(--mute)}
+ul{list-style:none;border-top:1px solid var(--line)}
+li{display:flex;align-items:center;gap:12px;height:62px;padding-left:16px}
+li span{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+li small{font-size:13px;font-weight:400;color:var(--mute)}
+li i{font-style:normal;width:38px;height:38px;border-radius:10px;background:#EAF0FF;color:var(--tint);display:grid;place-items:center;font-size:19px;font-weight:700}
+.ai{margin:10px 16px 0;height:48px;border-radius:10px;background:#2659C5;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plan" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 11h6M9 15h6"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10l2-8H6.2M9 20h.01M17 20h.01"/></symbol>
+<symbol id="pantry" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM12 4v16M9.5 11v2M14.5 11v2"/></symbol>
+<symbol id="saved" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM18.5 4v3M17 5.5h3"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M5 9h12l-3-3M19 15H7l3 3"/></symbol>
+</defs></svg>
+<div class="status">9:41</div>
+<div class="nav">Edit</div>
+<h1>This week</h1>
+<p class="money">$77.88 of $100, $22.12 left</p>
+<p class="setup">5 people, 7 dinners. Demo prices, fictional.</p>
+<ul><li><i>1</i><span>Chicken &amp; black bean rice bowls<small>Serves 5, sample recipe</small></span></li><li><i>2</i><span>Egg fried rice with vegetables<small>Serves 5, sample recipe</small></span></li><li><i>3</i><span>Turkey marinara pasta<small>Serves 5, sample recipe</small></span></li><li><i>4</i><span>Black bean &amp; cheese quesadillas<small>Serves 5, sample recipe</small></span></li><li><i>5</i><span>Lentil, carrot &amp; tomato soup<small>Serves 5, sample recipe</small></span></li><li><i>6</i><span>Egg &amp; salsa breakfast wraps<small>Serves 5, sample recipe</small></span></li><li><i>7</i><span>Lentil, carrot &amp; tomato soup<small>Serves 5, sample recipe</small></span></li></ul>
+<div class="ai"><svg class="i"><use href="#spark"/></svg>Ask AI</div>
+<nav class="tabs" aria-label="Tabs"><span class="tab on"><svg class="i"><use href="#plan"/></svg>Plan</span><span class="tab"><svg class="i"><use href="#shop"/></svg>Shop</span><span class="tab"><svg class="i"><use href="#pantry"/></svg>Pantry</span><span class="tab"><svg class="i"><use href="#saved"/></svg>Saved</span></nav>
+</body></html>

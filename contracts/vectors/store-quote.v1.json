@@ -1,0 +1,1268 @@
+{
+ "$comment": "Fictional fixtures for deterministic contract tests only. Not store data.",
+ "ingredient": {
+  "id": "rice",
+  "unit": "g"
+ },
+ "context": {
+  "store": {
+   "retailer": "Example Mart (fictional)",
+   "storeId": "EX-100",
+   "zip": "00000"
+  },
+  "now": "2026-11-02T12:00:00Z",
+  "maxAgeSeconds": 3600,
+  "allowFixtures": true,
+  "authorizedProviders": []
+ },
+ "cases": [
+  {
+   "name": "valid fixture quote",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "confirmed",
+   "context": {}
+  },
+  {
+   "name": "no quote",
+   "quote": null,
+   "packages": null,
+   "expect": "missing",
+   "context": {}
+  },
+  {
+   "name": "not an object",
+   "quote": [
+    1,
+    2
+   ],
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "unknown version",
+   "quote": {
+    "schemaVersion": 2,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "missing field",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "extra field",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12,
+    "sampleFallback": true
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "fractional price",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 1.99,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "price as text",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": "199",
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "negative price",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": -1,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "fractional package",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907.5,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "sample source is not a source",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "sample",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "demo source is not a source",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "demo",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "bad timestamp",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-02-30T10:00:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "offset timestamp",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00+01:00",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "fixed package without qty",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": null,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "future fetch",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T13:00:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "observed after fetch",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:50:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "invalid",
+   "context": {}
+  },
+  {
+   "name": "fixture not allowed",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "untrusted",
+   "context": {
+    "allowFixtures": false
+   }
+  },
+  {
+   "name": "claims live, provider unauthorized",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "authorized_api",
+    "providerId": "someone",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "untrusted",
+   "context": {}
+  },
+  {
+   "name": "authorized provider",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "authorized_api",
+    "providerId": "approved-test-provider",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "confirmed",
+   "context": {
+    "authorizedProviders": [
+     "approved-test-provider"
+    ]
+   }
+  },
+  {
+   "name": "wrong store id",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-200",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "wrong_store",
+   "context": {}
+  },
+  {
+   "name": "wrong zip",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "11111"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "wrong_store",
+   "context": {}
+  },
+  {
+   "name": "wrong retailer",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Other Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "wrong_store",
+   "context": {}
+  },
+  {
+   "name": "other ingredient",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "pasta",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "mismatch",
+   "context": {}
+  },
+  {
+   "name": "unit mismatch",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "ml",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "mismatch",
+   "context": {}
+  },
+  {
+   "name": "mapping not reviewed",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": false,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "mismatch",
+   "context": {}
+  },
+  {
+   "name": "variable weight",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "variable_weight",
+     "baseUnit": "g",
+     "qty": null,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "unsupported_package",
+   "context": {}
+  },
+  {
+   "name": "stale by age",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T10:00:00Z",
+    "fetchedAt": "2026-11-02T10:05:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "expired",
+   "context": {}
+  },
+  {
+   "name": "old observation, fresh fetch",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-10-01T10:00:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "expired",
+   "context": {}
+  },
+  {
+   "name": "past expiry",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": "2026-11-02T11:59:00Z",
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "expired",
+   "context": {}
+  },
+  {
+   "name": "no observed time uses fetch",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": null,
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "confirmed",
+   "context": {}
+  },
+  {
+   "name": "unavailable",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "unavailable",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "unavailable",
+   "context": {}
+  },
+  {
+   "name": "availability unknown",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "unknown",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "unknown_availability",
+   "context": {}
+  },
+  {
+   "name": "unknown price",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": null,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 12
+   },
+   "packages": null,
+   "expect": "unknown_price",
+   "context": {}
+  },
+  {
+   "name": "over max quantity",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 2
+   },
+   "packages": 3,
+   "expect": "exceeds_max",
+   "context": {}
+  },
+  {
+   "name": "within max quantity",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": 3
+   },
+   "packages": 3,
+   "expect": "confirmed",
+   "context": {}
+  },
+  {
+   "name": "no max quantity",
+   "quote": {
+    "schemaVersion": 1,
+    "source": "fixture",
+    "providerId": "fictional-fixture",
+    "store": {
+     "retailer": "Example Mart (fictional)",
+     "storeId": "EX-100",
+     "zip": "00000"
+    },
+    "ingredientId": "rice",
+    "mappingReviewed": true,
+    "product": {
+     "productId": "EX-P-1",
+     "offerId": "EX-O-1",
+     "name": "Fictional rice"
+    },
+    "package": {
+     "kind": "fixed",
+     "baseUnit": "g",
+     "qty": 907,
+     "label": "907 g bag"
+    },
+    "priceCents": 199,
+    "observedAt": "2026-11-02T11:30:00Z",
+    "fetchedAt": "2026-11-02T11:45:00Z",
+    "expiresAt": null,
+    "availability": "available",
+    "maxQty": null
+   },
+   "packages": 50,
+   "expect": "confirmed",
+   "context": {}
+  }
+ ]
+}

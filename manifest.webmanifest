@@ -1,0 +1,17 @@
+{
+  "name": "Pantry Plan",
+  "short_name": "Pantry Plan",
+  "description": "Plan this week's dinners around your budget and pantry, priced by whole packages.",
+  "id": "./",
+  "start_url": "./#plan",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6efdf",
+  "theme_color": "#234d36",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

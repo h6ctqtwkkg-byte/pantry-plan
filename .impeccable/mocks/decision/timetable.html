@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>Timetable</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden}
+body{font:17px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);position:relative;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.status{height:50px;padding:18px 32px 0;font-size:16px;font-weight:600}
+.nav{height:44px;padding:0 16px;display:flex;justify-content:flex-end;align-items:center;font-size:17px;color:var(--tint)}
+h1{font-size:34px;line-height:40px;font-weight:700;letter-spacing:.01em;padding:0 16px 8px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:83px;padding-top:7px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--mute)}
+.tab.on{color:var(--tint)}
+:root{--bg:#fff;--ink:#19252D;--tint:#155D80;--mute:#51626D;--line:#D5E2E8;--bar:#fff}
+.sum{background:#E5F3F8;padding:12px 16px}
+.sum p{display:flex;justify-content:space-between;font-weight:600}
+.sum small{display:block;font-size:14px;margin-top:3px;color:#3C4F5A}
+.head{background:#155D80;color:#fff;padding:9px 16px;display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+ul{list-style:none}
+li{display:grid;grid-template-columns:76px 1fr 18px;align-items:center;gap:6px;height:60px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);font-size:16px}
+li b{font-size:13px;font-weight:600;color:var(--tint)}
+.c{width:16px;height:16px;color:var(--mute)}
+.ai{background:#E5F3F8;height:60px;padding:0 16px;display:flex;align-items:center;gap:10px;color:var(--tint);font-weight:600}
+.ai small{display:block;font-weight:400;font-size:13px;color:#3C4F5A}
+.note{padding:8px 16px;font-size:13px;color:var(--mute)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plan" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 11h6M9 15h6"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10l2-8H6.2M9 20h.01M17 20h.01"/></symbol>
+<symbol id="pantry" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM12 4v16M9.5 11v2M14.5 11v2"/></symbol>
+<symbol id="saved" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM18.5 4v3M17 5.5h3"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M5 9h12l-3-3M19 15H7l3 3"/></symbol>
+</defs></svg>
+<div class="status">9:41</div>
+<div class="nav">Edit</div>
+<h1>This week</h1>
+<section class="sum"><p><span>$77.88 of $100 budget</span><span>$22.12 left</span></p><small>5 people. Demo prices, fictional. Before tax and fees.</small></section>
+<div class="head"><span>7 of 7 dinners covered</span><span>16 items</span></div>
+<ul><li><b>Dinner 1</b><span>Chicken &amp; black bean rice bowls</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 2</b><span>Egg fried rice with vegetables</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 3</b><span>Turkey marinara pasta</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 4</b><span>Black bean &amp; cheese quesadillas</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 5</b><span>Lentil, carrot &amp; tomato soup</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 6</b><span>Egg &amp; salsa breakfast wraps</span><svg class="i c"><use href="#chev"/></svg></li><li><b>Dinner 7</b><span>Lentil, carrot &amp; tomato soup</span><svg class="i c"><use href="#chev"/></svg></li></ul>
+<div class="ai"><svg class="i"><use href="#spark"/></svg><span>Ask AI to change dinners<small>You review before anything changes</small></span></div>
+<p class="note">Sample recipes, unvalidated.</p>
+<nav class="tabs" aria-label="Tabs"><span class="tab on"><svg class="i"><use href="#plan"/></svg>Plan</span><span class="tab"><svg class="i"><use href="#shop"/></svg>Shop</span><span class="tab"><svg class="i"><use href="#pantry"/></svg>Pantry</span><span class="tab"><svg class="i"><use href="#saved"/></svg>Saved</span></nav>
+</body></html>

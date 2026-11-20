@@ -1,0 +1,78 @@
+# Launch kit: real prices, testing, the App Store, partners, money
+
+November 19, 2026. Everything here is prepared for Noah to act on. Nothing has been signed up for, applied to, posted or sent. Facts from third-party sites are marked; check the official page before relying on them.
+
+## 1. Real prices: three routes
+
+| Route | What it gives | What it costs Noah | Notes |
+|---|---|---|---|
+| **Kroger public API** (developer.kroger.com) | Product search with prices for a chosen store, store locations, and adding items to a shopper's Kroger cart after they sign in. No checkout: the shopper pays in Kroger's app. | Register a developer app; keys must live on a server, not the phone | Third-party summaries mention about 10,000 product calls a day; check the official limits and terms. Covers Kroger-family stores only. |
+| **Instacart Developer Platform** (docs.instacart.com) | A "shopping list" or "recipe page" link: the shopper picks a nearby store on Instacart, items are matched, and they check out there. Affiliate commission on the whole cart (per Instacart's Canadian FAQ; confirm the US terms). | Apply for the Public API; the in-app Partner API needs individual approval | Covers many stores at once, Walmart excepted. Prices are Instacart's, which can differ from in-store prices. |
+| **Walmart affiliate (Impact)** | Commission on purchases after a tracked link. The existing add-to-cart link could carry tracking. | Apply through Walmart's affiliate program on Impact | Third-party guides say grocery pays about 1–3% with a short cookie window; confirm on the live program. No price data. |
+
+**Recommendation:** start with **Instacart** for the widest reach with no store integration work (one link per week's list), and **Kroger** for real per-store prices where Kroger stores exist. Keep the Walmart link and add affiliate tracking once approved. Every source must stay labeled with its store and date, and the example prices stay apart, as the product rules require.
+
+## 2. TestFlight with 10–20 households
+
+Apple allows up to 10,000 external testers per app; the first build of each version goes through Beta App Review, and a beta description and review contact must be filled in. Noah does the App Store Connect steps (App Store submission is not authorized for Claude).
+
+**What to say to testers**
+> Thanks for trying Pantry Plan. It plans five dinners for your household and makes the grocery list, counting whole packages. Prices are examples for now, so the real total is whatever your store charges. Use it for two weeks the way you normally shop. Then I'll ask you five quick questions.
+
+**Five questions after two weeks**
+1. Did you shop from the list? Which weeks, and why not on the others?
+2. Which dinner did you swap first, and what did you want instead?
+3. Did you add one of your own dinners? What stopped you if not?
+4. What was confusing or felt like too much?
+5. Would you miss it if it disappeared tomorrow?
+
+The app's "Your weeks" count (Saved weeks and help) shows planned and shopped weeks on each tester's phone, so testers can read it back to you.
+
+## 3. App Store page (draft)
+
+- **Name:** Pantry Plan
+- **Subtitle (30 characters):** Dinners and a grocery list
+- **Keywords (100 characters):** meal planner,grocery list,budget,family dinner,weekly,shopping,pantry,recipes,leftovers,cheap
+- **Description draft:**
+  > Pantry Plan picks five dinners for your household and turns them into one grocery list, counted in whole packages, so you buy what you need and see what will be left over. Swap any dinner, add your own family favorites, and check things off as you shop. Cook mode shows one step at a time in big letters.
+  > Prices shown in the app are examples until you record your own from a receipt. Your data stays on your phone.
+- **Screenshots, in order:** the ready week ("Your week is ready"), Plan with the cost card, Shop with the aisle list, Swap with "Uses up the leftover…", Cook step card, Your dinners editor. Use the captures in captures/week-rhythm/ as the starting layout. The `aso-appstore-screenshots` skill can generate them when the page is set up.
+- **Avoid:** savings claims, "healthy", nutrition, "real prices" before a real source exists.
+
+## 4. Community partners (draft one-pager)
+
+**Pantry Plan: a free dinner planner for households on a tight budget**
+- Plans dinners for 1–8 people and builds the grocery list in whole store packages, after what's already at home.
+- Shows what will be left over and suggests dinners that use it up.
+- Households can add the dinners they already make; nothing is invented.
+- Works without an account. Data stays on the phone.
+- What we're asking: share it with 10–20 households who'd try it for two weeks and tell us what's confusing.
+- What we don't claim: nutrition advice, guaranteed savings, or store prices (prices are examples until a household records its own).
+
+**Email draft (Noah sends, if at all)**
+> Subject: A free dinner-planning app for families you work with
+> Hi [name], I'm building Pantry Plan, a free iPhone app that plans a week of dinners and a grocery list in whole packages, for households watching their grocery budget. I'm looking for 10–20 families to try it for two weeks and tell me what's confusing. There's no account and nothing to buy. Would you be open to sharing it? I can send a one-page summary.
+
+Possible partners: SNAP-Ed and county extension nutrition programs, school family-resource centers, food bank client programs, parenting groups. Keep any outreach free of health or savings claims.
+
+## 5. Business model
+
+- **Free:** planning, shopping list, cook mode, your own dinners, receipt prices.
+- **Revenue:** store referral commissions (Instacart, Walmart affiliate, possibly Kroger) once approved. These don't change what the shopper pays.
+- **Later, optional:** a small yearly plan for AI meal requests if hosted AI costs need covering, priced low, and only after testers say they'd miss the app.
+- **No ads, no data selling.** The honest-prices promise is the brand.
+
+## 6. Content (only after real prices exist)
+
+Weekly post idea: "5 dinners for a family of 4 this week, [real total] at [store], [date]." The total must come from a real, dated source (Kroger or Instacart prices, or a real receipt). **Don't publish the app's example prices as real.** Three formats: a 30-second screen recording of planning a week; a "what was left over and how we used it" post; a "one family's own dinner" feature, with permission.
+
+## 7. Share links
+
+When the App Store page exists, the "Share this week" text can end with "Planned with Pantry Plan: [App Store link]". Until then it says "From Pantry Plan" with no link.
+
+## Sources
+
+- Kroger API (third-party summaries): [Jentic](https://jentic.com/apis/kroger.com/kroger), [kroger-api on PyPI](https://pypi.org/project/kroger-api/)
+- Instacart: [Developer Platform](https://company.instacart.com/business/developers), [API docs](https://docs.instacart.com/developer_platform_api), [Grocery Dive](https://grocerydive.com/news/instacart-new-api-program-recipes-ge-appliances-nyt-cooking/711418), [affiliate FAQ (Canada)](https://company.instacart.ca/affiliate)
+- Walmart affiliate: [terms](https://affiliates.walmart.com/terms), [FAQ](https://affiliates.walmart.com/faqs), [third-party guide](https://authorityhacker.com/walmart-affiliate-program/)
+- TestFlight: [Apple TestFlight](https://developer.apple.com/testflight/), [Invite external testers](https://www.developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers)

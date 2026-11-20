@@ -1,0 +1,42 @@
+{
+  "$comment": "One store quote for one ingredient. Reference shape only: src/storeQuote.js and ios/PantryPlan/Core/StoreQuotes.swift enforce it, plus trust, store, freshness and availability rules, against contracts/vectors/store-quote.v1.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "providerId", "store", "ingredientId", "mappingReviewed", "product", "package", "priceCents", "observedAt", "fetchedAt", "expiresAt", "availability", "maxQty"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "enum": [1] },
+    "source": { "type": "string", "enum": ["fixture", "authorized_api"] },
+    "providerId": { "type": "string" },
+    "store": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retailer", "storeId", "zip"],
+      "properties": { "retailer": { "type": "string" }, "storeId": { "type": "string" }, "zip": { "type": "string" } }
+    },
+    "ingredientId": { "type": "string" },
+    "mappingReviewed": { "type": "boolean" },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["productId", "offerId", "name"],
+      "properties": { "productId": { "type": "string" }, "offerId": { "type": "string" }, "name": { "type": "string" } }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "baseUnit", "qty", "label"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["fixed", "variable_weight"] },
+        "baseUnit": { "type": "string", "enum": ["g", "ml", "count"] },
+        "qty": { "type": ["integer", "null"] },
+        "label": { "type": "string" }
+      }
+    },
+    "priceCents": { "type": ["integer", "null"] },
+    "observedAt": { "type": ["string", "null"], "format": "date-time" },
+    "fetchedAt": { "type": "string", "format": "date-time" },
+    "expiresAt": { "type": ["string", "null"], "format": "date-time" },
+    "availability": { "type": "string", "enum": ["available", "unavailable", "unknown"] },
+    "maxQty": { "type": ["integer", "null"] }
+  }
+}

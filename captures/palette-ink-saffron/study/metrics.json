@@ -1,0 +1,2954 @@
+{
+ "current": {
+  "light": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "B13B0E",
+     "ratio": 6.0,
+     "glare": 4.18,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "B13B0E",
+     "bg": "F1EADF",
+     "ratio": 5.02,
+     "glare": 3.56,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "B13B0E",
+     "bg": "FBF7F0",
+     "ratio": 5.62,
+     "glare": 3.94,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "B13B0E",
+     "bg": "F1EADF",
+     "ratio": 5.02,
+     "glare": 3.56,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "5F5549",
+     "bg": "FBF7F0",
+     "ratio": 6.82,
+     "glare": 4.44,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "5F5549",
+     "bg": "F1EADF",
+     "ratio": 6.1,
+     "glare": 4.01,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "8A5100",
+     "bg": "FBF7F0",
+     "ratio": 6.04,
+     "glare": 4.12,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B3261E",
+     "bg": "FBF7F0",
+     "ratio": 6.12,
+     "glare": 4.16,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FBF7F0",
+     "bg": "1C1712",
+     "ratio": 16.66,
+     "glare": 6.81,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "CECAC4",
+     "bg": "1C1712",
+     "ratio": 10.9,
+     "glare": 4.68,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "544F4A",
+     "ratio": 4.91,
+     "glare": 3.21,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "B13B0E",
+     "bg": "DDD3C4",
+     "ratio": 4.05,
+     "glare": 2.94,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "8A7F70",
+     "bg": "F1EADF",
+     "ratio": 3.28,
+     "glare": 2.66,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "B13B0E",
+     "bg": "F1EADF",
+     "ratio": 5.02,
+     "glare": 3.56,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF3E3",
+     "bg": "1A1512",
+     "ratio": 16.54,
+     "glare": 6.7,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C9B4",
+     "bg": "1A1512",
+     "ratio": 11.18,
+     "glare": 4.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1A1512",
+     "bg": "FF9B66",
+     "ratio": 8.74,
+     "glare": 3.84,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "1C1712",
+     "bg": "F2B097",
+     "ratio": 9.68,
+     "glare": 4.22,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 12.6,
+     "action_vs_warning": 27.6
+    },
+    "protan": {
+     "action_vs_error": 13.6,
+     "action_vs_warning": 3.0
+    },
+    "deutan": {
+     "action_vs_error": 6.9,
+     "action_vs_warning": 4.7
+    },
+    "tritan": {
+     "action_vs_error": 8.0,
+     "action_vs_warning": 32.1
+    }
+   }
+  },
+  "dark": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "B8461A",
+     "ratio": 5.34,
+     "glare": 3.88,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "B8461A",
+     "bg": "231F1B",
+     "ratio": 3.06,
+     "glare": 1.81,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "FF9B66",
+     "bg": "14110F",
+     "ratio": 9.07,
+     "glare": 3.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "FF9B66",
+     "bg": "231F1B",
+     "ratio": 7.9,
+     "glare": 3.7,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "C2B8AA",
+     "bg": "14110F",
+     "ratio": 9.61,
+     "glare": 4.08,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "C2B8AA",
+     "bg": "231F1B",
+     "ratio": 8.36,
+     "glare": 3.88,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "14110F",
+     "ratio": 11.41,
+     "glare": 4.73,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8F85",
+     "bg": "14110F",
+     "ratio": 8.52,
+     "glare": 3.7,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "14110F",
+     "bg": "F7F0E6",
+     "ratio": 16.62,
+     "glare": 6.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "413E3A",
+     "bg": "F7F0E6",
+     "ratio": 9.4,
+     "glare": 5.17,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "8A5100",
+     "bg": "BEB8B0",
+     "ratio": 3.28,
+     "glare": 2.41,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "FF9B66",
+     "bg": "3D3630",
+     "ratio": 5.73,
+     "glare": 3.22,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "8F8578",
+     "bg": "231F1B",
+     "ratio": 4.52,
+     "glare": 2.37,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "FF9B66",
+     "bg": "231F1B",
+     "ratio": 7.9,
+     "glare": 3.7,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF3E3",
+     "bg": "0B0908",
+     "ratio": 18.15,
+     "glare": 6.93,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C9B4",
+     "bg": "0B0908",
+     "ratio": 12.27,
+     "glare": 4.9,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B0908",
+     "bg": "FF9B66",
+     "ratio": 9.59,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "F7F0E6",
+     "bg": "4A3A12",
+     "ratio": 9.74,
+     "glare": 5.27,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 21.2,
+     "action_vs_warning": 30.4
+    },
+    "protan": {
+     "action_vs_error": 22.6,
+     "action_vs_warning": 20.9
+    },
+    "deutan": {
+     "action_vs_error": 18.3,
+     "action_vs_warning": 11.1
+    },
+    "tritan": {
+     "action_vs_error": 5.0,
+     "action_vs_warning": 21.9
+    }
+   }
+  },
+  "icl": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "8F2E08",
+     "ratio": 8.2,
+     "glare": 5.04,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "8F2E08",
+     "bg": "F1EADF",
+     "ratio": 6.86,
+     "glare": 4.29,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "8F2E08",
+     "bg": "FBF7F0",
+     "ratio": 7.67,
+     "glare": 4.75,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "8F2E08",
+     "bg": "F1EADF",
+     "ratio": 6.86,
+     "glare": 4.29,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "3D352C",
+     "bg": "FBF7F0",
+     "ratio": 11.28,
+     "glare": 5.79,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "3D352C",
+     "bg": "F1EADF",
+     "ratio": 10.08,
+     "glare": 5.23,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "8A5100",
+     "bg": "FBF7F0",
+     "ratio": 6.04,
+     "glare": 4.12,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B3261E",
+     "bg": "FBF7F0",
+     "ratio": 6.12,
+     "glare": 4.16,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FBF7F0",
+     "bg": "1C1712",
+     "ratio": 16.66,
+     "glare": 6.81,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "CECAC4",
+     "bg": "1C1712",
+     "ratio": 10.9,
+     "glare": 4.68,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "544F4A",
+     "ratio": 4.91,
+     "glare": 3.21,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "8F2E08",
+     "bg": "8A7F70",
+     "ratio": 2.09,
+     "glare": 1.61,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "5F5549",
+     "bg": "F1EADF",
+     "ratio": 6.1,
+     "glare": 4.01,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "8F2E08",
+     "bg": "F1EADF",
+     "ratio": 6.86,
+     "glare": 4.29,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF3E3",
+     "bg": "1A1512",
+     "ratio": 16.54,
+     "glare": 6.7,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C9B4",
+     "bg": "1A1512",
+     "ratio": 11.18,
+     "glare": 4.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1A1512",
+     "bg": "FF9B66",
+     "ratio": 8.74,
+     "glare": 3.84,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "000000",
+     "bg": "F2B097",
+     "ratio": 11.43,
+     "glare": 4.48,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 16.7,
+     "action_vs_warning": 22.7
+    },
+    "protan": {
+     "action_vs_error": 8.3,
+     "action_vs_warning": 12.3
+    },
+    "deutan": {
+     "action_vs_error": 7.4,
+     "action_vs_warning": 6.8
+    },
+    "tritan": {
+     "action_vs_error": 18.9,
+     "action_vs_warning": 22.5
+    }
+   }
+  },
+  "icd": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "8F3510",
+     "ratio": 7.82,
+     "glare": 4.91,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "8F3510",
+     "bg": "231F1B",
+     "ratio": 2.09,
+     "glare": 1.43,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "FFB48A",
+     "bg": "14110F",
+     "ratio": 10.88,
+     "glare": 4.54,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "FFB48A",
+     "bg": "231F1B",
+     "ratio": 9.47,
+     "glare": 4.31,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "E6DED2",
+     "bg": "14110F",
+     "ratio": 14.1,
+     "glare": 5.69,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "E6DED2",
+     "bg": "231F1B",
+     "ratio": 12.27,
+     "glare": 5.4,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "14110F",
+     "ratio": 11.41,
+     "glare": 4.73,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8F85",
+     "bg": "14110F",
+     "ratio": 8.52,
+     "glare": 3.7,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "14110F",
+     "bg": "F7F0E6",
+     "ratio": 16.62,
+     "glare": 6.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "413E3A",
+     "bg": "F7F0E6",
+     "ratio": 9.4,
+     "glare": 5.17,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "8A5100",
+     "bg": "BEB8B0",
+     "ratio": 3.28,
+     "glare": 2.41,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "FFB48A",
+     "bg": "9A9083",
+     "ratio": 1.82,
+     "glare": 1.63,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "C2B8AA",
+     "bg": "231F1B",
+     "ratio": 8.36,
+     "glare": 3.88,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "FFB48A",
+     "bg": "231F1B",
+     "ratio": 9.47,
+     "glare": 4.31,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF3E3",
+     "bg": "0B0908",
+     "ratio": 18.15,
+     "glare": 6.93,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C9B4",
+     "bg": "0B0908",
+     "ratio": 12.27,
+     "glare": 4.9,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B0908",
+     "bg": "FF9B66",
+     "ratio": 9.59,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "FFFFFF",
+     "bg": "4A3A12",
+     "ratio": 11.02,
+     "glare": 5.89,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 22.0,
+     "action_vs_warning": 28.7
+    },
+    "protan": {
+     "action_vs_error": 16.0,
+     "action_vs_warning": 28.4
+    },
+    "deutan": {
+     "action_vs_error": 9.5,
+     "action_vs_warning": 21.1
+    },
+    "tritan": {
+     "action_vs_error": 19.6,
+     "action_vs_warning": 7.3
+    }
+   }
+  }
+ },
+ "blue": {
+  "light": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "1E54C8",
+     "ratio": 6.65,
+     "glare": 4.46,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "1E54C8",
+     "bg": "F2F2EF",
+     "ratio": 5.93,
+     "glare": 4.02,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "1E54C8",
+     "bg": "FFFFFF",
+     "ratio": 6.65,
+     "glare": 4.46,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "1E54C8",
+     "bg": "F2F2EF",
+     "ratio": 5.93,
+     "glare": 4.02,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "4E525B",
+     "bg": "FFFFFF",
+     "ratio": 7.83,
+     "glare": 4.91,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "4E525B",
+     "bg": "F2F2EF",
+     "ratio": 6.98,
+     "glare": 4.43,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FFFFFF",
+     "ratio": 7.48,
+     "glare": 4.78,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B42318",
+     "bg": "FFFFFF",
+     "ratio": 6.57,
+     "glare": 4.43,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "15171C",
+     "bg": "EAF0FB",
+     "ratio": 15.67,
+     "glare": 6.42,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "3D4A63",
+     "bg": "EAF0FB",
+     "ratio": 7.78,
+     "glare": 4.67,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "9A5B00",
+     "bg": "C3D0E8",
+     "ratio": 3.49,
+     "glare": 2.64,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "1E54C8",
+     "bg": "DCDBD6",
+     "ratio": 4.8,
+     "glare": 3.32,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "76767A",
+     "bg": "F2F2EF",
+     "ratio": 4.03,
+     "glare": 3.12,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "1E54C8",
+     "bg": "F2F2EF",
+     "ratio": 5.93,
+     "glare": 4.02,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFFFFF",
+     "bg": "12223F",
+     "ratio": 15.83,
+     "glare": 6.91,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "C9D5EA",
+     "bg": "12223F",
+     "ratio": 10.7,
+     "glare": 4.87,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B1730",
+     "bg": "9DBEFF",
+     "ratio": 9.53,
+     "glare": 4.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "15171C",
+     "bg": "F8C6B2",
+     "ratio": 11.71,
+     "glare": 4.95,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 112.3,
+     "action_vs_warning": 111.0
+    },
+    "protan": {
+     "action_vs_error": 95.0,
+     "action_vs_warning": 104.3
+    },
+    "deutan": {
+     "action_vs_error": 115.4,
+     "action_vs_warning": 112.6
+    },
+    "tritan": {
+     "action_vs_error": 105.2,
+     "action_vs_warning": 61.0
+    }
+   }
+  },
+  "dark": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "2B63D9",
+     "ratio": 5.4,
+     "glare": 3.91,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "2B63D9",
+     "bg": "1C1D21",
+     "ratio": 3.12,
+     "glare": 1.81,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "9DBEFF",
+     "bg": "0F1012",
+     "ratio": 10.19,
+     "glare": 4.27,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "9DBEFF",
+     "bg": "1C1D21",
+     "ratio": 9.02,
+     "glare": 4.08,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "B6BAC3",
+     "bg": "0F1012",
+     "ratio": 9.79,
+     "glare": 4.13,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "B6BAC3",
+     "bg": "1C1D21",
+     "ratio": 8.66,
+     "glare": 3.94,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "0F1012",
+     "ratio": 11.55,
+     "glare": 4.75,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "0F1012",
+     "ratio": 8.34,
+     "glare": 3.61,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "F2F3F5",
+     "bg": "172338",
+     "ratio": 14.18,
+     "glare": 6.27,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "B9C6DD",
+     "bg": "172338",
+     "ratio": 9.13,
+     "glare": 4.25,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "33415C",
+     "ratio": 6.21,
+     "glare": 3.64,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "9DBEFF",
+     "bg": "34363C",
+     "ratio": 6.47,
+     "glare": 3.54,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "878A92",
+     "bg": "1C1D21",
+     "ratio": 4.88,
+     "glare": 2.49,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "9DBEFF",
+     "bg": "1C1D21",
+     "ratio": 9.02,
+     "glare": 4.08,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFFFFF",
+     "bg": "0B1730",
+     "ratio": 17.8,
+     "glare": 7.23,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "C9D5EA",
+     "bg": "0B1730",
+     "ratio": 12.03,
+     "glare": 5.09,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B1730",
+     "bg": "9DBEFF",
+     "ratio": 9.53,
+     "glare": 4.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "F2F3F5",
+     "bg": "5A4614",
+     "ratio": 8.15,
+     "glare": 4.84,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 72.5,
+     "action_vs_warning": 91.2
+    },
+    "protan": {
+     "action_vs_error": 51.7,
+     "action_vs_warning": 89.4
+    },
+    "deutan": {
+     "action_vs_error": 67.2,
+     "action_vs_warning": 93.1
+    },
+    "tritan": {
+     "action_vs_error": 80.0,
+     "action_vs_warning": 55.0
+    }
+   }
+  },
+  "icl": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "123E9C",
+     "ratio": 9.57,
+     "glare": 5.48,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "123E9C",
+     "bg": "F2F2EF",
+     "ratio": 8.53,
+     "glare": 4.94,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "123E9C",
+     "bg": "FFFFFF",
+     "ratio": 9.57,
+     "glare": 5.48,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "123E9C",
+     "bg": "F2F2EF",
+     "ratio": 8.53,
+     "glare": 4.94,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "33373F",
+     "bg": "FFFFFF",
+     "ratio": 11.94,
+     "glare": 6.12,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "33373F",
+     "bg": "F2F2EF",
+     "ratio": 10.64,
+     "glare": 5.51,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FFFFFF",
+     "ratio": 7.48,
+     "glare": 4.78,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B42318",
+     "bg": "FFFFFF",
+     "ratio": 6.57,
+     "glare": 4.43,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "15171C",
+     "bg": "EAF0FB",
+     "ratio": 15.67,
+     "glare": 6.42,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "404249",
+     "bg": "EAF0FB",
+     "ratio": 8.77,
+     "glare": 4.97,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "9A5B00",
+     "bg": "B5BAC3",
+     "ratio": 2.78,
+     "glare": 2.18,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "123E9C",
+     "bg": "8A8A86",
+     "ratio": 2.76,
+     "glare": 1.92,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "55555A",
+     "bg": "F2F2EF",
+     "ratio": 6.61,
+     "glare": 4.29,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "123E9C",
+     "bg": "F2F2EF",
+     "ratio": 8.53,
+     "glare": 4.94,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFFFFF",
+     "bg": "12223F",
+     "ratio": 15.83,
+     "glare": 6.91,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "C9D5EA",
+     "bg": "12223F",
+     "ratio": 10.7,
+     "glare": 4.87,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B1730",
+     "bg": "9DBEFF",
+     "ratio": 9.53,
+     "glare": 4.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "000000",
+     "bg": "F8C6B2",
+     "ratio": 13.71,
+     "glare": 5.24,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 104.2,
+     "action_vs_warning": 100.9
+    },
+    "protan": {
+     "action_vs_error": 83.9,
+     "action_vs_warning": 93.5
+    },
+    "deutan": {
+     "action_vs_error": 105.6,
+     "action_vs_warning": 102.3
+    },
+    "tritan": {
+     "action_vs_error": 100.7,
+     "action_vs_warning": 55.7
+    }
+   }
+  },
+  "icd": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "1E4FB8",
+     "ratio": 7.33,
+     "glare": 4.73,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "1E4FB8",
+     "bg": "1C1D21",
+     "ratio": 2.3,
+     "glare": 1.5,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "BDD3FF",
+     "bg": "0F1012",
+     "ratio": 12.62,
+     "glare": 5.13,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "BDD3FF",
+     "bg": "1C1D21",
+     "ratio": 11.17,
+     "glare": 4.9,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "DDE1E8",
+     "bg": "0F1012",
+     "ratio": 14.51,
+     "glare": 5.8,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "DDE1E8",
+     "bg": "1C1D21",
+     "ratio": 12.84,
+     "glare": 5.55,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "0F1012",
+     "ratio": 11.55,
+     "glare": 4.75,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "0F1012",
+     "ratio": 8.34,
+     "glare": 3.61,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "F2F3F5",
+     "bg": "172338",
+     "ratio": 14.18,
+     "glare": 6.27,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "C6C9CF",
+     "bg": "172338",
+     "ratio": 9.49,
+     "glare": 4.4,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "4E5767",
+     "ratio": 4.42,
+     "glare": 3.02,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "BDD3FF",
+     "bg": "8F9199",
+     "ratio": 2.09,
+     "glare": 1.84,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "C0C3CA",
+     "bg": "1C1D21",
+     "ratio": 9.54,
+     "glare": 4.28,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "BDD3FF",
+     "bg": "1C1D21",
+     "ratio": 11.17,
+     "glare": 4.9,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFFFFF",
+     "bg": "0B1730",
+     "ratio": 17.8,
+     "glare": 7.23,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "C9D5EA",
+     "bg": "0B1730",
+     "ratio": 12.03,
+     "glare": 5.09,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "0B1730",
+     "bg": "9DBEFF",
+     "ratio": 9.53,
+     "glare": 4.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "FFFFFF",
+     "bg": "5A4614",
+     "ratio": 9.05,
+     "glare": 5.32,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 65.7,
+     "action_vs_warning": 79.6
+    },
+    "protan": {
+     "action_vs_error": 44.2,
+     "action_vs_warning": 78.9
+    },
+    "deutan": {
+     "action_vs_error": 55.6,
+     "action_vs_warning": 80.3
+    },
+    "tritan": {
+     "action_vs_error": 73.0,
+     "action_vs_warning": 46.5
+    }
+   }
+  }
+ },
+ "ink": {
+  "light": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "1B1A17",
+     "ratio": 17.4,
+     "glare": 7.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "1B1A17",
+     "bg": "F4F1EA",
+     "ratio": 15.43,
+     "glare": 6.43,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "1B1A17",
+     "bg": "FFFDF8",
+     "ratio": 17.12,
+     "glare": 7.07,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "1B1A17",
+     "bg": "F4F1EA",
+     "ratio": 15.43,
+     "glare": 6.43,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "55514A",
+     "bg": "FFFDF8",
+     "ratio": 7.76,
+     "glare": 4.86,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "55514A",
+     "bg": "F4F1EA",
+     "ratio": 6.99,
+     "glare": 4.42,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FFFDF8",
+     "ratio": 7.36,
+     "glare": 4.71,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "C0261A",
+     "bg": "FFFDF8",
+     "ratio": 5.85,
+     "glare": 4.09,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "1B1A17",
+     "bg": "FFE596",
+     "ratio": 14.0,
+     "glare": 5.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "4A3F22",
+     "bg": "FFE596",
+     "ratio": 8.34,
+     "glare": 4.7,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "1B1A17",
+     "bg": "E8CB72",
+     "ratio": 10.95,
+     "glare": 4.75,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "1B1A17",
+     "bg": "E4E0D7",
+     "ratio": 13.21,
+     "glare": 5.6,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "75706A",
+     "bg": "F4F1EA",
+     "ratio": 4.35,
+     "glare": 3.28,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "1B1A17",
+     "bg": "F4F1EA",
+     "ratio": 15.43,
+     "glare": 6.43,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "1B1A17",
+     "bg": "FFF3CC",
+     "ratio": 15.7,
+     "glare": 6.53,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "5A4A1E",
+     "bg": "FFF3CC",
+     "ratio": 7.79,
+     "glare": 4.72,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "FFFFFF",
+     "bg": "1B1A17",
+     "ratio": 17.4,
+     "glare": 7.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "1B1A17",
+     "bg": "F6BFA8",
+     "ratio": 10.72,
+     "glare": 4.66,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 80.3,
+     "action_vs_warning": 53.1
+    },
+    "protan": {
+     "action_vs_error": 39.1,
+     "action_vs_warning": 46.0
+    },
+    "deutan": {
+     "action_vs_error": 60.9,
+     "action_vs_warning": 51.1
+    },
+    "tritan": {
+     "action_vs_error": 88.2,
+     "action_vs_warning": 42.1
+    }
+   }
+  },
+  "dark": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "121110",
+     "bg": "F5F2EC",
+     "ratio": 16.88,
+     "glare": 6.68,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "F5F2EC",
+     "bg": "1F1D1A",
+     "ratio": 15.05,
+     "glare": 6.4,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "F5F2EC",
+     "bg": "121110",
+     "ratio": 16.88,
+     "glare": 6.68,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "F5F2EC",
+     "bg": "1F1D1A",
+     "ratio": 15.05,
+     "glare": 6.4,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "BEB8AD",
+     "bg": "121110",
+     "ratio": 9.56,
+     "glare": 4.06,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "BEB8AD",
+     "bg": "1F1D1A",
+     "ratio": 8.53,
+     "glare": 3.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "FFD36B",
+     "bg": "121110",
+     "ratio": 13.28,
+     "glare": 5.39,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "121110",
+     "ratio": 8.26,
+     "glare": 3.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FFF4D6",
+     "bg": "2B2410",
+     "ratio": 14.06,
+     "glare": 6.29,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "D8C79A",
+     "bg": "2B2410",
+     "ratio": 9.21,
+     "glare": 4.33,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "FFC83D",
+     "bg": "4F4425",
+     "ratio": 6.21,
+     "glare": 3.72,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "FFC83D",
+     "bg": "3A3732",
+     "ratio": 7.66,
+     "glare": 4.13,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "8C877F",
+     "bg": "1F1D1A",
+     "ratio": 4.71,
+     "glare": 2.43,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "F5F2EC",
+     "bg": "1F1D1A",
+     "ratio": 15.05,
+     "glare": 6.4,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "F5F2EC",
+     "bg": "1F1D1A",
+     "ratio": 15.05,
+     "glare": 6.4,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "BEB8AD",
+     "bg": "1F1D1A",
+     "ratio": 8.53,
+     "glare": 3.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "121110",
+     "bg": "F5F2EC",
+     "ratio": 16.88,
+     "glare": 6.68,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "F5F2EC",
+     "bg": "5A4614",
+     "ratio": 8.1,
+     "glare": 4.81,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 54.8,
+     "action_vs_warning": 54.1
+    },
+    "protan": {
+     "action_vs_error": 33.7,
+     "action_vs_warning": 56.0
+    },
+    "deutan": {
+     "action_vs_error": 34.5,
+     "action_vs_warning": 53.3
+    },
+    "tritan": {
+     "action_vs_error": 60.0,
+     "action_vs_warning": 24.2
+    }
+   }
+  },
+  "icl": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "000000",
+     "ratio": 21.0,
+     "glare": 7.67,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "000000",
+     "bg": "F4F1EA",
+     "ratio": 18.62,
+     "glare": 6.87,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "000000",
+     "bg": "FFFDF8",
+     "ratio": 20.66,
+     "glare": 7.55,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "000000",
+     "bg": "F4F1EA",
+     "ratio": 18.62,
+     "glare": 6.87,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "3A3630",
+     "bg": "FFFDF8",
+     "ratio": 11.8,
+     "glare": 6.04,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "3A3630",
+     "bg": "F4F1EA",
+     "ratio": 10.64,
+     "glare": 5.5,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FFFDF8",
+     "ratio": 7.36,
+     "glare": 4.71,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "C0261A",
+     "bg": "FFFDF8",
+     "ratio": 5.85,
+     "glare": 4.09,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "1B1A17",
+     "bg": "FFE596",
+     "ratio": 14.0,
+     "glare": 5.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "494330",
+     "bg": "FFE596",
+     "ratio": 7.94,
+     "glare": 4.58,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "000000",
+     "bg": "D9B95A",
+     "ratio": 11.04,
+     "glare": 4.35,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "000000",
+     "bg": "E4E0D7",
+     "ratio": 15.94,
+     "glare": 5.98,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "4F4B45",
+     "bg": "F4F1EA",
+     "ratio": 7.68,
+     "glare": 4.66,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "000000",
+     "bg": "F4F1EA",
+     "ratio": 18.62,
+     "glare": 6.87,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "1B1A17",
+     "bg": "FFF3CC",
+     "ratio": 15.7,
+     "glare": 6.53,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "5A4A1E",
+     "bg": "FFF3CC",
+     "ratio": 7.79,
+     "glare": 4.72,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "FFFFFF",
+     "bg": "1B1A17",
+     "ratio": 17.4,
+     "glare": 7.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "000000",
+     "bg": "F6BFA8",
+     "ratio": 12.94,
+     "glare": 4.98,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 85.6,
+     "action_vs_warning": 59.9
+    },
+    "protan": {
+     "action_vs_error": 46.9,
+     "action_vs_warning": 53.2
+    },
+    "deutan": {
+     "action_vs_error": 68.6,
+     "action_vs_warning": 58.5
+    },
+    "tritan": {
+     "action_vs_error": 93.6,
+     "action_vs_warning": 49.4
+    }
+   }
+  },
+  "icd": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "121110",
+     "bg": "FFFFFF",
+     "ratio": 18.86,
+     "glare": 7.39,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "FFFFFF",
+     "bg": "1F1D1A",
+     "ratio": 16.81,
+     "glare": 7.08,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "FFFFFF",
+     "bg": "121110",
+     "ratio": 18.86,
+     "glare": 7.39,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "FFFFFF",
+     "bg": "1F1D1A",
+     "ratio": 16.81,
+     "glare": 7.08,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "E2DDD4",
+     "bg": "121110",
+     "ratio": 13.95,
+     "glare": 5.63,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "E2DDD4",
+     "bg": "1F1D1A",
+     "ratio": 12.43,
+     "glare": 5.39,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "FFD36B",
+     "bg": "121110",
+     "ratio": 13.28,
+     "glare": 5.39,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "121110",
+     "ratio": 8.26,
+     "glare": 3.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FFF4D6",
+     "bg": "2B2410",
+     "ratio": 14.06,
+     "glare": 6.29,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "D5CAAE",
+     "bg": "2B2410",
+     "ratio": 9.46,
+     "glare": 4.43,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "FFC83D",
+     "bg": "605842",
+     "ratio": 4.57,
+     "glare": 3.13,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "FFD666",
+     "bg": "3A3732",
+     "ratio": 8.5,
+     "glare": 4.52,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "C8C2B8",
+     "bg": "1F1D1A",
+     "ratio": 9.5,
+     "glare": 4.27,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "FFFFFF",
+     "bg": "1F1D1A",
+     "ratio": 16.81,
+     "glare": 7.08,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "F5F2EC",
+     "bg": "1F1D1A",
+     "ratio": 15.05,
+     "glare": 6.4,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "BEB8AD",
+     "bg": "1F1D1A",
+     "ratio": 8.53,
+     "glare": 3.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "121110",
+     "bg": "FFFFFF",
+     "ratio": 18.86,
+     "glare": 7.39,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "FFFFFF",
+     "bg": "5A4614",
+     "ratio": 9.05,
+     "glare": 5.32,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 58.3,
+     "action_vs_warning": 58.1
+    },
+    "protan": {
+     "action_vs_error": 39.2,
+     "action_vs_warning": 60.1
+    },
+    "deutan": {
+     "action_vs_error": 40.0,
+     "action_vs_warning": 57.6
+    },
+    "tritan": {
+     "action_vs_error": 64.0,
+     "action_vs_warning": 28.4
+    }
+   }
+  }
+ },
+ "plum": {
+  "light": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "6B2D7B",
+     "ratio": 9.18,
+     "glare": 5.37,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "6B2D7B",
+     "bg": "F3EFF2",
+     "ratio": 8.06,
+     "glare": 4.77,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "6B2D7B",
+     "bg": "FCFBFA",
+     "ratio": 8.89,
+     "glare": 5.21,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "6B2D7B",
+     "bg": "F3EFF2",
+     "ratio": 8.06,
+     "glare": 4.77,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "564C57",
+     "bg": "FCFBFA",
+     "ratio": 7.91,
+     "glare": 4.89,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "564C57",
+     "bg": "F3EFF2",
+     "ratio": 7.18,
+     "glare": 4.48,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FCFBFA",
+     "ratio": 7.24,
+     "glare": 4.64,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B42318",
+     "bg": "FCFBFA",
+     "ratio": 6.36,
+     "glare": 4.3,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FFF7FF",
+     "bg": "2A1730",
+     "ratio": 15.83,
+     "glare": 6.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "D4CAD6",
+     "bg": "2A1730",
+     "ratio": 10.46,
+     "glare": 4.66,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "5F4F64",
+     "ratio": 4.57,
+     "glare": 3.08,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "6B2D7B",
+     "bg": "DDD6DB",
+     "ratio": 6.44,
+     "glare": 3.9,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "7A7279",
+     "bg": "F3EFF2",
+     "ratio": 4.09,
+     "glare": 3.14,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "6B2D7B",
+     "bg": "F3EFF2",
+     "ratio": 8.06,
+     "glare": 4.77,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF7FF",
+     "bg": "1E1022",
+     "ratio": 17.36,
+     "glare": 6.98,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C8DD",
+     "bg": "1E1022",
+     "ratio": 11.5,
+     "glare": 4.84,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1E0F24",
+     "bg": "D7A6E8",
+     "ratio": 9.15,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "1E1720",
+     "bg": "F6BFA8",
+     "ratio": 10.79,
+     "glare": 4.67,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 78.0,
+     "action_vs_warning": 81.8
+    },
+    "protan": {
+     "action_vs_error": 69.0,
+     "action_vs_warning": 78.8
+    },
+    "deutan": {
+     "action_vs_error": 78.6,
+     "action_vs_warning": 75.2
+    },
+    "tritan": {
+     "action_vs_error": 62.2,
+     "action_vs_warning": 19.6
+    }
+   }
+  },
+  "dark": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "7D3A8F",
+     "ratio": 7.31,
+     "glare": 4.72,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "7D3A8F",
+     "bg": "211C23",
+     "ratio": 2.29,
+     "glare": 1.5,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "D7A6E8",
+     "bg": "131014",
+     "ratio": 9.45,
+     "glare": 4.02,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "D7A6E8",
+     "bg": "211C23",
+     "ratio": 8.37,
+     "glare": 3.84,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "C1B6C4",
+     "bg": "131014",
+     "ratio": 9.67,
+     "glare": 4.1,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "C1B6C4",
+     "bg": "211C23",
+     "ratio": 8.57,
+     "glare": 3.92,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "131014",
+     "ratio": 11.46,
+     "glare": 4.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "131014",
+     "ratio": 8.27,
+     "glare": 3.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "F6F1F7",
+     "bg": "2E1A35",
+     "ratio": 14.33,
+     "glare": 6.29,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "CEC6D0",
+     "bg": "2E1A35",
+     "ratio": 9.59,
+     "glare": 4.41,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "605066",
+     "ratio": 4.49,
+     "glare": 3.05,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "D7A6E8",
+     "bg": "3B333E",
+     "ratio": 6.08,
+     "glare": 3.35,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "8E8592",
+     "bg": "211C23",
+     "ratio": 4.72,
+     "glare": 2.43,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "D7A6E8",
+     "bg": "211C23",
+     "ratio": 8.37,
+     "glare": 3.84,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF7FF",
+     "bg": "0E0A10",
+     "ratio": 18.7,
+     "glare": 7.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C8DD",
+     "bg": "0E0A10",
+     "ratio": 12.39,
+     "glare": 4.97,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1E0F24",
+     "bg": "D7A6E8",
+     "ratio": 9.15,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "F6F1F7",
+     "bg": "5A4614",
+     "ratio": 8.12,
+     "glare": 4.82,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 53.6,
+     "action_vs_warning": 85.4
+    },
+    "protan": {
+     "action_vs_error": 48.1,
+     "action_vs_warning": 87.0
+    },
+    "deutan": {
+     "action_vs_error": 54.7,
+     "action_vs_warning": 80.7
+    },
+    "tritan": {
+     "action_vs_error": 40.5,
+     "action_vs_warning": 19.9
+    }
+   }
+  },
+  "icl": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "531F61",
+     "ratio": 12.09,
+     "glare": 6.16,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "531F61",
+     "bg": "F3EFF2",
+     "ratio": 10.62,
+     "glare": 5.47,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "531F61",
+     "bg": "FCFBFA",
+     "ratio": 11.7,
+     "glare": 5.97,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "531F61",
+     "bg": "F3EFF2",
+     "ratio": 10.62,
+     "glare": 5.47,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "3B323C",
+     "bg": "FCFBFA",
+     "ratio": 11.9,
+     "glare": 6.02,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "3B323C",
+     "bg": "F3EFF2",
+     "ratio": 10.8,
+     "glare": 5.51,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "7A4A00",
+     "bg": "FCFBFA",
+     "ratio": 7.24,
+     "glare": 4.64,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "B42318",
+     "bg": "FCFBFA",
+     "ratio": 6.36,
+     "glare": 4.3,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "FFF7FF",
+     "bg": "2A1730",
+     "ratio": 15.83,
+     "glare": 6.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "D4CAD6",
+     "bg": "2A1730",
+     "ratio": 10.46,
+     "glare": 4.66,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "5F4F64",
+     "ratio": 4.57,
+     "glare": 3.08,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "531F61",
+     "bg": "8C838B",
+     "ratio": 3.3,
+     "glare": 2.07,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "554D55",
+     "bg": "F3EFF2",
+     "ratio": 7.15,
+     "glare": 4.46,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "531F61",
+     "bg": "F3EFF2",
+     "ratio": 10.62,
+     "glare": 5.47,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF7FF",
+     "bg": "1E1022",
+     "ratio": 17.36,
+     "glare": 6.98,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C8DD",
+     "bg": "1E1022",
+     "ratio": 11.5,
+     "glare": 4.84,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1E0F24",
+     "bg": "D7A6E8",
+     "ratio": 9.15,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "000000",
+     "bg": "F6BFA8",
+     "ratio": 12.94,
+     "glare": 4.98,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 76.8,
+     "action_vs_warning": 77.6
+    },
+    "protan": {
+     "action_vs_error": 65.3,
+     "action_vs_warning": 75.2
+    },
+    "deutan": {
+     "action_vs_error": 76.5,
+     "action_vs_warning": 72.4
+    },
+    "tritan": {
+     "action_vs_error": 66.2,
+     "action_vs_warning": 24.1
+    }
+   }
+  },
+  "icd": {
+   "contrast": [
+    {
+     "label": "Primary button label",
+     "fg": "FFFFFF",
+     "bg": "67287A",
+     "ratio": 9.72,
+     "glare": 5.53,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Selected tab / route vs its bar",
+     "fg": "67287A",
+     "bg": "211C23",
+     "ratio": 1.72,
+     "glare": 1.28,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Chip and link text on page",
+     "fg": "E6C3F2",
+     "bg": "131014",
+     "ratio": 12.1,
+     "glare": 4.97,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Link text on dinner card",
+     "fg": "E6C3F2",
+     "bg": "211C23",
+     "ratio": 10.72,
+     "glare": 4.75,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on page",
+     "fg": "E3DAE5",
+     "bg": "131014",
+     "ratio": 13.87,
+     "glare": 5.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Secondary text on card",
+     "fg": "E3DAE5",
+     "bg": "211C23",
+     "ratio": 12.29,
+     "glare": 5.35,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Warning text on page",
+     "fg": "F2C35F",
+     "bg": "131014",
+     "ratio": 11.46,
+     "glare": 4.74,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Error text on page",
+     "fg": "FF8A80",
+     "bg": "131014",
+     "ratio": 8.27,
+     "glare": 3.6,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Over-budget line in cost block",
+     "fg": "F6F1F7",
+     "bg": "2E1A35",
+     "ratio": 14.33,
+     "glare": 6.29,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cost block small print",
+     "fg": "CEC6D0",
+     "bg": "2E1A35",
+     "ratio": 9.59,
+     "glare": 4.41,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Budget meter fill vs track",
+     "fg": "F2C35F",
+     "bg": "605066",
+     "ratio": 4.49,
+     "glare": 3.05,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Shopping meter fill vs track",
+     "fg": "E6C3F2",
+     "bg": "9C93A0",
+     "ratio": 1.9,
+     "glare": 1.7,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Unchecked circle on card",
+     "fg": "C6BCC9",
+     "bg": "211C23",
+     "ratio": 9.11,
+     "glare": 4.13,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Checked circle on card",
+     "fg": "E6C3F2",
+     "bg": "211C23",
+     "ratio": 10.72,
+     "glare": 4.75,
+     "min": 3.0,
+     "kind": "nontext"
+    },
+    {
+     "label": "Cook step text",
+     "fg": "FFF7FF",
+     "bg": "0E0A10",
+     "ratio": 18.7,
+     "glare": 7.17,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Cook \"Step 2 of 3\" label",
+     "fg": "D9C8DD",
+     "bg": "0E0A10",
+     "ratio": 12.39,
+     "glare": 4.97,
+     "min": 4.5,
+     "kind": "text"
+    },
+    {
+     "label": "Cook Next button label",
+     "fg": "1E0F24",
+     "bg": "D7A6E8",
+     "ratio": 9.15,
+     "glare": 3.97,
+     "min": 4.5,
+     "kind": "text-large"
+    },
+    {
+     "label": "Dinner number on its colour band (worst)",
+     "fg": "FFFFFF",
+     "bg": "5A4614",
+     "ratio": 9.05,
+     "glare": 5.32,
+     "min": 4.5,
+     "kind": "text-large"
+    }
+   ],
+   "separation": {
+    "normal": {
+     "action_vs_error": 51.1,
+     "action_vs_warning": 75.6
+    },
+    "protan": {
+     "action_vs_error": 41.9,
+     "action_vs_warning": 77.7
+    },
+    "deutan": {
+     "action_vs_error": 48.2,
+     "action_vs_warning": 72.8
+    },
+    "tritan": {
+     "action_vs_error": 46.8,
+     "action_vs_warning": 21.6
+    }
+   }
+  }
+ }
+}
