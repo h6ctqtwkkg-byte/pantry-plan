@@ -593,7 +593,7 @@ private struct PricesSheet: View {
                         SundayPriceReview(lines: menu.basket.purchaseLines, initial: record.matchedQuoteCents,
                                           memory: PriceMemory.decode(memoryData)) { prices in
                             update { $0.matchedQuoteCents = prices; $0.pricesUpdatedAt = Date() }
-                            remember(prices, fromReceipt: false)
+                            remember(prices, fromReceipt: false, matchesPilotStore: true)
                         }
                     }
                     PhotosPicker(selection: $receiptPhoto, matching: .images) {
@@ -647,12 +647,14 @@ private struct PricesSheet: View {
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Pickup and prices").navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $receipt) { scan in
-                ReceiptPriceReview(lines: menu.basket.purchaseLines, receipt: scan.lines) { prices in
-                    update {
-                        $0.matchedQuoteCents.merge(prices) { _, new in new }
-                        $0.pricesUpdatedAt = Date()
+                ReceiptPriceReview(lines: menu.basket.purchaseLines, receipt: scan.lines) { prices, matchesPilotStore in
+                    if matchesPilotStore && !prices.isEmpty {
+                        update {
+                            $0.matchedQuoteCents.merge(prices) { _, new in new }
+                            $0.pricesUpdatedAt = Date()
+                        }
                     }
-                    remember(prices, fromReceipt: true)
+                    remember(prices, fromReceipt: true, matchesPilotStore: matchesPilotStore)
                 }
             }
             .onChange(of: receiptPhoto) { _, item in
@@ -679,9 +681,12 @@ private struct PricesSheet: View {
         }
     }
 
-    private func remember(_ prices: [String: Int], fromReceipt: Bool) {
+    private func remember(_ prices: [String: Int], fromReceipt: Bool, matchesPilotStore: Bool) {
         var memory = PriceMemory.decode(memoryData)
-        memory.record(prices, at: Date(), fromReceipt: fromReceipt)
+        let sizes = Dictionary(uniqueKeysWithValues: menu.basket.purchaseLines.map { ($0.ingredientId, $0.packageQty) })
+        memory.record(prices, at: Date(), fromReceipt: fromReceipt,
+                      storeID: matchesPilotStore ? PriceMemory.pilotStoreID : nil,
+                      packageSizes: matchesPilotStore ? sizes : [:])
         memoryData = memory.encoded()
     }
 
@@ -716,7 +721,7 @@ private struct SundayPriceReview: View {
 
     /// Lines with a price the household recorded before and nothing typed yet.
     private var rememberable: [BasketLine] {
-        lines.filter { memory.prices[$0.ingredientId] != nil && (values[$0.id] ?? "").isEmpty }
+        lines.filter { memory.matchedPrice(for: $0, storeID: PriceMemory.pilotStoreID) != nil && (values[$0.id] ?? "").isEmpty }
     }
 
     var body: some View {
@@ -725,7 +730,11 @@ private struct SundayPriceReview: View {
                 Text("Use the price for one matching pickup package at Walmart #100. Leave a row blank if the size differs or the item is unavailable.")
                 if !rememberable.isEmpty {
                     Button("Fill in \(rememberable.count) \(rememberable.count == 1 ? "price" : "prices") you recorded before") {
-                        for line in rememberable { if let p = memory.prices[line.ingredientId] { values[line.id] = formatCents(p.cents) } }
+                        for line in rememberable {
+                            if let p = memory.matchedPrice(for: line, storeID: PriceMemory.pilotStoreID) {
+                                values[line.id] = formatCents(p.cents)
+                            }
+                        }
                     }
                     .frame(minHeight: 44)
                 }
@@ -736,7 +745,7 @@ private struct SundayPriceReview: View {
                     Text(line.packageLabel).font(.subheadline)
                     TextField("Price for one package", text: Binding(get: { values[line.id] ?? "" }, set: { values[line.id] = $0 }))
                         .keyboardType(.decimalPad)
-                    if let last = memory.prices[line.ingredientId] {
+                    if let last = memory.matchedPrice(for: line, storeID: PriceMemory.pilotStoreID) {
                         Text("You recorded \(formatCents(last.cents)) on \(last.recordedAt.formatted(date: .abbreviated, time: .omitted))\(last.fromReceipt ? " from a receipt" : "")")
                             .font(.footnote).foregroundStyle(Color.inkSecondary)
                     }

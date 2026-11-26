@@ -47,4 +47,24 @@ final class PriceMemoryTests: XCTestCase {
         XCTAssertEqual(rises.first?.from, 897)
         XCTAssertEqual(PriceMemory.decode(memory.encoded()), memory)
     }
+
+    func testRecordedEstimatesRequireMatchingStoreAndPackageSize() throws {
+        let menu = try SundayPilot.quote(slots: ["fajitas"], people: 2, budgetCents: 4000, pantry: [:])
+        let lines = menu.basket.purchaseLines
+        let line = try XCTUnwrap(lines.first)
+        let when = Date(timeIntervalSince1970: 1_790_000_000)
+        var memory = PriceMemory()
+        memory.record([line.id: 199], at: when, fromReceipt: true)
+        XCTAssertNil(memory.estimate(for: lines, storeID: PriceMemory.pilotStoreID))
+        memory.record([line.id: 199], at: when, fromReceipt: true,
+                      storeID: PriceMemory.pilotStoreID, packageSizes: [line.id: line.packageQty * 2])
+        XCTAssertNil(memory.estimate(for: lines, storeID: PriceMemory.pilotStoreID))
+        memory.record([line.id: 199], at: when, fromReceipt: true,
+                      storeID: PriceMemory.pilotStoreID, packageSizes: [line.id: line.packageQty])
+        XCTAssertNil(memory.estimate(for: lines, storeID: "other-store"))
+        let partial = try XCTUnwrap(memory.estimate(for: lines, storeID: PriceMemory.pilotStoreID))
+        XCTAssertEqual(partial.cents, 199 * line.packages)
+        XCTAssertEqual(partial.oldestDate, when)
+        XCTAssertFalse(partial.isComplete)
+    }
 }

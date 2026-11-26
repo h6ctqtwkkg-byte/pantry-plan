@@ -90,6 +90,6 @@ offline work locally.
 
 ## Native iPhone app
 
-The SwiftUI app under `ios/` is the current household trial build. It opens with a suggested week and runs dinner discovery, basket estimates and cooking guidance on device. Plan includes **Find a dinner**, **Swap**, and **Add your own**. The last option can attach a recipe-card photo for reference in Cook. Shop accepts explicit package counts after shopping so Cook can suggest swaps with groceries still available.
+The SwiftUI app under `ios/` opens with a suggested week and runs dinner discovery, basket estimates and cooking guidance on device. Plan includes **Find dinners for me**, **Browse all**, **Swap**, and **Add your own**. Use **Days and pantry** to schedule a dinner or confirm food already at home. Custom dinners can attach a recipe-card photo for Cook. Shop and Cook use the packages received to suggest swaps while preserving the original shopping list.
 
-Use [the iOS build guide](ios/IOS-BUILD.md) for setup, [the sprint log](SPRINT-LOG.md) for changes and test results, and [the household pilot guide](research/HOUSEHOLD-SPRINT-PILOT.md) for November 28 and December 5.
+Use [the iOS build guide](ios/IOS-BUILD.md) for setup, [the roadmap checklist](SPRINT-BACKLOG.md#november-26-roadmap-execution) for implementation and open checks, and [the household pilot guide](research/HOUSEHOLD-SPRINT-PILOT.md) for the fixed pilot build and sessions on November 28 and December 5.

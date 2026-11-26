@@ -23,12 +23,57 @@ struct SundayWeek: Codable, Equatable, Identifiable {
     var suggestions: [String: Int] = [:]
     var excluded: Set<String> = []
     var favorites: Set<String> = []
-    var slots: [String] = [] { didSet { if slots != oldValue { pickup = nil } } }
+    var slots: [String] = [] {
+        didSet {
+            guard slots != oldValue else { return }
+            pickup = nil
+            if let dinnerDays {
+                let oldIDs = Set(oldValue)
+                let newIDs = Set(slots)
+                var updated = dinnerDays.filter { newIDs.contains($0.key) }
+                if slots.count == oldValue.count {
+                    for (previous, replacement) in zip(oldValue, slots)
+                        where !newIDs.contains(previous) && !oldIDs.contains(replacement) {
+                        updated[replacement] = dinnerDays[previous]
+                    }
+                }
+                self.dinnerDays = updated.isEmpty ? nil : updated
+            }
+        }
+    }
+    /// Optional so existing weeks continue to open as an undated list.
+    var dinnerDays: [String: ShopWeekday]?
     var pickup: WeekPickup?
     // Weeks saved before dinner selection already had a complete grocery list.
     var keptRecipeIDs: Set<String>?
 
     var keptSlots: [String] { slots.filter { keptRecipeIDs?.contains($0) ?? true } }
+
+    func dinnerScheduled(on day: ShopWeekday) -> String? {
+        slots.first { dinnerDays?[$0] == day }
+    }
+
+    func dinnerScheduled(onEnglishWeekday name: String) -> String? {
+        guard let day = ShopWeekday.allCases.first(where: {
+            String(describing: $0).caseInsensitiveCompare(name) == .orderedSame
+        }) else { return nil }
+        return dinnerScheduled(on: day)
+    }
+
+    mutating func setDinnerDay(_ day: ShopWeekday?, for id: String) throws {
+        guard slots.contains(id), cooked?.contains(id) != true else {
+            throw ValidationError("Choose a dinner you haven’t cooked yet.")
+        }
+        var updated = dinnerDays ?? [:]
+        if let day, let other = dinnerScheduled(on: day), other != id {
+            guard cooked?.contains(other) != true else {
+                throw ValidationError("You already cooked a dinner for \(day.title).")
+            }
+            updated[other] = updated[id]
+        }
+        updated[id] = day
+        dinnerDays = updated.isEmpty ? nil : updated
+    }
 
     func groceryMenu() throws -> SundayMenu? {
         if let pickup { return try pickup.shoppingMenu(for: self) }
@@ -46,8 +91,15 @@ struct SundayWeek: Codable, Equatable, Identifiable {
     mutating func applySwap(_ newSlots: [String]) {
         guard newSlots.count == slots.count else { return }
         let kept = Set(keptSlots)
-        keptRecipeIDs = Set(zip(slots, newSlots).compactMap { kept.contains($0.0) ? $0.1 : nil })
+        let swaps = Array(zip(slots, newSlots))
+        keptRecipeIDs = Set(swaps.compactMap { kept.contains($0.0) ? $0.1 : nil })
+        let days = dinnerDays
         slots = newSlots
+        if let days {
+            var transferred: [String: ShopWeekday] = [:]
+            for (old, new) in swaps { transferred[new] = days[old] }
+            dinnerDays = transferred.isEmpty ? nil : transferred
+        }
     }
     /// Dinners marked cooked this week. Optional so weeks saved before it still open.
     var cooked: Set<String>?

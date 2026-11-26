@@ -466,8 +466,19 @@ struct DinnerDiscoverySheet: View {
             issue = "Keep your dinner request to 500 characters or fewer."
             return
         }
+        let previousDay = request.dayForReplacement
         request = DinnerRequest(submittedText)
         if let unsupported = request.unsupported { issue = unsupported; return }
+        if target == .add, let day = request.dayForReplacement {
+            if previousDay != day { proposedTarget = nil }
+            if let id = week.dinnerScheduled(onEnglishWeekday: day) {
+                guard week.cooked?.contains(id) != true else {
+                    issue = "You already cooked \(day)’s dinner. Try a different day."
+                    return
+                }
+                proposedTarget = id
+            }
+        }
         // The catalog and household are captured before starting work so a live update can’t change the search.
         let catalog = SundayPilot.catalog
         if request.wholeWeek && !isReplacing {

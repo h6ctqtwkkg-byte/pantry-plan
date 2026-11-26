@@ -40,6 +40,17 @@ final class KitchenBackupTests: XCTestCase {
         XCTAssertThrowsError(try KitchenBackup.read(try future.encoded()))
     }
 
+    func testShoppingChecksRoundTripAndUnknownGroceriesAreRejected() throws {
+        var backup = try sample()
+        SundayPilot.householdDinners = backup.householdDinners
+        let basket = try XCTUnwrap(backup.week.groceryMenu()?.basket)
+        let id = try XCTUnwrap(basket.purchaseLines.first?.id)
+        backup.checkedGroceries = [id]
+        XCTAssertEqual(try KitchenBackup.read(backup.encoded()).checkedGroceries, [id])
+        backup.checkedGroceries = ["unknown-grocery"]
+        XCTAssertThrowsError(try KitchenBackup.read(backup.encoded()))
+    }
+
     func testExtrasIgnoreBlanksAndDuplicatesAndCarryOverWhenNotBought() throws {
         var week = SundayWeek()
         try week.generate()

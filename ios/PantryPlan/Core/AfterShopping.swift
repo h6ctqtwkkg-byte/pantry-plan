@@ -6,6 +6,8 @@ struct WeekPickup: Codable, Equatable {
     var received: [String: Int]
     /// Optional for compatibility with pickups written before planned servings were frozen.
     var activeRecipes: [Recipe]?
+    /// The same ingredient from different-size packages, in the catalog's units.
+    var substituteAmounts: [String: Int]?
 
     func recipe(_ id: String) -> Recipe? {
         activeRecipes?.first { $0.id == id } ?? recipes.first { $0.id == id }
@@ -31,13 +33,21 @@ struct WeekPickup: Codable, Equatable {
         let basket = try shoppingMenu(for: week).basket
         var stock = week.pantry
         var ids = Set(received.keys)
+        var substitutes = substituteAmounts ?? [:]
         for line in basket.purchaseLines {
             ids.remove(line.id)
             let count = received[line.id] ?? 0
             guard (0...line.packages).contains(count) else { throw ValidationError("Check the packages you received.") }
-            stock[line.id, default: 0] += count * line.packageQty
+            let substitute = substitutes.removeValue(forKey: line.id) ?? 0
+            try assertWholeNumber(substitute, line.name)
+            guard substitute == 0 || count < line.packages else {
+                throw ValidationError("Reduce the matching pack count for \(line.name) before adding a different size.")
+            }
+            let available = stock[line.id, default: 0] + count * line.packageQty + substitute
+            try assertWholeNumber(available, line.name)
+            stock[line.id] = available
         }
-        guard ids.isEmpty else { throw ValidationError("Check the groceries in this pickup.") }
+        guard ids.isEmpty, substitutes.isEmpty else { throw ValidationError("Check the groceries in this pickup.") }
         return stock
     }
 }
@@ -71,7 +81,7 @@ extension SundayWeek {
     }
 
     /// Counts refer to packages at pickup, before any of this week's dinners were cooked.
-    mutating func confirmPickup(_ counts: [String: Int]) throws {
+    mutating func confirmPickup(_ counts: [String: Int], substituteAmounts: [String: Int] = [:]) throws {
         let catalog = SundayPilot.catalog
         let active: [Recipe]
         if let pickup { active = try pickup.reserving(slots, catalog: catalog) }
@@ -82,7 +92,8 @@ extension SundayWeek {
             }
         }
         let original = pickup?.recipes ?? active.filter { keptSlots.contains($0.id) }
-        let updated = WeekPickup(recipes: original, received: counts, activeRecipes: active)
+        let updated = WeekPickup(recipes: original, received: counts, activeRecipes: active,
+                                 substituteAmounts: substituteAmounts.isEmpty ? nil : substituteAmounts)
         _ = try updated.stock(for: self)
         pickup = updated
     }

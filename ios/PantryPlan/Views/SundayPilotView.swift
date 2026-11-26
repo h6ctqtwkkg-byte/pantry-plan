@@ -11,12 +11,14 @@ struct PlanScreen: View {
     let rhythm: KitchenRhythm
     let updateRhythm: (KitchenRhythm) -> Void
     let startNextWeek: () -> Void
+    let repeatDinners: () -> Void
     let skipAWeek: () -> Void
     @State private var editing: SetupRequest? = KitchenLaunch.value("ppSheet") == "household" ? SetupRequest(draft: nil, startWithFoods: false) : nil
     @State private var afterShoppingTarget: Recipe?
     @State private var discovery: DiscoveryRequest? = KitchenLaunch.value("ppSheet") == "ideas" ? .init(text: KitchenLaunch.value("ppDinnerRequest") ?? "") : nil
     @State private var addingDinner = KitchenLaunch.value("ppSheet") == "custom"
     @State private var choosing = KitchenLaunch.value("ppSheet") == "choose"
+    @State private var scheduling = false
     @State private var error: String?
     @State private var undo: UndoNote?
     /// True while a finger is on the undo bar, which pauses its timer.
@@ -25,6 +27,7 @@ struct PlanScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @AppStorage(PantrySnapshotBuilder.shoppingKey) private var shoppingData = Data()
+    @AppStorage(PriceMemory.storageKey) private var recordedPrices = Data()
 
     private var menu: SundayMenu? { try? week.currentMenu() }
     private var canEditDinners: Bool { week.pickup == nil }
@@ -46,16 +49,20 @@ struct PlanScreen: View {
             VStack(alignment: .leading, spacing: 18) {
                 // Order follows the questions people bring: what do I do, what are we eating, does it fit, what next.
                 masthead
+                rhythmMoment
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) { discoveryButtons }
                     VStack(alignment: .leading, spacing: 8) { discoveryButtons }
                 }
-                rhythmMoment
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { weekTools }
+                    VStack(alignment: .leading, spacing: 8) { weekTools }
+                }
                 VStack(spacing: 10) {
                     let nextUp = week.slots.first { week.cooked?.contains($0) != true }
                     ForEach(Array(week.slots.enumerated()), id: \.offset) { index, id in
                         if let recipe = SundayPilot.catalog.recipes.first(where: { $0.id == id }) {
-                            DinnerTile(number: index + 1, recipe: recipe,
+                            DinnerTile(number: index + 1, recipe: recipe, day: week.dinnerDays?[id],
                                        favorite: week.favorites.contains(id),
                                        cooked: week.cooked?.contains(id) == true,
                                        nextUp: id == nextUp,
@@ -125,6 +132,11 @@ struct PlanScreen: View {
             .presentedTint()
         }
         .sheet(isPresented: $choosing) { ChooseDinnersSheet(week: week, apply: chooseDinners) }
+        .sheet(isPresented: $scheduling) {
+            DinnerScheduleSheet(week: week) { updated in
+                if updated.dinnerDays != week.dinnerDays { hideUndo(); save(updated) }
+            }
+        }
         .sheet(item: $afterShoppingTarget) { recipe in
             AfterShoppingSheet(week: week, target: recipe.id, save: save) { id in openCook(id) }
         }
@@ -162,12 +174,29 @@ struct PlanScreen: View {
             }
             .buttonStyle(ChipStyle())
             .accessibilityHint("Shows dinner suggestions for your household")
+            Button { choosing = true } label: {
+                mastheadLabel("Browse all", symbol: "list.bullet")
+            }
+            .buttonStyle(ChipStyle())
+            .accessibilityLabel("Browse all dinners")
         }
+    }
+
+    @ViewBuilder private var weekTools: some View {
         Button { addingDinner = true } label: {
             mastheadLabel("Add your own", symbol: "plus")
         }
         .buttonStyle(ChipStyle())
         .accessibilityLabel("Add your own dinner")
+        Menu {
+            Button("Dinner days", systemImage: "calendar") { scheduling = true }
+            if canEditDinners {
+                Button("Food at home", systemImage: "cabinet") { pantryRequest = PlanPantryRequest(search: "") }
+            }
+        } label: {
+            mastheadLabel("Days and pantry", symbol: "ellipsis.circle")
+        }
+        .buttonStyle(ChipStyle())
     }
 
     @ViewBuilder private func mastheadLabel(_ title: String, symbol: String) -> some View {
@@ -301,7 +330,7 @@ struct PlanScreen: View {
         if rhythm.isSkipping(at: now), let until = rhythm.skippedUntil {
             SkippingBanner(until: until, planNow: startNextWeek)
         } else if step == .done || week.isWrappingUp(at: now) {
-            WeekWrapCard(week: week, rhythm: rhythm, startNextWeek: startNextWeek, skipNextWeek: skipAWeek)
+            WeekWrapCard(week: week, rhythm: rhythm, startNextWeek: startNextWeek, repeatDinners: repeatDinners, skipNextWeek: skipAWeek)
         } else {
             weekAction(step)
             if step == .plan, let landmark = FreshStart.landmark(on: now), !rhythm.freshStartsSeen.contains(landmark.key) {
@@ -362,6 +391,18 @@ struct PlanScreen: View {
                 Text(budgetLine).font(.footnote).foregroundStyle(Color.inkSecondary)
             }
             .accessibilityElement(children: .combine)
+            if let basket = (try? week.groceryMenu())?.basket,
+               let recorded = PriceMemory.decode(recordedPrices).estimate(for: basket.purchaseLines, storeID: PriceMemory.pilotStoreID) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(recorded.isComplete
+                         ? "\(formatCents(recorded.cents)) from recorded prices"
+                         : "\(formatCents(recorded.cents)) for \(recorded.matchedLines) of \(recorded.totalLines) groceries")
+                        .font(.subheadline.weight(.semibold))
+                    Text(PriceMemory.pilotStoreName + " · oldest price " + recorded.oldestDate.formatted(date: .abbreviated, time: .omitted))
+                        .font(.footnote).foregroundStyle(Color.inkSecondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
             Button(action: action) { Label(actionTitle, systemImage: symbol) }
                 .buttonStyle(KitchenPrimaryStyle())
             if step == .plan && !week.suggestions.isEmpty {
@@ -407,11 +448,11 @@ struct PlanScreen: View {
     }
 
     @ViewBuilder private var secondaryActions: some View {
+        if !week.repeatableDinners.isEmpty && !week.isWrappingUp(at: KitchenClock.now) {
+            Button("Pick dinners to repeat next week", systemImage: "arrow.clockwise", action: repeatDinners)
+                .buttonStyle(ChipStyle())
+        }
         if canEditDinners {
-            Button { choosing = true } label: {
-                Label("Choose dinners yourself", systemImage: "checklist")
-            }
-            .buttonStyle(ChipStyle())
             if (week.cooked ?? []).isEmpty {
                 Button { discovery = DiscoveryRequest(text: "Plan a different week") } label: {
                     Label("Suggest a different week", systemImage: "shuffle")
@@ -483,6 +524,7 @@ struct PlanScreen: View {
         guard week.id == note.before.id, week.slots == note.after, week.pickup == nil else { return }
         var restored = week
         restored.slots = note.before.slots
+        restored.dinnerDays = note.before.dinnerDays
         restored.dinners = note.before.dinners
         restored.keptRecipeIDs = note.before.keptRecipeIDs
         restored.cooked = note.before.cooked
@@ -523,6 +565,7 @@ private struct DinnerTile: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let number: Int
     let recipe: Recipe
+    let day: ShopWeekday?
     let favorite: Bool
     let cooked: Bool
     /// The first dinner not yet cooked, which Cook opens to.
@@ -578,13 +621,14 @@ private struct DinnerTile: View {
         .background(Color.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(nextUp ? Color.ink : Color.clear, lineWidth: 2))
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Dinner \(number), \(recipe.name)\(cooked ? ", cooked" : "")\(nextUp ? ", next up" : "")")
+        .accessibilityLabel("\(day?.title ?? "Dinner \(number)"), \(recipe.name)\(cooked ? ", cooked" : "")\(nextUp ? ", next up" : "")")
     }
 
     private var rowLabel: String {
-        if cooked { return "Dinner \(number) · Cooked" }
-        if nextUp { return "Dinner \(number) · Next up" }
-        return "Dinner \(number)"
+        let label = day?.title ?? "Dinner \(number)"
+        if cooked { return "\(label) · Cooked" }
+        if nextUp { return "\(label) · Next up" }
+        return label
     }
 }
 
@@ -648,6 +692,7 @@ struct SundayPantryEditor: View {
     @State private var shares: [String: Int] = [:]
     @State private var error: String?
     @Environment(\.dismiss) private var dismiss
+    private static let staples = ["eggs", "rice", "oil", "onion", "tortillas"]
 
     private func isCounted(_ item: Ingredient) -> Bool { item.unit == .count }
 
@@ -658,17 +703,26 @@ struct SundayPantryEditor: View {
                     ForEach(SundayPilot.catalog.ingredients.filter { draft.suggestions[$0.id] != nil }) { item in
                         if let suggested = draft.suggestions[item.id] {
                             let amount = qtyText(suggested, item.unit, ingredientID: item.id)
-                            Button("I still have \(amount) of \(item.name.lowercased())") {
+                            let confirmed = isCounted(item) ? Int(counts[item.id] ?? "") == suggested : shares[item.id] == suggested
+                            Button(confirmed ? "Added \(amount) of \(item.name.lowercased())" : "I still have \(amount) of \(item.name.lowercased())") {
                                 if isCounted(item) { counts[item.id] = String(suggested) } else { shares[item.id] = suggested }
                             }
                             .frame(minHeight: 44)
+                            .disabled(confirmed)
                         }
+                    }
+                }
+            }
+            if search.isEmpty {
+                Section("Common staples") {
+                    ForEach(Self.staples.compactMap { id in SundayPilot.catalog.ingredients.first { $0.id == id } }) { item in
+                        if isCounted(item) { countRow(item) } else { shareRow(item) }
                     }
                 }
             }
             ForEach(StoreAisle.allCases) { aisle in
                 let items = SundayPilot.catalog.ingredients.filter { item in
-                    StoreAisle.of(item.id) == aisle && (search.isEmpty || item.name.localizedCaseInsensitiveContains(search))
+                    StoreAisle.of(item.id) == aisle && (search.isEmpty ? !Self.staples.contains(item.id) : item.name.localizedCaseInsensitiveContains(search))
                 }
                 if !items.isEmpty {
                     Section(aisle.title) {

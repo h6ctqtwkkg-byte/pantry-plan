@@ -14,6 +14,7 @@ struct KitchenBackup: Codable, Equatable {
     var householdDinners: [HouseholdDinner]
     var priceMemory: PriceMemory
     var rhythm: KitchenRhythm
+    var checkedGroceries: Set<String>?
 
     func encoded() throws -> Data {
         let encoder = JSONEncoder()
@@ -45,6 +46,17 @@ struct KitchenBackup: Codable, Equatable {
         guard (backup.week.slots.isEmpty || (try? backup.week.currentMenu()) != nil),
               (backup.week.extras?.count ?? 0) <= SundayWeek.ExtraItem.maxCount else {
             throw ValidationError("The backup’s week couldn’t be opened.", field: "backup")
+        }
+        if let schedule = backup.week.dinnerDays {
+            guard Set(schedule.keys).isSubset(of: Set(backup.week.slots)), Set(schedule.values).count == schedule.count else {
+                throw ValidationError("The backup’s dinner days couldn’t be read.", field: "backup")
+            }
+        }
+        if let checked = backup.checkedGroceries {
+            let lines = try backup.week.groceryMenu()?.basket.purchaseLines ?? []
+            guard checked.isSubset(of: Set(lines.map(\.id))) else {
+                throw ValidationError("The backup’s grocery checks couldn’t be read.", field: "backup")
+            }
         }
         if let pickup = backup.week.pickup { _ = try pickup.stock(for: backup.week) }
         guard backup.priceMemory.prices.values.allSatisfy({ $0.cents > 0 && $0.cents <= Limits.maxCents }) else {

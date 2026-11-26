@@ -61,10 +61,10 @@ struct DinnerRequest: Equatable {
         }
         let weekdays = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
         wholeWeek = has("week", "weekly")
-        wantsReplacement = has("replace", "swap", "what else", "something else", "anymore")
+        wantsReplacement = has("change", "replace", "swap", "what else", "something else", "anymore")
         if let day = weekdays.first(where: { words.contains($0) }) {
             guard wantsReplacement, !wholeWeek else {
-                unsupported = "Choose a dinner first. Pantry Plan keeps your dinners in a list without assigning dates."
+                unsupported = "Choose a dinner first. To replace a scheduled dinner, try “Change Tuesday’s dinner”."
                 return
             }
             dayForReplacement = day.capitalized
@@ -88,7 +88,7 @@ struct DinnerRequest: Equatable {
         let numbers = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
                        "ten": 10, "fifteen": 15, "twenty": 20, "thirty": 30]
         let filler = Set("""
-        a about all an and anything are around as at be bought can cap choose clean cleanup comfort cook could dinner dinners different do eat easy entire entirely evening fast favorite favorites favourite favourites find food for fresh friendly from give got have health healthy healthier help home i already in is it kid kids children family last least less little looking make meal meals me minimal min mins minute minutes more much my need new night no not of on one only or our pan pantry pick picky plan please pot prefer quick really recently require requires replace request save show shopping should skillet so some something spend suggest surprise than that the these they this time to tonight too total under up us use swap using usual veggies vegetables want we week weekly what whole will with would you your cheap cheaper cheapest budget friendly affordable inexpensive low cost leftovers meat meatless vegetarian haven t don s feel like cooking anymore else groceries already had come favorite comfort pick recipe recipes
+        a about all an and anything are around as at be bought can cap change choose clean cleanup comfort cook could dinner dinners different do eat easy entire entirely evening fast favorite favorites favourite favourites find food for fresh friendly from give got have health healthy healthier help home i already in is it kid kids children family last least less little looking make meal meals me minimal min mins minute minutes more much my need new night no not of on one only or our pan pantry pick picky plan please pot prefer quick really recently require requires replace request save show shopping should skillet so some something spend suggest surprise than that the these they this time to tonight too total under up us use swap using usual veggies vegetables want we week weekly what whole will with would you your cheap cheaper cheapest budget friendly affordable inexpensive low cost leftovers meat meatless vegetarian haven t don s feel like cooking anymore else groceries already had come favorite comfort pick recipe recipes
         """.split(separator: " ").map(String.init))
         var index = 0
         var negating = false

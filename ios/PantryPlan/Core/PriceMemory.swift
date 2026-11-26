@@ -9,22 +9,45 @@ struct RememberedPrice: Codable, Equatable {
     var fromReceipt: Bool
     /// The price recorded before this one, to notice a rise.
     var previousCents: Int?
+    var storeID: String?
+    var packageQty: Int?
 }
 
 struct PriceMemory: Codable, Equatable {
     var prices: [String: RememberedPrice] = [:]
 
     static let storageKey = "kitchen.priceMemory.v1"
+    static let pilotStoreID = "walmart-100"
+    static let pilotStoreName = "Walmart #100"
 
     static func decode(_ data: Data) -> PriceMemory { (try? JSONDecoder().decode(PriceMemory.self, from: data)) ?? PriceMemory() }
     func encoded() -> Data { (try? JSONEncoder().encode(self)) ?? Data() }
 
-    mutating func record(_ cents: [String: Int], at date: Date, fromReceipt: Bool) {
+    mutating func record(_ cents: [String: Int], at date: Date, fromReceipt: Bool,
+                         storeID: String? = nil, packageSizes: [String: Int] = [:]) {
         for (id, value) in cents where value > 0 && value <= Limits.maxCents {
             let old = prices[id]
-            let previous = old.map { $0.cents == value ? $0.previousCents : $0.cents } ?? nil
-            prices[id] = RememberedPrice(cents: value, recordedAt: date, fromReceipt: fromReceipt, previousCents: previous)
+            let packageQty = packageSizes[id]
+            let comparable = old.flatMap { $0.storeID == storeID && $0.packageQty == packageQty ? $0 : nil }
+            let previous = comparable.map { $0.cents == value ? $0.previousCents : $0.cents } ?? nil
+            prices[id] = RememberedPrice(cents: value, recordedAt: date, fromReceipt: fromReceipt,
+                                         previousCents: previous, storeID: storeID, packageQty: packageQty)
         }
+    }
+
+    func matchedPrice(for line: BasketLine, storeID: String) -> RememberedPrice? {
+        guard let price = prices[line.ingredientId], price.storeID == storeID,
+              price.packageQty == line.packageQty, price.cents > 0, price.cents <= Limits.maxCents else { return nil }
+        return price
+    }
+
+    func estimate(for lines: [BasketLine], storeID: String) -> RecordedPackageEstimate? {
+        let matches = lines.compactMap { line in
+            matchedPrice(for: line, storeID: storeID).map { ($0.cents * line.packages, $0.recordedAt) }
+        }
+        guard let oldestDate = matches.map(\.1).min() else { return nil }
+        return RecordedPackageEstimate(cents: matches.reduce(0) { $0 + $1.0 },
+                                       matchedLines: matches.count, totalLines: lines.count, oldestDate: oldestDate)
     }
 
     /// Groceries on this list whose latest recorded price is higher than the one before it.
@@ -34,6 +57,15 @@ struct PriceMemory: Codable, Equatable {
             return (line.name, before, price.cents)
         }
     }
+}
+
+struct RecordedPackageEstimate: Equatable {
+    let cents: Int
+    let matchedLines: Int
+    let totalLines: Int
+    let oldestDate: Date
+
+    var isComplete: Bool { matchedLines == totalLines }
 }
 
 /// One line of a receipt that ends in a price.

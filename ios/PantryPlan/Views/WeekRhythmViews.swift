@@ -63,6 +63,7 @@ struct WeekWrapCard: View {
     let week: SundayWeek
     let rhythm: KitchenRhythm
     let startNextWeek: () -> Void
+    let repeatDinners: () -> Void
     let skipNextWeek: () -> Void
     /// Next week's preview, planned once per change rather than on every redraw.
     @State private var preview: NextWeekPreview?
@@ -101,6 +102,10 @@ struct WeekWrapCard: View {
                     .buttonStyle(KitchenPrimaryStyle())
                     .accessibilityHint("Saves this week and opens next week's dinners. You can swap any of them.")
             }
+            if !week.repeatableDinners.isEmpty {
+                Button("Pick dinners to repeat", systemImage: "arrow.clockwise", action: repeatDinners)
+                    .buttonStyle(ChipStyle())
+            }
             Button(action: skipNextWeek) { Label("Skip a week", systemImage: "pause.circle") }
                 .buttonStyle(ChipStyle())
                 .accessibilityHint("No shopping and no reminder for a week. Nothing is lost.")
@@ -110,6 +115,48 @@ struct WeekWrapCard: View {
                   let menu = try? next.currentMenu() else { preview = nil; return }
             preview = NextWeekPreview(dinners: next.slots.count, cents: menu.basket.totals.subtotalCents, favorites: next.favoritesPlanned)
         }
+    }
+}
+
+struct RepeatDinnersSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var selected: Set<String>
+    let week: SundayWeek
+    let start: (Set<String>) -> Void
+
+    init(week: SundayWeek, start: @escaping (Set<String>) -> Void) {
+        self.week = week
+        self.start = start
+        _selected = State(initialValue: Set(week.repeatableDinners).intersection(week.favorites))
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(week.repeatableDinners, id: \.self) { id in
+                        if let recipe = week.recipe(for: id) {
+                            Toggle(recipe.name, isOn: Binding(get: { selected.contains(id) }, set: { enabled in
+                                if enabled { selected.insert(id) } else { selected.remove(id) }
+                            }))
+                        }
+                    }
+                } footer: {
+                    Text("Pantry Plan fills the remaining dinner slots. Check leftovers before the new grocery list counts them.")
+                }
+            }
+            .screenBackground()
+            .navigationTitle("Dinners to repeat")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .safeAreaInset(edge: .bottom) {
+                Button("Start next week") { start(selected); dismiss() }
+                    .buttonStyle(KitchenPrimaryStyle())
+                    .padding(12)
+                    .background(Color.canvas)
+            }
+        }
+        .presentedTint()
     }
 }
 
@@ -185,8 +232,10 @@ struct FreshStartCard: View {
 
 /// The week as plain text for a partner: dinners, then the packages to buy.
 func weekShareText(_ week: SundayWeek) -> String {
-    let names = week.slots.compactMap { week.recipe(for: $0)?.name }
-    var text = "This week’s dinners for \(week.people)\n" + names.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
+    let names = week.slots.enumerated().compactMap { index, id in
+        week.recipe(for: id).map { "\(week.dinnerDays?[id]?.title ?? String(index + 1)). \($0.name)" }
+    }
+    var text = "This week’s dinners for \(week.people)\n" + names.joined(separator: "\n")
     if let menu = try? week.groceryMenu(), !menu.basket.purchaseLines.isEmpty {
         text += (week.pickup == nil ? "\n\nTo buy\n" : "\n\nOriginal shopping list\n") + menu.basket.purchaseLines.map { "• \($0.packages)× \($0.name) (\($0.packageLabel))" }.joined(separator: "\n")
         if let day = week.shoppingDay { text += "\n\nShopping on \(day.title)" }

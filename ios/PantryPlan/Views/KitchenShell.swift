@@ -31,6 +31,7 @@ struct KitchenHome: View {
     @State private var showPrevious = KitchenLaunch.value("ppSheet") == "previous-plans"
     #endif
     @State private var showHaiku = false
+    @State private var showRepeatDinners = false
     #if DEBUG && targetEnvironment(simulator)
     @State private var fixture: SundayWeek?
     #endif
@@ -44,6 +45,8 @@ struct KitchenHome: View {
     /// Watched so a new or changed household dinner redraws the week.
     @AppStorage(HouseholdDinner.storageKey) private var householdDinnersData = Data()
     @AppStorage(PantrySnapshotBuilder.shoppingKey) private var shoppingData = Data()
+    @AppStorage(PilotProgress.enabledKey) private var pilotEnabled = false
+    @AppStorage(PilotProgress.storageKey) private var pilotData = Data()
 
     private var rhythm: KitchenRhythm { KitchenRhythm.decode(rhythmData) }
 
@@ -63,7 +66,7 @@ struct KitchenHome: View {
                     PlanScreen(week: week, save: save, openLibrary: { showLibrary = true },
                                openShop: { mode = .shop }, openCook: { id in cookRecipe = id; mode = .cook },
                                rhythm: rhythm, updateRhythm: { rhythmData = $0.encoded() },
-                               startNextWeek: startNextWeek, skipAWeek: skipAWeek)
+                               startNextWeek: { startNextWeek() }, repeatDinners: { showRepeatDinners = true }, skipAWeek: skipAWeek)
                 case .shop:
                     ShopScreen(week: week, openCook: { mode = .cook }, save: save)
                 case .cook:
@@ -133,6 +136,9 @@ struct KitchenHome: View {
         }
         #endif
         .sheet(isPresented: $showHaiku) { HaikuPairingView() }
+        .sheet(isPresented: $showRepeatDinners) {
+            if let week { RepeatDinnersSheet(week: week) { startNextWeek(keeping: $0) } }
+        }
         .fullScreenCover(isPresented: $showIntro) {
             IntroGuide { introSeen = true; showIntro = false }
         }
@@ -145,6 +151,11 @@ struct KitchenHome: View {
         // The widget, Watch, Lock Screen count and household list follow every change to the week or list.
         .task(id: "\(savedWeek.hashValue)-\(shoppingData.hashValue)-\(householdDinnersData.hashValue)") {
             DeviceBridge.publish(PantrySnapshotBuilder.make(week: week, recordData: shoppingData))
+        }
+        .onChange(of: savedWeek, initial: true) { recordPilotProgress() }
+        .onChange(of: shoppingData) { recordPilotProgress() }
+        .onChange(of: pilotEnabled) {
+            if pilotEnabled { recordPilotProgress() } else { pilotData = Data() }
         }
         // While open, pick up ticks made on another phone in the household.
         .task(id: scenePhase == .active) {
@@ -166,10 +177,10 @@ struct KitchenHome: View {
     }
 
     /// Saves next week, already planned, and marks it ready for the household to look over.
-    private func startNextWeek() {
+    private func startNextWeek(keeping: Set<String> = []) {
         guard let week else { return }
         do {
-            let next = try week.readyNextWeek(after: try? week.groceryMenu(), now: KitchenClock.now)
+            let next = try week.readyNextWeek(after: try? week.groceryMenu(), keeping: keeping, now: KitchenClock.now)
             var updated = rhythm
             updated.weeksPlanned += 1
             updated.skippedUntil = nil
@@ -195,6 +206,21 @@ struct KitchenHome: View {
         if fixture != nil { fixture = week; return }
         #endif
         if let data = try? JSONEncoder().encode(week) { savedWeek = data }
+    }
+
+    private func recordPilotProgress() {
+        guard pilotEnabled, let week else { return }
+        let checked: Bool
+        if let basket = (try? week.groceryMenu())?.basket {
+            let key = SundayShoppingRecord.key(weekID: week.id, basket: basket)
+            let ids = SundayShoppingRecord.read(shoppingData, for: key).checked
+            checked = basket.purchaseLines.contains { ids.contains($0.id) }
+        } else { checked = false }
+        var progress = PilotProgress.decode(pilotData)
+        progress.observe(weekID: week.id, accepted: week.dinnersConfirmed == true, usedList: checked || week.pickup != nil,
+                         cooked: week.cooked?.isEmpty == false, now: Date())
+        let updated = progress.encoded()
+        if updated != pilotData { pilotData = updated }
     }
 }
 
@@ -274,6 +300,7 @@ private struct LibrarySheet: View {
                 }
                 .listRowBackground(Color.surface)
                 KitchenBackupSection()
+                PilotFeedbackSection()
                 Section {
                     Button(action: openPlanner) {
                         LibraryRow(symbol: "slider.horizontal.3", title: "Detailed planner",
@@ -296,6 +323,24 @@ private struct LibrarySheet: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
         .presentedTint()
+    }
+}
+
+private struct PilotFeedbackSection: View {
+    @AppStorage(PilotProgress.enabledKey) private var enabled = false
+    @AppStorage(PilotProgress.storageKey) private var data = Data()
+
+    var body: some View {
+        Section {
+            Toggle("Track my pilot progress", isOn: $enabled)
+            if enabled {
+                ShareLink(item: PilotProgress.decode(data).report) {
+                    Label("Share pilot summary", systemImage: "square.and.arrow.up")
+                }
+            }
+        } header: { Text("Household pilot") } footer: {
+            Text("Counts accepted plans, shopping list use and cooked dinners on this phone. Share the counts when you choose. Turning tracking off clears them.")
+        }
     }
 }
 
@@ -482,9 +527,14 @@ enum KitchenBackupFile {
     static func current() -> KitchenBackup? {
         let defaults = UserDefaults.standard
         guard let data = defaults.data(forKey: weekKey), let week = try? JSONDecoder().decode(SundayWeek.self, from: data) else { return nil }
+        let checked = (try? week.groceryMenu()).map { menu in
+            let key = SundayShoppingRecord.key(weekID: week.id, basket: menu.basket)
+            return SundayShoppingRecord.read(defaults.data(forKey: PantrySnapshotBuilder.shoppingKey), for: key)
+                .checked.intersection(menu.basket.purchaseLines.map(\.id))
+        }
         return KitchenBackup(exportedAt: Date(), week: week, householdDinners: SundayPilot.householdDinners,
                              priceMemory: PriceMemory.decode(defaults.data(forKey: PriceMemory.storageKey) ?? Data()),
-                             rhythm: KitchenRhythm.decode(defaults.data(forKey: rhythmKey) ?? Data()))
+                             rhythm: KitchenRhythm.decode(defaults.data(forKey: rhythmKey) ?? Data()), checkedGroceries: checked)
     }
 
     /// Writes the backup to a temporary file for the share sheet.
@@ -499,9 +549,15 @@ enum KitchenBackupFile {
     /// Replaces this phone's kitchen with an already-checked backup.
     static func apply(_ backup: KitchenBackup) {
         let defaults = UserDefaults.standard
+        guard let weekData = try? JSONEncoder().encode(backup.week) else { return }
         HouseholdDinnerStore.save(backup.householdDinners)
+        if let checked = backup.checkedGroceries, let menu = try? backup.week.groceryMenu() {
+            let key = SundayShoppingRecord.key(weekID: backup.week.id, basket: menu.basket)
+            let record = SundayShoppingRecord(listKey: key, checked: checked)
+            if let data = try? JSONEncoder().encode(record) { defaults.set(data, forKey: PantrySnapshotBuilder.shoppingKey) }
+        }
         defaults.set(backup.priceMemory.encoded(), forKey: PriceMemory.storageKey)
         defaults.set(backup.rhythm.encoded(), forKey: rhythmKey)
-        if let week = try? JSONEncoder().encode(backup.week) { defaults.set(week, forKey: weekKey) }
+        defaults.set(weekData, forKey: weekKey)
     }
 }

@@ -144,6 +144,49 @@ final class ChooseDinnersTests: XCTestCase {
 }
 
 extension WeekRhythmTests {
+    func testDinnerDaysFollowSwapsAndKeepCookedDaysAssigned() throws {
+        var week = SundayWeek()
+        try week.choose(["fajitas", "fish-tacos", "fried-rice"])
+        try week.setDinnerDay(.tuesday, for: "fajitas")
+        try week.setDinnerDay(.thursday, for: "fish-tacos")
+        try week.setDinnerDay(.tuesday, for: "fish-tacos")
+        XCTAssertEqual(week.dinnerScheduled(on: .thursday), "fajitas")
+        week.cooked = ["fish-tacos"]
+        XCTAssertThrowsError(try week.setDinnerDay(.tuesday, for: "fried-rice"))
+        try week.choose(["quesadillas", "fish-tacos", "fried-rice"])
+        XCTAssertEqual(week.dinnerScheduled(onEnglishWeekday: "Thursday"), "quesadillas")
+        XCTAssertEqual(week.dinnerScheduled(onEnglishWeekday: "Tuesday"), "fish-tacos")
+        XCTAssertEqual(try JSONDecoder().decode(SundayWeek.self, from: JSONEncoder().encode(week)), week)
+    }
+
+    func testRepeatingSelectedMealsFillsTheWeekWithoutCarryingCookedMarks() throws {
+        var week = SundayWeek()
+        try week.choose(["fajitas", "fish-tacos", "fried-rice"])
+        week.cooked = ["fajitas", "fish-tacos"]
+        week.excluded = ["fish-tacos"]
+        let next = try week.readyNextWeek(after: try week.groceryMenu(), keeping: ["fajitas", "fish-tacos", "fried-rice"])
+        XCTAssertEqual(next.slots.first, "fajitas")
+        XCTAssertEqual(next.slots.count, 3)
+        XCTAssertFalse(next.slots.contains("fish-tacos"))
+        XCTAssertNil(next.cooked)
+        XCTAssertFalse(next.dinnersConfirmed == true)
+    }
+
+    func testPilotReportDeduplicatesWeeksAndOnlySharesCounts() {
+        var progress = PilotProgress()
+        let first = date(2026, 11, 28)
+        let week = UUID()
+        progress.observe(weekID: week, accepted: true, usedList: false, cooked: false, now: first)
+        progress.observe(weekID: week, accepted: false, usedList: true, cooked: true, now: first)
+        progress.observe(weekID: UUID(), accepted: true, usedList: false, cooked: false, now: date(2026, 12, 5))
+        XCTAssertEqual(progress.weeks.count, 2)
+        XCTAssertTrue(progress.report.contains("Weeks accepted — 2"))
+        XCTAssertTrue(progress.report.contains("Weeks with grocery list use — 1"))
+        XCTAssertTrue(progress.report.contains("Accepted another week at least five days later — Yes"))
+        XCTAssertFalse(progress.report.contains(week.uuidString))
+        XCTAssertEqual(PilotProgress.decode(progress.encoded()), progress)
+    }
+
     func testStartingNextWeekPreservesReadablePreviousDinnersThroughReload() throws {
         var previous = SundayWeek()
         previous.startedAt = date(2026, 11, 28)

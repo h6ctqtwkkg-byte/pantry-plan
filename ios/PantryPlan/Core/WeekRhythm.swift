@@ -58,7 +58,7 @@ extension SundayWeek {
 
     /// Next week, already planned from the same household, favorites and dinners to skip.
     /// Food at home starts empty: last week's leftovers are only suggestions to confirm.
-    func readyNextWeek(after menu: SundayMenu?, now: Date = Date()) throws -> SundayWeek {
+    func readyNextWeek(after menu: SundayMenu?, keeping requested: Set<String> = [], now: Date = Date()) throws -> SundayWeek {
         var next = nextWeek(after: menu)
         next.startedAt = now
         var history = previousWeeks ?? []
@@ -66,9 +66,19 @@ extension SundayWeek {
             history.insert(PreviousWeek(week: self, menu: menu, at: now), at: 0)
         }
         next.previousWeeks = history
-        try next.generate()
+        let keep = repeatableDinners.filter(requested.contains).prefix(next.dinners)
+        if keep.isEmpty {
+            try next.generate()
+        } else {
+            next.slots = Array(keep)
+            next.slots = try DinnerDiscovery.adjustedSlots(count: next.dinners, week: next)
+        }
         next.keptRecipeIDs = nil
         return next
+    }
+
+    var repeatableDinners: [String] {
+        slots.filter { cooked?.contains($0) == true && !skippedRecipes.contains($0) && recipe(for: $0) != nil }
     }
 }
 

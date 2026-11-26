@@ -60,8 +60,9 @@ private extension CGImagePropertyOrientation {
 struct ReceiptPriceReview: View {
     let lines: [BasketLine]
     let receipt: [ReceiptLine]
-    let save: ([String: Int]) -> Void
+    let save: ([String: Int], Bool) -> Void
     @State private var values: [String: String] = [:]
+    @State private var matchesPilotStore = false
     @State private var error: String?
     @Environment(\.dismiss) private var dismiss
 
@@ -73,6 +74,7 @@ struct ReceiptPriceReview: View {
                 } else {
                     Text("Check each price. Use it only if the package is the same size as the one listed, and use the price of one package.")
                 }
+                Toggle("These prices are for matching packages from \(PriceMemory.pilotStoreName)", isOn: $matchesPilotStore)
             }
             ForEach(lines) { line in
                 let found = ReceiptParser.suggestion(for: line.ingredientId, in: receipt)
@@ -118,7 +120,7 @@ struct ReceiptPriceReview: View {
                             guard let raw = values[line.id], !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
                             prices[line.id] = try parseMoneyToCents(raw, field: line.name)
                         }
-                        save(prices)
+                        save(prices, matchesPilotStore)
                         dismiss()
                     } catch { self.error = error.localizedDescription }
                 }

@@ -11,6 +11,8 @@ struct ChooseDinnersSheet: View {
     @State private var chosen: [String]
     @State private var search = ""
     @State private var filter: Filter = .all
+    @State private var preview: Recipe?
+    private var cooked: Set<String> { (week.cooked ?? []).intersection(week.slots) }
 
     init(week: SundayWeek, apply: @escaping ([String]) -> Void) {
         self.week = week
@@ -101,10 +103,15 @@ struct ChooseDinnersSheet: View {
             .background(Color.canvas.ignoresSafeArea())
             .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
             .navigationTitle("Choose dinners").navigationBarTitleDisplayMode(.inline)
+            .sheet(item: $preview) { recipe in
+                CatalogDinnerPreview(recipe: recipe, people: week.people,
+                                     actionTitle: actionTitle(recipe.id), selectionAction: { toggle(recipe.id) })
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Clear") { withAnimation(.snappy) { chosen = [] } }.disabled(chosen.isEmpty)
+                    Button("Clear") { withAnimation(.snappy) { chosen = chosen.filter(cooked.contains) } }
+                        .disabled(chosen.allSatisfy(cooked.contains))
                 }
             }
         }
@@ -113,39 +120,58 @@ struct ChooseDinnersSheet: View {
 
     private func row(_ recipe: Recipe) -> some View {
         let isChosen = chosen.contains(recipe.id)
-        let full = chosen.count >= DinnerLimits.maxDinners
-        return Button { toggle(recipe.id) } label: {
-            HStack(spacing: 12) {
-                DinnerPictureTile(recipeID: recipe.id, size: 52)
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 5) {
-                        Text(recipe.name).font(.system(.headline, design: .rounded, weight: .bold)).foregroundStyle(Color.ink)
+        let photo = DinnerSuggestionPhoto(recipeID: recipe.id)
+        return HStack(spacing: 8) {
+            Button { toggle(recipe.id) } label: {
+                HStack(spacing: 12) {
+                    photo.picture(size: 52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 5) {
+                            Text(recipe.name).font(.system(.headline, design: .rounded, weight: .bold)).foregroundStyle(Color.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if week.favorites.contains(recipe.id) {
+                                Image(systemName: "heart.fill").font(.footnote).foregroundStyle(Color.action).accessibilityLabel("Favorite")
+                            }
+                        }
+                        Text(sundayUsesLine(recipe)).font(.subheadline).foregroundStyle(Color.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
-                        if week.favorites.contains(recipe.id) {
-                            Image(systemName: "heart.fill").font(.footnote).foregroundStyle(Color.action).accessibilityLabel("Favorite")
+                        if photo.example != nil {
+                            Text("Example photo").font(.footnote).foregroundStyle(Color.inkSecondary)
+                        }
+                        if cooked.contains(recipe.id) {
+                            Text("Cooked").font(.footnote).foregroundStyle(Color.inkSecondary)
+                        } else if week.skippedRecipes.contains(recipe.id) {
+                            Text("You chose never to have this suggested").font(.caption).foregroundStyle(Color.inkSecondary)
                         }
                     }
-                    Text(sundayUsesLine(recipe)).font(.subheadline).foregroundStyle(Color.inkSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if week.skippedRecipes.contains(recipe.id) {
-                        Text("You chose never to have this suggested").font(.caption).foregroundStyle(Color.inkSecondary)
-                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: isChosen ? "checkmark.circle.fill" : "plus.circle")
+                        .font(.title3).foregroundStyle(actionTitle(recipe.id) == nil ? Color.inkSecondary : Color.action)
+                        .accessibilityHidden(true)
                 }
-                Spacer(minLength: 8)
-                Image(systemName: isChosen ? "checkmark.circle.fill" : "plus.circle")
-                    .font(.title).foregroundStyle(isChosen ? Color.action : (full ? Color.hairline : Color.inputEdge))
-                    .accessibilityHidden(true)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(isChosen ? Color.actionSoft : Color.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isChosen ? Color.ink : Color.clear, lineWidth: 2))
-            .contentShape(RoundedRectangle(cornerRadius: 18))
+            .buttonStyle(.plain)
+            .disabled(actionTitle(recipe.id) == nil)
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
+            Button { preview = recipe } label: {
+                Image(systemName: "info.circle").font(.title3)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Preview \(recipe.name)")
         }
-        .buttonStyle(.plain)
-        .disabled(!isChosen && full)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .accessibilityHint(isChosen ? "Removes it from this week" : (full ? "This week already has seven dinners" : "Adds it to this week"))
+        .padding(12)
+        .background(isChosen ? Color.actionSoft : Color.surface, in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(isChosen ? Color.ink : Color.clear, lineWidth: 2))
+    }
+
+    private func actionTitle(_ id: String) -> String? {
+        if cooked.contains(id) { return nil }
+        if chosen.contains(id) { return "Remove from selection" }
+        return chosen.count < DinnerLimits.maxDinners ? "Add to selection" : nil
     }
 
     /// The count, the cost of exactly these dinners at example prices, and the one button.
@@ -178,10 +204,76 @@ struct ChooseDinnersSheet: View {
     }
 
     private func toggle(_ id: String) {
+        guard actionTitle(id) != nil else { return }
         withAnimation(.snappy) {
             if let i = chosen.firstIndex(of: id) { chosen.remove(at: i) }
             else if chosen.count < DinnerLimits.maxDinners { chosen.append(id) }
         }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+}
+
+private struct CatalogDinnerPreview: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var credits: DinnerExamplePhoto?
+    let recipe: Recipe
+    let people: Int
+    let actionTitle: String?
+    let selectionAction: () -> Void
+
+    var body: some View {
+        let photo = DinnerSuggestionPhoto(recipeID: recipe.id)
+        let catalog = SundayPilot.catalog
+        let details = DinnerDetails.samples[recipe.id]
+        let scaled = (try? expandSlots(catalog, [recipe.id], people: people))?.catalog.recipes.first
+        let fractional = scaled.map { fractionalCookingAmounts(for: $0, in: catalog) } ?? [:]
+        return NavigationStack {
+            List {
+                Section {
+                    Text(recipe.name)
+                        .font(.system(.title2, design: .rounded, weight: .bold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    photo.picture(size: 120)
+                    if let example = photo.example {
+                        Button("Example photo", systemImage: "info.circle") { credits = example }
+                    }
+                    if let details {
+                        Text(details.description)
+                        Text("About \(details.time(for: people)) min · \(people) \(people == 1 ? "person" : "people")")
+                            .foregroundStyle(Color.inkSecondary)
+                    }
+                }
+                Section("Ingredients") {
+                    ForEach((scaled ?? recipe).ingredients, id: \.ingredientId) { item in
+                        if let ingredient = catalog.ingredients.first(where: { $0.id == item.ingredientId }) {
+                            LabeledContent(ingredient.name, value: fractional[item.ingredientId] ?? qtyText(item.qty, ingredient.unit, ingredientID: ingredient.id))
+                        }
+                    }
+                }
+                let steps = sundayCookingSteps(recipe.id)
+                if !steps.isEmpty {
+                    Section("Cooking steps") {
+                        ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                            Text("\(index + 1). \(step)")
+                        }
+                    }
+                }
+            }
+            .screenBackground()
+            .navigationTitle("Dinner preview")
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(item: $credits) { DinnerExamplePhotoCredits(photo: $0) }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
+            .safeAreaInset(edge: .bottom) {
+                if let actionTitle {
+                    Button(actionTitle) { selectionAction(); dismiss() }
+                        .buttonStyle(KitchenPrimaryStyle())
+                        .padding(12)
+                        .background(Color.canvas)
+                }
+            }
+        }
+        .presentedTint()
     }
 }

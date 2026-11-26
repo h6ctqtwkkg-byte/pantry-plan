@@ -12,7 +12,7 @@ let package = Package(
         .target(
             name: "PantryPlan",
             path: "PantryPlan",
-            exclude: ["Views", "App/PantryPlanApp.swift", "Assets.xcassets", "PrivacyInfo.xcprivacy"]),
+            exclude: ["Views", "App/PantryPlanApp.swift", "Assets.xcassets", "PrivacyInfo.xcprivacy", "DinnerExamplePhotoCredits.json"]),
         .testTarget(
             name: "PantryPlanTests",
             dependencies: ["PantryPlan"],

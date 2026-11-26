@@ -1,5 +1,14 @@
 # Launch kit: real prices, testing, the App Store, partners, money
 
+## November 26 rollout handoff
+
+- **Internal install.** Start from `pantry-plan-pilot-2026-11-26`. Rebuild a signed archive with the project’s existing Apple team when the device or App Store Connect workflow is available. Run the physical iPhone and two-phone checks before handing a beta to households. Keep the comparison build separate from the fixed household pilot build.
+- **External beta.** Prepare one TestFlight group for 10–20 households. Fill in beta test information, a support contact, and review details in App Store Connect. Ask testers to use Plan, Shop and Cook for two ordinary weeks, try a missing grocery, and share feedback. Review crashes and the first points where people stop before expanding the group. [Apple TestFlight](https://developer.apple.com/testflight/)
+- **Beta test notes.** Start with **Find dinners for me** or **Browse all**. Pick a week, try a swap, and use Shop to check items off. If you want, enable **Track my pilot progress** under **Help and more** and share the summary at the end. Prices labeled **example prices** are illustrative. Package counts can differ if your store carries a different size.
+- **Privacy review.** Review the exact release build for local recipe photos, receipt text recognition, optional local pilot counts with manual sharing, optional household list sharing through iCloud, optional Haiku requests and the retailer handoff. Document what each enabled path sends and to whom before completing the privacy details. Set the support and privacy URLs after choosing their public destination. [Apple App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/)
+- **Launch copy.** *Plan dinners around your household and the food you have. Browse a photo-backed catalog, swap a dinner, and get one shopping list with whole package counts. After pickup, see what you can still cook with what came home.* Lead with screenshots of the Finder, package checklist, and a missing-grocery recovery. Keep photo credits and example-price labels visible.
+- **One audience.** Start with people who already plan and shop for three or more dinners a week. Share the app through one audience we can talk with directly. Use the beta notes and support workload to decide when the public launch is ready.
+
 November 19, 2026. Everything here is prepared for Noah to act on. Nothing has been signed up for, applied to, posted or sent. Facts from third-party sites are marked; check the official page before relying on them.
 
 ## 1. Real prices: three routes

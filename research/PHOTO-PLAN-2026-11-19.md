@@ -36,3 +36,16 @@ Each week is five dinners that share groceries, so it fits the app's normal week
 ## Rights
 
 Photos you take of your own cooking are yours. Using them in the app needs nothing else. Avoid people, especially children, and anything with a brand name.
+
+## First 12 kitchen checks
+
+Start with these recipes if the pilot has yet to suggest a stronger order. Swap in frequently chosen pilot meals when they teach us more. Check an ordinary two-person batch and repeat at four where pan size, timing or portions are uncertain. Use the app’s recipe as written and record any change made in the kitchen.
+
+| Batch | Recipes and photo filenames |
+| --- | --- |
+| Shared Tex-Mex groceries | Sheet-pan chicken fajitas (`fajitas`), chicken and black bean burrito bowls (`burrito-bowls`), black bean and corn quesadillas (`quesadillas`) |
+| Stovetop timing | Egg fried rice (`fried-rice`), turkey marinara penne (`turkey-penne`), turkey and bean chili (`turkey-chili`) |
+| Larger batches | Beef and broccoli rice bowls (`beef-broccoli`), creamy chicken and rice bake (`creamy-chicken-rice`), tuna macaroni casserole (`tuna-casserole`) |
+| More variety | Fish tacos (`fish-tacos`), loaded baked potatoes with black beans (`loaded-potatoes`), sweet potato and black bean tacos (`sweet-potato-tacos`) |
+
+Record the number of people served, prep and total time, pan size, finished portions, any confusing step, package leftovers, and the filename. Use the filename including the original extension, such as `fish-tacos.heic`. Only switch to a built-in recipe photo after confirming it shows what that recipe produced. Finder and catalog cards already have licensed **Example photo** images for all 67 dinners while the kitchen work is underway.

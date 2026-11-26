@@ -41,3 +41,15 @@ Use a practice account or a consenting household’s phone. Record whether each 
 |  |  |  |  |  |  |  |
 
 Automated tests cover servings, package arithmetic and protected stock. Simulator fixtures show the screens with known inputs. The pilot records observed household behavior and hardware checks when those sessions occur.
+
+## Pilot build and evidence
+
+Use the local Git tag `pantry-plan-pilot-2026-11-26` (`c113d41`) on both dates. It contains the Finder, the 67-dinner catalog, sample food photos with credits, and the fork-and-plate icon. The build and test logs are under `ios/build/PilotRollout/`. Keep later navigation and grocery changes in a comparison build so we can tell which version a household used.
+
+The pilot’s signed development archive is `ios/build/PilotRollout/PantryPlan-Pilot-Signed.xcarchive`. The verified Apple Distribution export is `ios/build/PilotRollout/PilotDistribution/PantryPlan.ipa`. The export is local and App Store Connect upload is pending.
+
+Start with an uninterrupted fresh-install run. Then install the candidate over an existing test plan and verify the household settings, chosen dinners, pantry amounts and item checks. On a physical iPhone, also check VoiceOver reading order, the largest usable text setting, reopening offline, and recipe photo access with camera permissions allowed and denied. The simulator can rehearse the flow. Record physical-device observations separately.
+
+For the first real grocery trip, record the planned count, cart count and received count by package. Compare a store subtotal only after verifying the same store, pack size and groceries. Use the shopper’s own account under their control and stop the observed session at cart review. If the household elects to shop or order, follow up on what actually came home and whether they could cook the next dinner.
+
+The local progress summary in the comparison build is optional under **Help and more → Household pilot**. Ask participants to choose whether to turn it on and share the aggregate counts. Use one household code per participant and log the build, wrong turns, prompts and notes separately. Suggested decision targets for five households are four reaching a usable list without help and three returning for another week. The small cohort guides follow-up work.

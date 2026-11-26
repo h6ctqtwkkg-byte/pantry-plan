@@ -1,5 +1,11 @@
 # Local store pilot
 
+## November 26 store decision
+
+Use the existing Walmart handoff to observe one real trip with the pilot household. The app sends matched dinner packages to the shopper’s cart for review. Current store price, availability and pickup substitutions remain a separate observation.
+
+Kroger is the first live-quote candidate if the pilot households shop there and developer access is approved. Choose a single location and one real dinner basket. For each ingredient record the chosen store, product or UPC, unit, package quantity, required pack count, price and quote time, and any mismatch after the shopper opens the cart. Label missing prices and unmatched pack sizes. Compare the exact same dinner groceries before tax and fees, without checking out during the test. Continue with manual receipt prices if a live quote cannot be verified.
+
 In the iPhone app, open **Shopping List → Shop a local store**. Choose Kroger, Walmart, Sam’s Club, or Harps to open its store finder or shopping page. The storefront links work separately from the grocery checklist.
 
 ## Run one Kroger pickup trial

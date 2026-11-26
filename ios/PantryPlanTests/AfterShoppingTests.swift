@@ -2,6 +2,22 @@ import XCTest
 @testable import PantryPlan
 
 final class AfterShoppingTests: XCTestCase {
+    func testDifferentSizePackagesAddOnlyConfirmedStockAndKeepTheOriginalList() throws {
+        var week = SundayWeek()
+        try week.choose(["fajitas", "burrito-bowls"])
+        let original = try XCTUnwrap(week.groceryMenu()?.basket)
+        let cheese = try XCTUnwrap(original.purchaseLines.first { $0.id == "cheese" })
+        let counts = Dictionary(uniqueKeysWithValues: original.purchaseLines.map { ($0.id, $0.id == "cheese" ? 0 : $0.packages) })
+        let substitute = cheese.packageQty / 2
+        try week.confirmPickup(counts, substituteAmounts: [cheese.id: substitute])
+        XCTAssertEqual(try week.pickup?.stock(for: week)[cheese.id], substitute)
+        XCTAssertEqual(try week.groceryMenu()?.basket, original)
+        let confirmed = week.pickup
+        XCTAssertThrowsError(try week.confirmPickup(counts, substituteAmounts: ["unknown": 1]))
+        XCTAssertThrowsError(try week.confirmPickup(allPackages(week), substituteAmounts: [cheese.id: substitute]))
+        XCTAssertEqual(week.pickup, confirmed)
+    }
+
     private let ids = ["fajitas", "burrito-bowls", "fried-rice"]
 
     private func starter() throws -> SundayWeek {
