@@ -26,11 +26,10 @@ struct ChooseDinnersSheet: View {
 
     private var recipes: [Recipe] { SundayPilot.catalog.recipes }
 
-    private func matches(_ recipe: Recipe) -> Bool {
+    private func matches(_ recipe: Recipe, ingredientNames: [String: String]) -> Bool {
         let words = search.trimmingCharacters(in: .whitespaces).lowercased()
         if !words.isEmpty {
-            let names = Dictionary(uniqueKeysWithValues: SundayPilot.catalog.ingredients.map { ($0.id, $0.name.lowercased()) })
-            let haystack = ([recipe.name.lowercased()] + recipe.ingredients.compactMap { names[$0.ingredientId] }).joined(separator: " ")
+            let haystack = ([recipe.name.lowercased()] + recipe.ingredients.compactMap { ingredientNames[$0.ingredientId] }).joined(separator: " ")
             guard words.split(separator: " ").allSatisfy({ haystack.contains($0) }) else { return false }
         }
         let protein = SundayPilot.traits(recipe).protein
@@ -49,7 +48,8 @@ struct ChooseDinnersSheet: View {
 
     /// Chosen first (in the order picked), then favorites, then by main ingredient.
     private var groups: [(title: String, recipes: [Recipe])] {
-        let visible = recipes.filter(matches)
+        let names = Dictionary(uniqueKeysWithValues: SundayPilot.sampleCatalog.ingredients.map { ($0.id, $0.name.lowercased()) })
+        let visible = recipes.filter { matches($0, ingredientNames: names) }
         var result: [(String, [Recipe])] = []
         let picked = chosen.compactMap { id in visible.first { $0.id == id } }
         if !picked.isEmpty { result.append(("Chosen", picked)) }
@@ -72,9 +72,7 @@ struct ChooseDinnersSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Tap the dinners you want this week, up to \(DinnerLimits.maxDinners).")
-                        .font(.body).foregroundStyle(Color.ink)
+                LazyVStack(alignment: .leading, spacing: 16) {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(Filter.allCases) { item in
@@ -89,7 +87,7 @@ struct ChooseDinnersSheet: View {
                         Text("No dinners match. Try other words or another filter.").foregroundStyle(Color.inkSecondary)
                     }
                     ForEach(shown, id: \.title) { group in
-                        VStack(alignment: .leading, spacing: 8) {
+                        LazyVStack(alignment: .leading, spacing: 8) {
                             Kicker(group.title + (group.title == "Chosen" ? " · \(chosen.count)" : ""), color: .ink)
                             ForEach(group.recipes) { recipe in row(recipe) }
                         }

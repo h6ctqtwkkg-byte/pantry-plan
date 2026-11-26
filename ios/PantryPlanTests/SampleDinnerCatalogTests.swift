@@ -39,3 +39,20 @@ final class SampleDinnerCatalogTests: XCTestCase {
         }
     }
 }
+
+extension SampleDinnerCatalogTests {
+    func testCombinedPackagesCompareTheSameDinnersAndServings() throws {
+        let slots = ["fajitas", "burrito-bowls", "fried-rice"]
+        let catalog = SundayPilot.sampleCatalog
+        for people in [1, 2, 5, 8] {
+            let standalone = try slots.map {
+                try SundayPilot.quote(slots: [$0], people: people, budgetCents: 4_000, pantry: [:], catalog: catalog)
+                    .basket.purchaseLines.reduce(0) { $0 + $1.packages }
+            }.reduce(0, +)
+            let combined = try SundayPilot.quote(slots: slots, people: people, budgetCents: 4_000, pantry: [:], catalog: catalog)
+                .basket.purchaseLines.reduce(0) { $0 + $1.packages }
+            XCTAssertEqual(try SundayPilot.sharedPackagesSaved(slots: slots, people: people, catalog: catalog), standalone - combined)
+        }
+        XCTAssertGreaterThan(try SundayPilot.sharedPackagesSaved(slots: slots, people: 2, catalog: catalog), 0)
+    }
+}

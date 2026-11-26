@@ -142,3 +142,21 @@ final class ChooseDinnersTests: XCTestCase {
         XCTAssertEqual(week, before, "A refused choice changes nothing")
     }
 }
+
+extension WeekRhythmTests {
+    func testStartingNextWeekPreservesReadablePreviousDinnersThroughReload() throws {
+        var previous = SundayWeek()
+        previous.startedAt = date(2026, 11, 28)
+        try previous.choose(["fajitas", "fish-tacos", "fried-rice"])
+        previous.cooked = ["fish-tacos"]
+        let basket = try previous.groceryMenu()
+        let next = try previous.readyNextWeek(after: basket, now: date(2026, 12, 5))
+        let decoded = try JSONDecoder().decode(SundayWeek.self, from: JSONEncoder().encode(next))
+        let archive = try XCTUnwrap(decoded.previousWeeks?.first)
+        XCTAssertEqual(archive.id, previous.id)
+        XCTAssertEqual(archive.dinners.map(\.id), previous.slots)
+        XCTAssertEqual(archive.dinners.filter(\.cooked).map(\.name), ["Fish tacos"])
+        XCTAssertEqual(archive.exampleTotal, basket?.basket.totals.subtotalCents)
+        XCTAssertEqual(try next.readyNextWeek(after: next.groceryMenu()).previousWeeks?.count, 2)
+    }
+}

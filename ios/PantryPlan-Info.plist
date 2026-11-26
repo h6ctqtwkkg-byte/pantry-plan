@@ -6,7 +6,7 @@
     <key>NSAppTransportSecurity</key>
     <dict><key>NSAllowsLocalNetworking</key><true/></dict>
     <key>NSCameraUsageDescription</key>
-    <string>Pantry Plan uses the camera only when you take a photo of a dinner you cooked. The photo stays on this phone.</string>
+    <string>Pantry Plan uses the camera when you take a photo of a recipe or a dinner you cooked. The photo stays on this phone.</string>
     <key>NSSupportsLiveActivities</key>
     <true/>
     <key>CKSharingSupported</key>

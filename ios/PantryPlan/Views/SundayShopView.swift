@@ -22,6 +22,9 @@ struct ShopScreen: View {
     @State private var liveCount = ShoppingLiveActivity.isRunning
     @State private var liveProblem = false
 
+    @State private var confirmGroceries = KitchenLaunch.value("ppSheet") == "pickup"
+    private var nextDinnerID: String? { week.slots.first { week.cooked?.contains($0) != true } }
+
     private var menu: SundayMenu? { try? week.groceryMenu() }
 
     var body: some View {
@@ -40,6 +43,11 @@ struct ShopScreen: View {
             if let menu {
                 PricesSheet(menu: menu, weekID: week.id, budgetCents: week.budgetCents)
                     .presentedTint()
+            }
+        }
+        .sheet(isPresented: $confirmGroceries) {
+            if let nextDinnerID {
+                AfterShoppingSheet(week: week, target: nextDinnerID, save: save) { _ in openCook() }
             }
         }
         .task {
@@ -78,6 +86,10 @@ struct ShopScreen: View {
             VStack(alignment: .leading, spacing: 10) {
                 // Step 2 of the week, named like the mode bar.
                 Kicker("Step 2 of 3 · Shop" + (week.shoppingDay.map { " · \($0.title)" } ?? ""), color: .ink)
+                if week.pickup != nil {
+                    Text("Original shopping list · your dinners may have changed since pickup.")
+                        .font(.subheadline).foregroundStyle(Color.inkSecondary)
+                }
                 routePicker
             }
             if lines.isEmpty {
@@ -88,6 +100,12 @@ struct ShopScreen: View {
                 walmartRoute(menu, record: record, lines: lines)
             } else {
                 storeRoute(menu, record: record, lines: lines, total: total, done: done)
+            }
+            if nextDinnerID != nil {
+                Button { confirmGroceries = true } label: {
+                    Label(week.pickup == nil ? "Confirm what came home" : "Review groceries received", systemImage: "basket")
+                }
+                .buttonStyle(ChipStyle())
             }
             Button(action: openCook) {
                 HStack(spacing: 14) {
@@ -175,12 +193,6 @@ struct ShopScreen: View {
             Text("Estimated \(menu.basket.totals.subtotalCents.map(formatCents) ?? "cost incomplete") (example prices)")
                 .font(.subheadline).foregroundStyle(Color.inkSecondary)
         }
-        let fromHome = menu.basket.lines.filter { $0.pantryUsed > 0 }
-        if !fromHome.isEmpty {
-            Label("Using from home: " + fromHome.map { $0.name.lowercased() }.joined(separator: ", "), systemImage: "house")
-                .font(.subheadline).foregroundStyle(Color.inkSecondary)
-        }
-        leftoverNote(menu)
         if done == total {
             // Closes the "did I get everything?" loop in plain words.
             Label("Everything’s in your cart. Next: cook.", systemImage: "checkmark.circle.fill")
@@ -213,6 +225,7 @@ struct ShopScreen: View {
                 }
             }
         }
+        shoppingDetails(menu)
         ShareLink(item: shareText(menu, record: record)) {
             Label("Share list", systemImage: "square.and.arrow.up")
         }
@@ -224,7 +237,7 @@ struct ShopScreen: View {
     /// Whole packages leave some food over. Naming what won't keep helps plan a use for it.
     @ViewBuilder private func leftoverNote(_ menu: SundayMenu) -> some View {
         let left = LessWaste.leftovers(menu.basket)
-        if !left.isEmpty {
+        if week.pickup == nil && !left.isEmpty {
             // A short list reads faster than a sentence: one leftover per line.
             VStack(alignment: .leading, spacing: 4) {
                 Label("Left over, won’t keep long", systemImage: "leaf")
@@ -234,16 +247,36 @@ struct ShopScreen: View {
                         .font(.subheadline).foregroundStyle(Color.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Swap marks dinners that use them up.")
+                Text("Save what you can safely keep for another dinner.")
                     .font(.footnote).foregroundStyle(Color.inkSecondary)
             }
             .accessibilityElement(children: .combine)
         }
     }
 
+    @ViewBuilder private func shoppingDetails(_ menu: SundayMenu) -> some View {
+        let fromHome = menu.basket.lines.filter { $0.pantryUsed > 0 }
+        let combined = week.pickup == nil ? (try? SundayPilot.sharedPackagesSaved(slots: menu.slots, people: week.people)) ?? 0 : 0
+        if combined > 0 || !fromHome.isEmpty || !LessWaste.leftovers(menu.basket).isEmpty {
+            DisclosureGroup("How the list was calculated") {
+                if !fromHome.isEmpty {
+                    Label("From home: " + fromHome.map { $0.name.lowercased() }.formatted(.list(type: .and)), systemImage: "house")
+                        .font(.subheadline).foregroundStyle(Color.inkSecondary)
+                        .padding(.bottom, 6)
+                }
+                if combined > 0 {
+                    Text("Combining these dinners saves \(combined) \(combined == 1 ? "package" : "packages") before using food at home.")
+                        .font(.subheadline).foregroundStyle(Color.inkSecondary)
+                        .padding(.bottom, 6)
+                }
+                leftoverNote(menu)
+            }
+            .frame(minHeight: 44)
+        }
+    }
+
     @ViewBuilder private func walmartRoute(_ menu: SundayMenu, record: SundayShoppingRecord, lines: [BasketLine]) -> some View {
         costPair(menu, record: record)
-        leftoverNote(menu)
         if let handoff = WalmartCart.handoff(for: menu.basket) { walmartPanel(handoff) }
         if let extras = week.extras?.filter({ !$0.checked }), !extras.isEmpty {
             Label("Add these yourself in Walmart: " + extras.map(\.name).joined(separator: ", "), systemImage: "plus.circle")
@@ -270,6 +303,7 @@ struct ShopScreen: View {
             .padding(.vertical, 6)
             .background(Color.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
+        shoppingDetails(menu)
         Button { showPrices = true } label: {
             Label("Pickup, prices and your Walmart total", systemImage: "tag").frame(minHeight: 44, alignment: .leading)
         }
@@ -418,8 +452,7 @@ struct ShopScreen: View {
 
     private func record(for menu: SundayMenu) -> SundayShoppingRecord {
         let key = SundayShoppingRecord.key(weekID: week.id, basket: menu.basket)
-        if let saved = try? JSONDecoder().decode(SundayShoppingRecord.self, from: stored), saved.listKey == key { return saved }
-        return SundayShoppingRecord(listKey: key)
+        return SundayShoppingRecord.read(stored, for: key)
     }
 
     private func update(_ menu: SundayMenu, _ change: (inout SundayShoppingRecord) -> Void) {
@@ -438,7 +471,7 @@ struct ShopScreen: View {
         let extras = (week.extras ?? []).map { "[\($0.checked ? "x" : " ")] \($0.name)" }
         let schedule = (extras.isEmpty ? "" : "\n\nAlso buy\n" + extras.joined(separator: "\n"))
             + (week.shoppingDay.map { "\nShop on \($0.title)" } ?? "")
-        return list + schedule + "\n\nDinners\n" + basket.meals.map(\.name).joined(separator: "\n")
+        return list + schedule + "\n\nDinners\n" + week.slots.compactMap { id in SundayPilot.catalog.recipes.first { $0.id == id }?.name }.joined(separator: "\n")
     }
 
     /// This week's earlier sends, if any. A new week starts with none.
@@ -519,8 +552,7 @@ private struct PricesSheet: View {
 
     private var record: SundayShoppingRecord {
         let key = SundayShoppingRecord.key(weekID: weekID, basket: menu.basket)
-        if let saved = try? JSONDecoder().decode(SundayShoppingRecord.self, from: stored), saved.listKey == key { return saved }
-        return SundayShoppingRecord(listKey: key)
+        return SundayShoppingRecord.read(stored, for: key)
     }
 
     private func update(_ change: (inout SundayShoppingRecord) -> Void) {

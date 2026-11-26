@@ -129,16 +129,23 @@ struct SundaySetupView: View {
                         if let match = currentMatch {
                             matchSummary(match)
                         } else if !noteText.isEmpty {
-                            Text("Saving sends these words to Claude Haiku to match them to the pilot dinners.")
-                                .font(.footnote).foregroundStyle(Color.inkSecondary)
-                            Button(matching ? "Matching…" : "Match now") { findDinners(thenSave: false) }
-                                .buttonStyle(ChipStyle()).disabled(matching)
+                            if DinnerRequest(noteText).householdMatch() != nil {
+                                Text("These food preferences can be matched on this device.")
+                                    .font(.footnote).foregroundStyle(Color.inkSecondary)
+                            } else if DinnerRequest(noteText).allowsGeneration {
+                                Text("Tap Match with Haiku to send these words and review the matches.")
+                                    .font(.footnote).foregroundStyle(Color.inkSecondary)
+                                Button(matching ? "Matching…" : "Match with Haiku", action: findDinners)
+                                    .buttonStyle(ChipStyle()).disabled(matching)
+                            } else {
+                                Text("Use Find a dinner to apply this request to a meal or a week.")
+                                    .font(.footnote).foregroundStyle(Color.inkSecondary)
+                            }
                         }
                         if needsFoodHelp {
                             HStack {
                                 Button("Connect Haiku") { pairing = true }
                                 Spacer()
-                                Button("Save without matching") { saveWeek(keepUnmatched: true) }
                             }
                             .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                         }
@@ -164,7 +171,7 @@ struct SundaySetupView: View {
                         }
                     }
                     group("Your dinners") {
-                        YourDinnersSection(currentSlots: initial.slots)
+                        YourDinnersSection(currentSlots: initial.slots, ingredientsLocked: initial.pickup != nil)
                     }
                     group("Never suggest") {
                         VStack(spacing: 0) {
@@ -195,7 +202,7 @@ struct SundaySetupView: View {
             VStack(alignment: .leading, spacing: 6) {
                 if let error { Text(error).font(.footnote).foregroundStyle(Color.danger) }
                 Button(matching ? "Matching your request…" : (initial.slots.isEmpty ? "Plan next week" : "Save and update dinners")) {
-                    saveWeek(keepUnmatched: false)
+                    saveWeek()
                 }
                 .buttonStyle(KitchenPrimaryStyle())
                 .disabled(matching)
@@ -285,17 +292,18 @@ struct SundaySetupView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func saveWeek(keepUnmatched: Bool) {
+    private func saveWeek() {
         error = nil
-        if !noteText.isEmpty && currentMatch == nil && !keepUnmatched {
-            findDinners(thenSave: true)
-            return
-        }
         do {
             draft.budgetCents = try parseMoneyToCents(budget, field: "Dinner budget")
             if draft.tastes == nil { draft.tastes = [] }
-            draft.foodNote = noteText.isEmpty ? nil : SundayFoodNote(text: noteText, match: currentMatch)
-            try draft.generate(updating: initial)
+            draft.foodNote = noteText.isEmpty ? nil : SundayFoodNote(
+                text: noteText, match: currentMatch ?? DinnerRequest(noteText).householdMatch()
+            )
+            if initial.pickup == nil { try draft.generate(updating: initial) }
+            else if draft.people != initial.people || draft.pantry != initial.pantry || draft.dinners != initial.dinners {
+                throw ValidationError("Start a new week to change servings, dinners or food at home after pickup.")
+            }
             editingBudget = false
             onPlan(draft)
         } catch {
@@ -303,7 +311,7 @@ struct SundaySetupView: View {
         }
     }
 
-    private func findDinners(thenSave: Bool) {
+    private func findDinners() {
         let text: String
         do { text = try HaikuFoodClient.normalizedText(foodText) }
         catch { self.error = error.localizedDescription; return }
@@ -326,7 +334,6 @@ struct SundaySetupView: View {
                 guard !Task.isCancelled, noteText == text else { return }
                 draft.foodNote = SundayFoodNote(text: text, match: result)
                 matching = false
-                if thenSave { saveWeek(keepUnmatched: false) }
             } catch {
                 guard !Task.isCancelled, noteText == text else { return }
                 self.error = error.localizedDescription

@@ -231,6 +231,16 @@ enum SundayPilot {
         return SundayMenu(slots: slots, basket: basket)
     }
 
+    /// Compare whole packages for one combined list and for separate dinner lists, using
+    /// the same groceries and servings and leaving pantry deductions out of both sides.
+    static func sharedPackagesSaved(slots: [String], people: Int, catalog: Catalog = SundayPilot.catalog) throws -> Int {
+        guard slots.count > 1 else { return 0 }
+        let scorer = try FastScorer(catalog: catalog, people: people, pantry: [:])
+        guard slots.allSatisfy({ scorer.recipeIndex[$0] != nil }) else { throw ValidationError("Check the selected dinners.") }
+        let separate = slots.reduce(0) { $0 + scorer.score(slots: [$1], budgetCents: 0).packages }
+        return separate - scorer.score(slots: slots, budgetCents: 0).packages
+    }
+
     /// Dinners counted as cheesy for the "Cheesy dinners" taste.
     static let cheesyDinners: Set<String> = ["quesadillas", "chicken-quesadillas", "loaded-potatoes", "beef-potato-skillet",
                                              "chicken-broccoli-mac", "bacon-mac", "baked-turkey-penne", "bean-burritos", "tuna-casserole"]
@@ -263,6 +273,7 @@ enum SundayPilot {
     /// The most combinations scored for one plan. Past this, the search covers a pool of the
     /// most suitable dinners, so "cheapest" means cheapest among the dinners searched.
     static let searchLimit = 40_000
+    private static let familiarStarterDinners: Set<String> = ["fajitas", "burrito-bowls"]
 
     /// Scores every combination of the searched dinners with the basket's own rules (pantry once,
     /// whole packages, shared cans and onions), then prices the winner in full.
@@ -270,7 +281,8 @@ enum SundayPilot {
     /// packages and cost. Otherwise the cheapest complete fully priced menu with its overrun.
     static func plan(people: Int, dinners: Int, budgetCents: Int, pantry: [String: Int], excluded: Set<String> = [],
                      favorites: Set<String> = [], tastes: Set<DinnerTaste> = [], requested: Set<String> = [],
-                     recent: Set<String> = [], catalog: Catalog = SundayPilot.catalog) throws -> SundayMenu {
+                     recent: Set<String> = [], preferLowerCost: Bool = false,
+                     catalog: Catalog = SundayPilot.catalog) throws -> SundayMenu {
         guard (DinnerLimits.minDinners...DinnerLimits.maxDinners).contains(dinners) else {
             throw ValidationError("Choose between one and seven different dinners.", field: "dinners")
         }
@@ -280,7 +292,7 @@ enum SundayPilot {
         }
         let scorer = try FastScorer(catalog: catalog, people: people, pantry: pantry)
         let recipes = searchPool(available, dinners: dinners, favorites: favorites, tastes: tastes,
-                                 requested: requested, recent: recent, scorer: scorer)
+                                 requested: requested, recent: recent, scorer: scorer, preferLowerCost: preferLowerCost)
         // Everything the ranking needs is precomputed as small integers, so scoring a combination
         // allocates nothing. That keeps planning quick even in unoptimized (Debug) builds on a phone.
         let tasteList = Array(DinnerTaste.allCases)
@@ -296,7 +308,7 @@ enum SundayPilot {
         let isRequested = recipes.map { requested.contains($0.id) }
         let isFavorite = recipes.map { favorites.contains($0.id) }
         let isRecent = recipes.map { recent.contains($0.id) && !favorites.contains($0.id) }
-        let isFamiliar = recipes.map { $0.id == "fajitas" || $0.id == "burrito-bowls" }
+        let isFamiliar = recipes.map { familiarStarterDinners.contains($0.id) }
         let indices = recipes.map { scorer.recipeIndex[$0.id]! }
         let active = scorer.activeIngredients(indices)
 
@@ -324,16 +336,22 @@ enum SundayPilot {
             }
             for i in chosen { proteinCounts[proteinIndex[i]] = 0; styleCounts[styleIndex[i]] = 0 }
             let variety = mask.nonzeroBitCount
-            switch score.status {
-            case .within:
-                rank[0] = 0; rank[1] = -req; rank[2] = -fav; rank[3] = rec; rank[4] = -variety; rank[5] = -matched
-                rank[6] = repeats; rank[7] = -familiar; rank[8] = score.packages; rank[9] = score.cost; rank[10] = score.waste
-            case .unknown:
-                rank[0] = 1; rank[1] = score.missing; rank[2] = score.cost; rank[3] = -req; rank[4] = -fav; rank[5] = rec
-                rank[6] = -variety; rank[7] = -matched; rank[8] = repeats; rank[9] = 0; rank[10] = 0
-            case .over, .overAtLeast:
-                rank[0] = 2; rank[1] = score.cost; rank[2] = score.missing; rank[3] = -req; rank[4] = -fav; rank[5] = rec
-                rank[6] = -variety; rank[7] = -matched; rank[8] = repeats; rank[9] = 0; rank[10] = 0
+            if preferLowerCost {
+                rank[0] = score.missing == 0 ? 0 : 1
+                rank[1] = score.missing; rank[2] = score.cost; rank[3] = -req; rank[4] = -fav; rank[5] = rec
+                rank[6] = -variety; rank[7] = -matched; rank[8] = repeats; rank[9] = score.packages; rank[10] = score.waste
+            } else {
+                switch score.status {
+                case .within:
+                    rank[0] = 0; rank[1] = -req; rank[2] = -fav; rank[3] = rec; rank[4] = -variety; rank[5] = -matched
+                    rank[6] = repeats; rank[7] = -familiar; rank[8] = score.packages; rank[9] = score.cost; rank[10] = score.waste
+                case .unknown:
+                    rank[0] = 1; rank[1] = score.missing; rank[2] = score.cost; rank[3] = -req; rank[4] = -fav; rank[5] = rec
+                    rank[6] = -variety; rank[7] = -matched; rank[8] = repeats; rank[9] = 0; rank[10] = 0
+                case .over, .overAtLeast:
+                    rank[0] = 2; rank[1] = score.cost; rank[2] = score.missing; rank[3] = -req; rank[4] = -fav; rank[5] = rec
+                    rank[6] = -variety; rank[7] = -matched; rank[8] = repeats; rank[9] = 0; rank[10] = 0
+                }
             }
             var better = best.isEmpty
             if !better {
@@ -366,18 +384,27 @@ enum SundayPilot {
 
     /// When every combination would be too many, keep the dinners most likely to win, in catalog order.
     private static func searchPool(_ recipes: [Recipe], dinners: Int, favorites: Set<String>, tastes: Set<DinnerTaste>,
-                                   requested: Set<String>, recent: Set<String>, scorer: FastScorer) -> [Recipe] {
+                                   requested: Set<String>, recent: Set<String>, scorer: FastScorer,
+                                   preferLowerCost: Bool) -> [Recipe] {
         var size = recipes.count
         while size > dinners && combinations(size, dinners) > Double(searchLimit) { size -= 1 }
         guard size < recipes.count else { return recipes }
-        let ranked = recipes.enumerated().sorted { a, b in
-            func key(_ r: Recipe) -> [Int] {
-                [requested.contains(r.id) ? 0 : 1, favorites.contains(r.id) ? 0 : 1,
-                 recent.contains(r.id) ? 1 : 0, -tastes.filter { $0.matches(r) }.count,
-                 scorer.standaloneCost(r.id)]
+        let scoredRecipes: [(offset: Int, rank: [Int])] = recipes.enumerated().map { entry in
+            let recipe = entry.element
+            let taste = tastes.filter { $0.matches(recipe) }.count
+            let scored = scorer.score(slots: [recipe.id], budgetCents: 0)
+            let preference: [Int] = [
+                requested.contains(recipe.id) ? 0 : 1, favorites.contains(recipe.id) ? 0 : 1,
+                recent.contains(recipe.id) ? 1 : 0, -taste
+            ]
+            if preferLowerCost {
+                return (entry.offset, [scored.missing, scored.cost] + preference)
             }
-            let ka = key(a.element), kb = key(b.element)
-            return ka == kb ? a.offset < b.offset : ka.lexicographicallyPrecedes(kb)
+            let familiarity = familiarStarterDinners.contains(recipe.id) ? 0 : 1
+            return (entry.offset, preference + [familiarity, scored.cost])
+        }
+        let ranked = scoredRecipes.sorted { a, b in
+            a.rank == b.rank ? a.offset < b.offset : a.rank.lexicographicallyPrecedes(b.rank)
         }
         let keep = Set(ranked.prefix(size).map(\.offset))
         return recipes.enumerated().filter { keep.contains($0.offset) }.map(\.element)
@@ -486,7 +513,6 @@ enum SundayPilot {
             return score(whole: whole, frac: frac, budgetCents: budgetCents)
         }
 
-        func standaloneCost(_ id: String) -> Int { score(slots: [id], budgetCents: Int.max / 2).cost }
     }
 
     static func swaps(for index: Int, menu: SundayMenu, people: Int, budgetCents: Int,

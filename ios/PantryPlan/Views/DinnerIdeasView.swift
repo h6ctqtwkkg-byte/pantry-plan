@@ -7,6 +7,8 @@ struct DinnerIdeasSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let week: SundayWeek
+    var initialText = ""
+    var replacementID: String? = nil
     let save: (SundayWeek) -> Void
 
     private enum Phase: Equatable {
@@ -20,7 +22,9 @@ struct DinnerIdeasSheet: View {
     @State private var saved: Set<String> = []
     @FocusState private var typing: Bool
 
-    private let examples = ["Something with fish", "Cheap and quick", "Kid-friendly pasta", "No beef this week", "Using chicken thighs"]
+    @State private var cache: [String: DinnerIdeas] = [:]
+    @State private var loadedInitialText = false
+    @State private var submittedText = ""
 
     var body: some View {
         NavigationStack {
@@ -32,15 +36,9 @@ struct DinnerIdeasSheet: View {
                         TextField("For example, something with fish, no mushrooms", text: $text, axis: .vertical)
                             .lineLimit(1...4).padding(14).inputField()
                             .focused($typing)
+                            .disabled(phase == .loading)
                             .submitLabel(.search)
                             .onSubmit(find)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(examples, id: \.self) { example in
-                                    Button(example) { text = example; find() }.buttonStyle(ChipStyle())
-                                }
-                            }
-                        }
                         Button(action: find) {
                             Label(phase == .loading ? "Finding dinners…" : "Find dinners", systemImage: "sparkles")
                         }
@@ -50,8 +48,16 @@ struct DinnerIdeasSheet: View {
                             .font(.footnote).foregroundStyle(Color.inkSecondary)
                     }
                     switch phase {
-                    case .idle, .loading:
+                    case .idle:
                         EmptyView()
+                    case .loading:
+                        HStack {
+                            ProgressView()
+                            Text("Finding recipes…")
+                            Spacer()
+                            Button("Cancel") { task?.cancel(); phase = .idle }
+                                .frame(minHeight: 44)
+                        }
                     case .failed(let message, let needsConnection):
                         VStack(alignment: .leading, spacing: 8) {
                             WarningText(text: message)
@@ -71,17 +77,25 @@ struct DinnerIdeasSheet: View {
             .navigationTitle("Find a dinner").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .sheet(isPresented: $pairing) { HaikuPairingView() }
+            .onChange(of: text) { _, newText in
+                guard newText != submittedText else { return }
+                task?.cancel()
+                phase = .idle
+            }
             .onDisappear { task?.cancel() }
             .task {
+                if !loadedInitialText { text = initialText; loadedInitialText = true }
                 #if DEBUG
                 // Captures only: a fixed sample reply run through the same checks as a real one.
                 // Release builds can't show it; with no AI connection the app says "AI not connected".
                 if KitchenLaunch.value("ppFakeIdeas") == "1" {
-                    text = "Something with fish, no mushrooms"
+                    submittedText = "Something with fish, no mushrooms"
+                    text = submittedText
                     let sample = #"{"schemaVersion":1,"unmatchedFoods":["mushrooms"],"dinners":[{"name":"Garlic butter tilapia rice bowls","servings":2,"items":[{"ingredientId":"tilapia","quarters":2},{"ingredientId":"rice","quarters":1},{"ingredientId":"butter","quarters":1},{"ingredientId":"garlic","quarters":1},{"ingredientId":"green-beans","quarters":2}],"steps":["Cook the rice according to the package.","Bake the tilapia with garlic butter at 400°F until it reaches 145°F.","Cook the green beans and serve everything over rice."]},{"name":"Crispy tuna melts","servings":2,"items":[{"ingredientId":"tuna","quarters":8},{"ingredientId":"hamburger-buns","quarters":2},{"ingredientId":"cheese","quarters":1},{"ingredientId":"mixed-veg","quarters":2}],"steps":["Drain the tuna and mix with a little cheese.","Pile onto bun halves, top with cheese, and broil until melted.","Serve with the mixed vegetables."]}]}"#
                     if let ideas = try? DinnerIdeas.parse(Data(sample.utf8), text: text) { phase = .results(ideas) }
                 } else if KitchenLaunch.value("ppFakeIdeas") == "offline" {
-                    text = "Cheap and quick"
+                    submittedText = "Pizza"
+                    text = submittedText
                     phase = .failed("AI not connected. Connect Haiku on your Mac to find dinners.", needsConnection: true)
                 }
                 #endif
@@ -105,7 +119,7 @@ struct DinnerIdeasSheet: View {
         let recipe = dinner.recipe()
         let isAdded = added.contains(dinner.id)
         let isSaved = saved.contains(dinner.id) || isAdded
-        let full = week.slots.count >= DinnerLimits.maxDinners
+        let full = replacementID == nil && week.slots.count >= DinnerLimits.maxDinners
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
                 DinnerPictureTile(recipeID: dinner.id, size: 56)
@@ -146,7 +160,8 @@ struct DinnerIdeasSheet: View {
 
     @ViewBuilder private func cardButtons(_ dinner: HouseholdDinner, isAdded: Bool, isSaved: Bool, full: Bool) -> some View {
         Button { addToWeek(dinner) } label: {
-            Label(isAdded ? "Added to this week" : "Add to this week", systemImage: isAdded ? "checkmark" : "plus")
+            Label(isAdded ? "Added to this week" : (replacementID == nil ? "Add to this week" : "Swap in"),
+                  systemImage: isAdded ? "checkmark" : "plus")
         }
         .buttonStyle(ChipStyle(filled: !isAdded))
         .disabled(isAdded || full)
@@ -157,20 +172,36 @@ struct DinnerIdeasSheet: View {
         .disabled(isSaved)
     }
 
-    /// The app's own estimate for this one dinner, for this household, at example prices.
     private func estimate(_ dinner: HouseholdDinner) -> String? {
         guard let recipe = dinner.recipe() else { return nil }
-        let catalog = Catalog(ingredients: SundayPilot.sampleCatalog.ingredients, recipes: [recipe])
-        guard let menu = try? SundayPilot.quote(slots: [recipe.id], people: week.people, budgetCents: week.budgetCents,
-                                               pantry: [:], catalog: catalog),
+        let current = SundayPilot.catalog
+        let catalog = Catalog(ingredients: current.ingredients, recipes: current.recipes + [recipe])
+        let slots = replacementID.map { previous in week.slots.map { $0 == previous ? recipe.id : $0 } } ?? week.slots + [recipe.id]
+        guard let menu = try? DinnerDiscovery.quote(slots, week: week, catalog: catalog),
               let cents = menu.basket.totals.subtotalCents else { return nil }
-        return "About \(formatCents(cents)) in groceries for \(week.people) (example prices, whole packages)"
+        return "\(formatCents(cents)) for the week · example prices"
     }
 
     private func find() {
         let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !words.isEmpty, phase != .loading else { return }
         typing = false
+        submittedText = text
+        let request = DinnerRequest(words)
+        guard request.allowsGeneration else {
+            phase = .failed("Use Find a dinner for time, budget, ingredient exclusions and weekly requests.", needsConnection: false)
+            return
+        }
+        let target = replacementID.map(DinnerDiscovery.Target.replace) ?? .add
+        if let matches = try? DinnerDiscovery.recommendations(for: request, week: week, target: target), !matches.isEmpty {
+            phase = .failed("This request has matches in Find a dinner. Open an existing recipe there.", needsConnection: false)
+            return
+        }
+        if let cached = cache[words] {
+            let ideas = cached.removingCatalogDuplicates(SundayPilot.catalog)
+            phase = .results(ideas)
+            return
+        }
         let client: HaikuFoodClient
         if let paired = HaikuPairing.savedClient() {
             client = paired
@@ -184,8 +215,11 @@ struct DinnerIdeasSheet: View {
         task?.cancel()
         task = Task { @MainActor in
             do {
-                let ideas = try await client.dinnerIdeas(text: words)
+                let reply = try await client.dinnerIdeas(text: words)
                 guard !Task.isCancelled else { return }
+                let ideas = reply.removingCatalogDuplicates(SundayPilot.catalog)
+                if cache.count >= 8 { cache.removeAll() }
+                cache[words] = ideas
                 phase = .results(ideas)
             } catch {
                 guard !Task.isCancelled else { return }
@@ -210,11 +244,19 @@ struct DinnerIdeasSheet: View {
     }
 
     private func addToWeek(_ dinner: HouseholdDinner) {
-        guard week.slots.count < DinnerLimits.maxDinners, keep(dinner) else { return }
+        guard week.pickup == nil, !week.slots.contains(dinner.id) else { return }
         var updated = week
-        updated.slots.append(dinner.id)
-        updated.dinners = updated.slots.count
-        updated.keptRecipeIDs = nil
+        let slots: [String]
+        if let replacementID {
+            guard week.slots.contains(replacementID), week.cooked?.contains(replacementID) != true else { return }
+            slots = week.slots.map { $0 == replacementID ? dinner.id : $0 }
+        } else {
+            guard week.slots.count < DinnerLimits.maxDinners else { return }
+            slots = week.slots + [dinner.id]
+        }
+        guard keep(dinner) else { return }
+        do { try updated.choose(slots) }
+        catch { phase = .failed(error.localizedDescription, needsConnection: false); return }
         save(updated)
         added.insert(dinner.id)
         UIAccessibility.post(notification: .announcement, argument: "\(dinner.name) added to this week.")

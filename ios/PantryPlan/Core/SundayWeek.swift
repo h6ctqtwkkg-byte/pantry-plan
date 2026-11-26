@@ -15,21 +15,23 @@ struct SundayFoodNote: Codable, Equatable {
 /// A pantry confirmation belongs to one week. Shopping never creates a confirmation.
 struct SundayWeek: Codable, Equatable, Identifiable {
     var id = UUID()
-    var people = 2
+    var people = 2 { didSet { if people != oldValue { pickup = nil } } }
     static let defaultDinnerCount = 5
     var dinners = SundayWeek.defaultDinnerCount
     var budgetCents = 4000
-    var pantry: [String: Int] = [:]
+    var pantry: [String: Int] = [:] { didSet { if pantry != oldValue { pickup = nil } } }
     var suggestions: [String: Int] = [:]
     var excluded: Set<String> = []
     var favorites: Set<String> = []
-    var slots: [String] = []
+    var slots: [String] = [] { didSet { if slots != oldValue { pickup = nil } } }
+    var pickup: WeekPickup?
     // Weeks saved before dinner selection already had a complete grocery list.
     var keptRecipeIDs: Set<String>?
 
     var keptSlots: [String] { slots.filter { keptRecipeIDs?.contains($0) ?? true } }
 
     func groceryMenu() throws -> SundayMenu? {
+        if let pickup { return try pickup.shoppingMenu(for: self) }
         guard !keptSlots.isEmpty else { return nil }
         return try SundayPilot.quote(slots: keptSlots, people: people, budgetCents: budgetCents, pantry: pantry)
     }
@@ -61,6 +63,7 @@ struct SundayWeek: Codable, Equatable, Identifiable {
     var extras: [ExtraItem]?
     /// True once the household has looked over the dinners and moved on to shopping.
     var dinnersConfirmed: Bool?
+    var previousWeeks: [PreviousWeek]?
 
     struct ExtraItem: Codable, Equatable, Identifiable {
         var id = UUID()
@@ -94,7 +97,15 @@ struct SundayWeek: Codable, Equatable, Identifiable {
     }
 
     func currentMenu() throws -> SundayMenu {
-        try SundayPilot.quote(slots: slots, people: people, budgetCents: budgetCents, pantry: pantry)
+        try menuUsingReservedRecipes(pantry: pantry)
+    }
+
+    private func menuUsingReservedRecipes(pantry: [String: Int]) throws -> SundayMenu {
+        let fullCatalog = SundayPilot.catalog
+        let catalog = try pickup.map { pickup in
+            Catalog(ingredients: fullCatalog.ingredients, recipes: try pickup.reserving(slots, catalog: fullCatalog))
+        } ?? fullCatalog
+        return try SundayPilot.quote(slots: slots, people: people, budgetCents: budgetCents, pantry: pantry, catalog: catalog)
     }
 
     mutating func generate(updating previous: SundayWeek? = nil) throws {
@@ -129,6 +140,13 @@ struct SundayWeek: Codable, Equatable, Identifiable {
         // Extras not bought this week are still needed next week.
         let unbought = (extras ?? []).filter { !$0.checked }.map { ExtraItem(name: $0.name) }
         next.extras = unbought.isEmpty ? nil : unbought
+        if let pickup, let stock = try? pickup.stock(for: self),
+           let basket = try? menuUsingReservedRecipes(pantry: stock).basket {
+            var remaining = stock
+            for line in basket.lines { remaining[line.id] = line.pantryRemaining }
+            next.suggestions = remaining.filter { $0.value > 0 }
+            return next
+        }
         for line in menu?.basket.lines ?? [] {
             let possible = line.purchasedLeftover + line.pantryRemaining
             if possible > 0 { next.suggestions[line.ingredientId] = possible }
@@ -161,6 +179,24 @@ struct SundayShoppingRecord: Codable, Equatable {
             "\($0.ingredientId):\($0.packageQty):\($0.packages)"
         }.sorted()
         return ([weekID.uuidString] + packages).joined(separator: "|")
+    }
+
+    /// The same packages can stay checked after a change to a different grocery. A quote, prepared
+    /// link or cart total belongs to the original full list and never carries to a revised list.
+    func matched(to key: String) -> SundayShoppingRecord {
+        if key == listKey { return self }
+        let old = listKey.split(separator: "|")
+        let new = key.split(separator: "|")
+        guard let week = old.first, week == new.first else { return SundayShoppingRecord(listKey: key) }
+        let preserved = Set(old.dropFirst()).intersection(new.dropFirst()).compactMap {
+            $0.split(separator: ":", maxSplits: 1).first.map(String.init)
+        }
+        return SundayShoppingRecord(listKey: key, checked: checked.intersection(preserved))
+    }
+
+    static func read(_ data: Data?, for key: String) -> SundayShoppingRecord {
+        let saved = data.flatMap { try? JSONDecoder().decode(SundayShoppingRecord.self, from: $0) }
+        return saved?.matched(to: key) ?? SundayShoppingRecord(listKey: key)
     }
 
     static func sharedListURL(_ raw: String) -> URL? {

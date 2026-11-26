@@ -46,6 +46,7 @@ struct KitchenBackup: Codable, Equatable {
               (backup.week.extras?.count ?? 0) <= SundayWeek.ExtraItem.maxCount else {
             throw ValidationError("The backup’s week couldn’t be opened.", field: "backup")
         }
+        if let pickup = backup.week.pickup { _ = try pickup.stock(for: backup.week) }
         guard backup.priceMemory.prices.values.allSatisfy({ $0.cents > 0 && $0.cents <= Limits.maxCents }) else {
             throw ValidationError("The backup’s recorded prices couldn’t be read.", field: "backup")
         }

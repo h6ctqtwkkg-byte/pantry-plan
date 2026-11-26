@@ -13,7 +13,9 @@ struct CookScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step = Int(KitchenLaunch.value("ppCookStep") ?? "") ?? 0
     @State private var gathered: Set<String> = []
+    @State private var showAfterShopping = KitchenLaunch.value("ppSheet") == "after-shopping"
     @State private var showAllSteps = false
+    @State private var showRecipePhoto = KitchenLaunch.value("ppSheet") == "recipe-photo"
     @State private var timer: CookTimer?
     @AppStorage(DinnerPhotos.revisionKey) private var photoRevision = 0
 
@@ -32,7 +34,7 @@ struct CookScreen: View {
             if !week.slots.isEmpty { weekProgress }
             dinnerStrip
             ScrollView {
-                if let id = recipeID, let recipe = SundayPilot.catalog.recipes.first(where: { $0.id == id }) {
+                if let id = recipeID, let recipe = week.recipe(for: id) {
                     recipeBody(recipe)
                 } else {
                     ContentUnavailableView("No dinners yet", systemImage: "frying.pan",
@@ -43,6 +45,16 @@ struct CookScreen: View {
             .scrollContentBackground(.hidden)
         }
         .background(Color.canvas.ignoresSafeArea())
+        .sheet(isPresented: $showAfterShopping) {
+            if let target = recipeID {
+                AfterShoppingSheet(week: week, target: target, save: save) { selection = $0 }
+            }
+        }
+        .sheet(isPresented: $showRecipePhoto) {
+            if let id = recipeID, let photo = DinnerPhotos.householdPhoto(id, kind: .recipe) {
+                RecipePhotoSheet(image: photo)
+            }
+        }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: recipeID) { _, _ in step = 0; gathered = []; showAllSteps = false }
@@ -66,12 +78,14 @@ struct CookScreen: View {
     private var weekProgress: some View {
         let wrap = week.wrap
         return HStack(spacing: 12) {
-            Text("Step 3 of 3 · \(wrap.cooked) of \(wrap.dinners) cooked")
+            Text("\(wrap.cooked) of \(wrap.dinners) cooked")
                 .font(.subheadline.weight(.bold)).foregroundStyle(Color.ink)
                 .contentTransition(.numericText(value: Double(wrap.cooked)))
                 .fixedSize(horizontal: false, vertical: true)
-            MeterBar(fraction: wrap.dinners == 0 ? 0 : Double(wrap.cooked) / Double(wrap.dinners))
-                .frame(maxWidth: 140)
+            if !typeSize.isAccessibilitySize {
+                MeterBar(fraction: wrap.dinners == 0 ? 0 : Double(wrap.cooked) / Double(wrap.dinners))
+                    .frame(maxWidth: 140)
+            }
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.35), value: wrap.cooked)
         .padding(.horizontal, 18).padding(.top, 10)
@@ -114,6 +128,7 @@ struct CookScreen: View {
     @ViewBuilder private func recipeBody(_ recipe: Recipe) -> some View {
         let steps = sundayCookingSteps(recipe.id)
         let current = min(step, max(steps.count - 1, 0))
+        let missing = (try? week.missingForDinner(recipe.id)) ?? []
         let cooked = week.cooked?.contains(recipe.id) == true
         VStack(alignment: .leading, spacing: 20) {
             if let photo = DinnerPhotos.photo(recipe.id) {
@@ -132,6 +147,19 @@ struct CookScreen: View {
                 Text(recipe.name).font(.system(typeSize.isAccessibilitySize ? .title2 : .largeTitle, design: .rounded, weight: .black))
                     .foregroundStyle(Color.ink).fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+            }
+            if DinnerPhotos.householdPhoto(recipe.id, kind: .recipe) != nil {
+                Button("View recipe photo", systemImage: "doc.text.image") { showRecipePhoto = true }
+                    .buttonStyle(ChipStyle())
+            }
+            if !missing.isEmpty {
+                WarningText(text: "Still needed for this dinner: " + missing.map { $0.name.lowercased() }.formatted(.list(type: .and)) + ".")
+            }
+            if !cooked && week.slots.contains(recipe.id) {
+                Button { showAfterShopping = true } label: {
+                    Label("Make another dinner", systemImage: "arrow.triangle.2.circlepath")
+                        .fixedSize(horizontal: false, vertical: true)
+                }.buttonStyle(ChipStyle())
             }
             if !steps.isEmpty {
                 VStack(alignment: .leading, spacing: 16) {

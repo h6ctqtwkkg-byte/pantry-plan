@@ -343,3 +343,29 @@ extension SundayPilotTests {
         XCTAssertNil(WalmartCart.handoff(for: menu.basket, matches: [:]))
     }
 }
+
+extension SundayPilotTests {
+    func testRevisedShoppingListCarriesOnlyChecksForIdenticalPackages() throws {
+        let week = UUID()
+        let initial = try SundayPilot.quote(slots: starter, people: 2, budgetCents: 4_000, pantry: confirmed).basket
+        let revised = try SundayPilot.quote(slots: starter, people: 8, budgetCents: 4_000, pantry: confirmed).basket
+        let oldKey = SundayShoppingRecord.key(weekID: week, basket: initial)
+        let newKey = SundayShoppingRecord.key(weekID: week, basket: revised)
+        let record = SundayShoppingRecord(listKey: oldKey, checked: Set(initial.purchaseLines.map(\.id)),
+                                          preparedLink: "a link for the prior list", cartSubtotalCents: 3_499,
+                                          matchedQuoteCents: ["chicken": 900])
+        let kept = record.matched(to: newKey)
+        XCTAssertFalse(kept.checked.isEmpty)
+        XCTAssertFalse(kept.checked.contains("chicken"))
+        XCTAssertTrue(kept.checked.allSatisfy { id in
+            guard let before = initial.purchaseLines.first(where: { $0.id == id }),
+                  let after = revised.purchaseLines.first(where: { $0.id == id }) else { return false }
+            return before.packages == after.packages && before.packageQty == after.packageQty
+        })
+        XCTAssertTrue(kept.preparedLink.isEmpty)
+        XCTAssertNil(kept.cartSubtotalCents)
+        XCTAssertTrue(kept.matchedQuoteCents.isEmpty)
+        XCTAssertEqual(record.matched(to: oldKey), record)
+        XCTAssertTrue(record.matched(to: SundayShoppingRecord.key(weekID: UUID(), basket: revised)).checked.isEmpty)
+    }
+}

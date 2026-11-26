@@ -229,25 +229,56 @@ struct DinnerIdeas: Equatable {
         let invalid = AIError.rejectedDraft("invalid_dinner_ideas")
         guard let response = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any],
               Set(response.keys) == ["schemaVersion", "dinners", "unmatchedFoods"],
-              (response["schemaVersion"] as? NSNumber)?.intValue == 1,
+              jsonInt(response["schemaVersion"]) == 1,
               let dinners = response["dinners"] as? [[String: Any]], dinners.count <= 3,
               let unmatched = response["unmatchedFoods"] as? [String], unmatched.count <= 24 else { throw invalid }
         let folded = text.lowercased()
-        guard unmatched.allSatisfy({ !$0.isEmpty && $0.count <= 100 && folded.contains($0.lowercased()) }) else { throw invalid }
+        var seenPhrases = Set<String>()
+        guard unmatched.allSatisfy({
+            !$0.isEmpty && $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) && $0.unicodeScalars.count <= 100
+                && folded.contains($0.lowercased()) && seenPhrases.insert($0.lowercased()).inserted
+        }) else { throw invalid }
         let parsed = try dinners.map { raw -> HouseholdDinner in
             guard Set(raw.keys) == ["name", "servings", "items", "steps"],
-                  let name = raw["name"] as? String, let servings = (raw["servings"] as? NSNumber)?.intValue,
+                  let name = raw["name"] as? String, let servings = jsonInt(raw["servings"]),
                   let items = raw["items"] as? [[String: Any]], (2...10).contains(items.count),
                   let steps = raw["steps"] as? [String], (1...10).contains(steps.count) else { throw invalid }
             let parts = try items.map { item -> HouseholdDinner.Item in
                 guard Set(item.keys) == ["ingredientId", "quarters"], let id = item["ingredientId"] as? String,
-                      let quarters = (item["quarters"] as? NSNumber)?.intValue else { throw invalid }
+                      let quarters = jsonInt(item["quarters"]), quarters > 0 else { throw invalid }
                 return .init(ingredientId: id, quarters: quarters)
             }
+            guard steps.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { throw invalid }
             let dinner = HouseholdDinner(id: HouseholdDinner.newID(), name: name, servings: servings, items: parts, steps: steps,
                                          suggestedByAI: true)
             do { return try dinner.validated(catalog: catalog) } catch { throw invalid }
         }
         return DinnerIdeas(dinners: parsed, unmatchedFoods: unmatched)
     }
+
+    func removingCatalogDuplicates(_ catalog: Catalog) -> DinnerIdeas {
+        func nameKey(_ name: String) -> String {
+            name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US"))
+                .split { !$0.isLetter && !$0.isNumber }
+                .joined(separator: " ")
+        }
+        func recipeKey(_ recipe: Recipe) -> [String] {
+            recipe.ingredients.map { item in
+                "\(item.ingredientId):\(item.qty * 840 / recipe.servings)"
+            }.sorted()
+        }
+        var names = Set(catalog.recipes.map { nameKey($0.name) })
+        var ingredients = Set(catalog.recipes.map(recipeKey))
+        let distinct = dinners.filter { dinner in
+            guard let recipe = dinner.recipe(catalog: catalog) else { return false }
+            let name = nameKey(dinner.name)
+            let key = recipeKey(recipe)
+            guard !names.contains(name), !ingredients.contains(key) else { return false }
+            names.insert(name)
+            ingredients.insert(key)
+            return true
+        }
+        return DinnerIdeas(dinners: distinct, unmatchedFoods: unmatchedFoods)
+    }
+
 }

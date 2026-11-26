@@ -27,8 +27,15 @@ struct KitchenHome: View {
     @State private var cookRecipe: String? = KitchenLaunch.value("ppCookRecipe")
     @State private var showLibrary = KitchenLaunch.value("ppSheet") == "library"
     @State private var showPlanner = KitchenLaunch.value("ppSheet") == "planner"
+    #if DEBUG && targetEnvironment(simulator)
+    @State private var showPrevious = KitchenLaunch.value("ppSheet") == "previous-plans"
+    #endif
     @State private var showHaiku = false
+    #if DEBUG && targetEnvironment(simulator)
+    @State private var fixture: SundayWeek?
+    #endif
     @State private var loadError: String?
+    @State private var planningError: String?
     @AppStorage("kitchen.introSeen.v1") private var introSeen = false
     @State private var showIntro = false
     @AppStorage("kitchen.rhythm.v1") private var rhythmData = Data()
@@ -40,7 +47,12 @@ struct KitchenHome: View {
 
     private var rhythm: KitchenRhythm { KitchenRhythm.decode(rhythmData) }
 
-    private var week: SundayWeek? { try? JSONDecoder().decode(SundayWeek.self, from: savedWeek) }
+    private var week: SundayWeek? {
+        #if DEBUG && targetEnvironment(simulator)
+        if let fixture { return fixture }
+        #endif
+        return try? JSONDecoder().decode(SundayWeek.self, from: savedWeek)
+    }
 
     var body: some View {
         let _ = householdDinnersData
@@ -71,6 +83,13 @@ struct KitchenHome: View {
         .background(Color.canvas.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) { if week != nil { ModeBar(mode: $mode) } }
         .task {
+            #if DEBUG && targetEnvironment(simulator)
+            if let scenario = KitchenLaunch.value("ppSprintScenario") {
+                do { fixture = try KitchenSprintFixtures.week(scenario) }
+                catch { loadError = error.localizedDescription }
+                return
+            }
+            #endif
             if savedWeek.isEmpty {
                 var starter = SundayWeek()
                 starter.startedAt = KitchenClock.now
@@ -98,17 +117,31 @@ struct KitchenHome: View {
             if sheet == "intro" { showIntro = true }
         }
         .sheet(isPresented: $showLibrary) {
-            LibrarySheet(rhythm: rhythm,
+            LibrarySheet(rhythm: rhythm, previousWeeks: week?.previousWeeks ?? [],
                          openPlanner: { showLibrary = false; showPlanner = true },
                          openHaiku: { showLibrary = false; showHaiku = true },
                          openIntro: { showLibrary = false; showIntro = true })
                 .presentationDetents([.medium, .large])
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .sheet(isPresented: $showPrevious) {
+            NavigationStack {
+                PreviousWeeksView(weeks: week?.previousWeeks ?? [])
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showPrevious = false } } }
+            }
+            .presentedTint()
+        }
+        #endif
         .sheet(isPresented: $showHaiku) { HaikuPairingView() }
         .fullScreenCover(isPresented: $showIntro) {
             IntroGuide { introSeen = true; showIntro = false }
         }
         .fullScreenCover(isPresented: $showPlanner) { RootView().presentedTint() }
+        .alert("Couldn’t plan next week", isPresented: Binding(
+            get: { planningError != nil }, set: { if !$0 { planningError = nil } }
+        )) {
+            Button("OK") { planningError = nil }
+        } message: { Text(planningError ?? "") }
         // The widget, Watch, Lock Screen count and household list follow every change to the week or list.
         .task(id: "\(savedWeek.hashValue)-\(shoppingData.hashValue)-\(householdDinnersData.hashValue)") {
             DeviceBridge.publish(PantrySnapshotBuilder.make(week: week, recordData: shoppingData))
@@ -146,7 +179,7 @@ struct KitchenHome: View {
             mode = .plan
             UIAccessibility.post(notification: .announcement, argument: "Next week is ready. \(next.slots.count) dinners.")
         } catch {
-            loadError = error.localizedDescription
+            planningError = error.localizedDescription
         }
     }
 
@@ -158,6 +191,9 @@ struct KitchenHome: View {
     }
 
     private func save(_ week: SundayWeek) {
+        #if DEBUG && targetEnvironment(simulator)
+        if fixture != nil { fixture = week; return }
+        #endif
         if let data = try? JSONEncoder().encode(week) { savedWeek = data }
     }
 }
@@ -177,6 +213,9 @@ private struct ModeBar: View {
                     Group {
                         if typeSize.isAccessibilitySize {
                             Text(item.title)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         } else {
                             Label(item.title, systemImage: item.symbol)
                         }
@@ -205,6 +244,7 @@ private struct ModeBar: View {
 /// Everything outside this week's plan, shop and cook loop.
 private struct LibrarySheet: View {
     let rhythm: KitchenRhythm
+    let previousWeeks: [PreviousWeek]
     let openPlanner: () -> Void
     let openHaiku: () -> Void
     let openIntro: () -> Void
@@ -216,11 +256,17 @@ private struct LibrarySheet: View {
                 Section {
                     Button(action: openIntro) {
                         LibraryRow(symbol: "questionmark.circle", title: "How Pantry Plan works",
-                                   detail: "Plan five dinners, shop for them, cook them: a short guide")
+                                   detail: "A short guide to planning, shopping and cooking")
                     }
                 }
                 .listRowBackground(Color.surface)
                 Section {
+                    NavigationLink {
+                        PreviousWeeksView(weeks: previousWeeks)
+                    } label: {
+                        Label("Previous plans", systemImage: "calendar")
+                            .frame(minHeight: 44)
+                    }
                     Text("\(rhythm.weeksPlanned) \(rhythm.weeksPlanned == 1 ? "week" : "weeks") planned, \(rhythm.shoppedCount) shopped from the list")
                         .font(.body.weight(.semibold)).foregroundStyle(Color.ink)
                 } header: { Text("Your weeks") } footer: {
@@ -253,6 +299,54 @@ private struct LibrarySheet: View {
     }
 }
 
+private struct PreviousWeeksView: View {
+    let weeks: [PreviousWeek]
+
+    var body: some View {
+        Group {
+            if weeks.isEmpty {
+                ContentUnavailableView("No previous plans yet", systemImage: "calendar",
+                                       description: Text("Your current dinners will appear here when you start a new week."))
+            } else {
+                List(weeks) { week in
+                    NavigationLink {
+                        details(week)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text((week.started ?? week.archived).formatted(date: .abbreviated, time: .omitted))
+                                .font(.headline)
+                            Text("\(week.dinners.count) dinners for \(week.people)")
+                                .font(.subheadline).foregroundStyle(Color.inkSecondary)
+                        }
+                        .frame(minHeight: 44)
+                    }
+                }
+            }
+        }
+        .screenBackground()
+        .navigationTitle("Previous plans").navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func details(_ week: PreviousWeek) -> some View {
+        List {
+            Section("Dinners") {
+                ForEach(week.dinners) { dinner in
+                    if dinner.cooked { Label(dinner.name, systemImage: "checkmark.circle").accessibilityValue("Cooked") }
+                    else { Text(dinner.name) }
+                }
+            }
+            if let cents = week.exampleTotal {
+                Section("Shopping estimate") {
+                    Text("\(formatCents(cents)) · example prices")
+                }
+            }
+        }
+        .screenBackground()
+        .navigationTitle((week.started ?? week.archived).formatted(date: .abbreviated, time: .omitted))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct LibraryRow: View {
     let symbol: String
     let title: String
@@ -281,7 +375,7 @@ private struct IntroGuide: View {
     @State private var page = 0
 
     private let cards: [(symbol: String, title: String, text: String)] = [
-        ("calendar", "Plan", "Pantry Plan picks 5 dinners for you. Swap any you don’t want, and tap a dinner to see how to cook it."),
+        ("calendar", "Plan", "Pantry Plan suggests dinners for the week. Swap any you don’t want, and tap a dinner to see how to cook it."),
         ("cart", "Shop", "Check items off as you shop in the store, or add them all to your Walmart cart at once."),
         ("frying.pan", "Cook", "Follow one step at a time, in big letters. Your screen stays on while you cook."),
     ]

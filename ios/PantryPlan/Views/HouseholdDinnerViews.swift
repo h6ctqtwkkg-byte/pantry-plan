@@ -16,6 +16,7 @@ enum HouseholdDinnerStore {
 /// The household's own dinners, listed in Who's eating, with a way to add one.
 struct YourDinnersSection: View {
     let currentSlots: [String]
+    var ingredientsLocked = false
     @AppStorage(HouseholdDinner.storageKey) private var stored = Data()
 
     var body: some View {
@@ -25,7 +26,8 @@ struct YourDinnersSection: View {
                 VStack(spacing: 0) {
                     ForEach(dinners) { dinner in
                         NavigationLink {
-                            HouseholdDinnerEditor(original: dinner, inThisWeek: currentSlots.contains(dinner.id))
+                            HouseholdDinnerEditor(original: dinner, inThisWeek: currentSlots.contains(dinner.id),
+                                                  ingredientsLocked: ingredientsLocked && currentSlots.contains(dinner.id))
                         } label: { row(dinner) }
                         .buttonStyle(.plain)
                         if dinner.id != dinners.last?.id { Divider().padding(.leading, 40) }
@@ -69,15 +71,26 @@ struct YourDinnersSection: View {
 struct HouseholdDinnerEditor: View {
     let original: HouseholdDinner?
     let inThisWeek: Bool
+    let ingredientsLocked: Bool
+    let canAddToWeek: Bool
+    let onSave: ((HouseholdDinner, Bool) -> Void)?
     @State private var draft: HouseholdDinner
     @State private var stepsText: String
     @State private var error: String?
     @State private var confirmDelete = false
+    @State private var newRecipePhoto: UIImage?
+    @State private var removeSavedPhoto = false
+    @State private var showRecipePhoto = false
+    @State private var showGroceryPicker = false
     @Environment(\.dismiss) private var dismiss
 
-    init(original: HouseholdDinner?, inThisWeek: Bool) {
+    init(original: HouseholdDinner?, inThisWeek: Bool, ingredientsLocked: Bool = false,
+         canAddToWeek: Bool = false, onSave: ((HouseholdDinner, Bool) -> Void)? = nil) {
         self.original = original
         self.inThisWeek = inThisWeek
+        self.ingredientsLocked = ingredientsLocked
+        self.canAddToWeek = canAddToWeek
+        self.onSave = onSave
         let start = original ?? HouseholdDinner(id: HouseholdDinner.newID(), name: "", servings: 4, items: [], steps: [])
         _draft = State(initialValue: start)
         _stepsText = State(initialValue: start.steps.joined(separator: "\n"))
@@ -93,27 +106,37 @@ struct HouseholdDinnerEditor: View {
                     Text("Feeds \(draft.servings) \(draft.servings == 1 ? "person" : "people")")
                 }
                 .frame(minHeight: 44)
+                .disabled(ingredientsLocked)
             } header: { Text("Dinner") } footer: {
                 Text("Amounts below are for \(draft.servings) \(draft.servings == 1 ? "person" : "people"). Pantry Plan scales them to your household.")
             }
-            ForEach(StoreAisle.allCases) { aisle in
-                let items = SundayPilot.sampleCatalog.ingredients.filter { StoreAisle.of($0.id) == aisle }
-                if !items.isEmpty {
-                    Section(aisle.title) {
-                        ForEach(items) { ingredient in
-                            Picker(selection: amount(for: ingredient.id)) {
-                                Text("None").tag(0)
-                                ForEach(HouseholdDinner.choices(for: ingredient), id: \.self) { q in
-                                    Text(householdAmountLabel(q, ingredient: ingredient)).tag(q)
-                                }
-                            } label: {
-                                Text(ingredient.name)
-                            }
-                            .pickerStyle(.menu)
-                            .frame(minHeight: 44)
-                        }
-                    }
+            recipePhotoSection
+            if ingredientsLocked {
+                Section {
+                    Text("This week uses the amounts confirmed at pickup. You can edit the ingredients after this week.")
+                        .foregroundStyle(Color.inkSecondary)
                 }
+            }
+            Section {
+                ForEach(selectedGroceries) { ingredient in
+                    Picker(selection: amount(for: ingredient.id)) {
+                        Text("Remove").tag(0)
+                        ForEach(HouseholdDinner.choices(for: ingredient), id: \.self) { quarters in
+                            Text(householdAmountLabel(quarters, ingredient: ingredient)).tag(quarters)
+                        }
+                    } label: { Text(ingredient.name) }
+                    .pickerStyle(.menu)
+                    .frame(minHeight: 44)
+                    .disabled(ingredientsLocked)
+                }
+                if !ingredientsLocked {
+                    Button("Add a grocery", systemImage: "plus") { showGroceryPicker = true }
+                        .frame(minHeight: 44)
+                }
+            } header: {
+                Text("Groceries")
+            } footer: {
+                if selectedGroceries.isEmpty { Text("Choose the groceries and amounts for this recipe.") }
             }
             Section {
                 TextField("One step per line", text: $stepsText, axis: .vertical)
@@ -123,6 +146,12 @@ struct HouseholdDinnerEditor: View {
             }
             if let error {
                 Section { WarningText(text: error) }
+            }
+            if canAddToWeek {
+                Section {
+                    Button("Save and add to this week") { save(addToWeek: true) }
+                        .font(.body.weight(.semibold)).frame(minHeight: 44)
+                }
             }
             if original != nil {
                 Section {
@@ -139,14 +168,49 @@ struct HouseholdDinnerEditor: View {
         .navigationTitle(original == nil ? "New dinner" : "Your dinner")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) { Button("Save", action: save) }
+            ToolbarItem(placement: .confirmationAction) { Button("Save") { save() } }
+        }
+        .sheet(isPresented: $showGroceryPicker) {
+            DinnerGroceryPicker(selected: Set(draft.items.map(\.ingredientId))) { ingredient, quarters in
+                amount(for: ingredient.id).wrappedValue = quarters
+            }
+        }
+        .sheet(isPresented: $showRecipePhoto) {
+            if let recipePhoto { RecipePhotoSheet(image: recipePhoto) }
         }
         .confirmationDialog("Delete \(draft.name)?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 HouseholdDinnerStore.save(SundayPilot.householdDinners.filter { $0.id != draft.id })
+                DinnerPhotos.remove(draft.id)
+                DinnerPhotos.remove(draft.id, kind: .recipe)
                 dismiss()
             }
         } message: { Text("It won’t be suggested again. This can’t be undone.") }
+    }
+
+    private var selectedGroceries: [Ingredient] {
+        let ids = Set(draft.items.map(\.ingredientId))
+        return SundayPilot.sampleCatalog.ingredients.filter { ids.contains($0.id) }
+    }
+
+    private var recipePhoto: UIImage? {
+        newRecipePhoto ?? (removeSavedPhoto ? nil : DinnerPhotos.householdPhoto(draft.id, kind: .recipe))
+    }
+
+    private var recipePhotoSection: some View {
+        Section {
+            if recipePhoto != nil {
+                Button("View recipe photo", systemImage: "doc.text.image") { showRecipePhoto = true }
+                    .frame(minHeight: 44)
+            }
+            DinnerPhotoPicker(title: recipePhoto == nil ? "Add a recipe photo" : "Change recipe photo",
+                              hasPhoto: recipePhoto != nil, onPhoto: { newRecipePhoto = $0; removeSavedPhoto = false },
+                              removePhoto: { newRecipePhoto = nil; removeSavedPhoto = true })
+        } header: {
+            Text("Recipe photo")
+        } footer: {
+            Text("Photograph a recipe card or cookbook page to read while you cook. The photo stays on this device. Enter groceries below so they count toward the shopping list.")
+        }
     }
 
     private func amount(for ingredientID: String) -> Binding<Int> {
@@ -157,7 +221,7 @@ struct HouseholdDinnerEditor: View {
                 })
     }
 
-    private func save() {
+    private func save(addToWeek: Bool = false) {
         var candidate = draft
         candidate.steps = stepsText.components(separatedBy: .newlines)
         do {
@@ -171,10 +235,67 @@ struct HouseholdDinnerEditor: View {
                 }
                 all.append(clean)
             }
+            if let newRecipePhoto { try DinnerPhotos.save(newRecipePhoto, for: clean.id, kind: .recipe) }
+            else if removeSavedPhoto { DinnerPhotos.remove(clean.id, kind: .recipe) }
             HouseholdDinnerStore.save(all)
+            onSave?(clean, addToWeek)
             dismiss()
         } catch {
             self.error = error.localizedDescription
         }
+    }
+}
+
+private struct DinnerGroceryPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+    @State private var pending: Ingredient?
+    @State var selected: Set<String>
+    let add: (Ingredient, Int) -> Void
+
+    private var ingredients: [Ingredient] {
+        SundayPilot.sampleCatalog.ingredients.filter { ingredient in
+            !selected.contains(ingredient.id)
+                && (search.isEmpty || ingredient.name.localizedCaseInsensitiveContains(search))
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if ingredients.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                }
+                ForEach(StoreAisle.allCases) { aisle in
+                    let options = ingredients.filter { StoreAisle.of($0.id) == aisle }
+                    if !options.isEmpty {
+                        Section(aisle.title) {
+                            ForEach(options) { ingredient in
+                                Button(ingredient.name) { pending = ingredient }
+                                    .frame(minHeight: 44)
+                            }
+                        }
+                    }
+                }
+            }
+            .searchable(text: $search, prompt: "Find a grocery")
+            .screenBackground()
+            .navigationTitle("Add a grocery")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .confirmationDialog("How much does the recipe use?", isPresented: Binding(
+                get: { pending != nil }, set: { if !$0 { pending = nil } }
+            ), titleVisibility: .visible, presenting: pending) { ingredient in
+                ForEach(HouseholdDinner.choices(for: ingredient), id: \.self) { quarters in
+                    Button(householdAmountLabel(quarters, ingredient: ingredient)) {
+                        add(ingredient, quarters)
+                        selected.insert(ingredient.id)
+                        search = ""
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { ingredient in Text(ingredient.name) }
+        }
+        .presentedTint()
     }
 }

@@ -38,3 +38,26 @@ final class DinnerIdeasTests: XCTestCase {
         XCTAssertEqual(try DinnerIdeas.parse(reply([], unmatched: []), text: request).dinners, [], "No ideas is an honest answer")
     }
 }
+
+extension DinnerIdeasTests {
+    func testRejectsNonIntegerFieldsAndDuplicateUnmatchedPhrases() {
+        var decimal = good
+        decimal["servings"] = 2.5
+        var boolean = good
+        boolean["servings"] = true
+        var zero = good
+        zero["items"] = [["ingredientId": "tilapia", "quarters": 0], ["ingredientId": "rice", "quarters": 1]]
+        for invalid in [reply([decimal]), reply([boolean]), reply([zero]), reply([good], unmatched: ["mushrooms", "MUSHROOMS"])] {
+            XCTAssertThrowsError(try DinnerIdeas.parse(invalid, text: request))
+        }
+    }
+
+    func testDropsRepeatedAndCatalogDuplicateIdeas() throws {
+        var namedLikeSample = good
+        namedLikeSample["name"] = "FISH TACOS"
+        let ideas = try DinnerIdeas.parse(reply([good, good, namedLikeSample]), text: request)
+            .removingCatalogDuplicates(SundayPilot.sampleCatalog)
+        XCTAssertEqual(ideas.dinners.map(\.name), ["Garlic tilapia bowls"])
+        XCTAssertEqual(ideas.unmatchedFoods, ["mushrooms"])
+    }
+}

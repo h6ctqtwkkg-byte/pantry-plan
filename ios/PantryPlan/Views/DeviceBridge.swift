@@ -11,8 +11,7 @@ enum PantrySnapshotBuilder {
     static func make(week: SundayWeek?, recordData: Data?) -> PantrySnapshot {
         guard let week, let menu = try? week.groceryMenu() else { return .empty }
         let key = SundayShoppingRecord.key(weekID: week.id, basket: menu.basket)
-        let record = recordData.flatMap { try? JSONDecoder().decode(SundayShoppingRecord.self, from: $0) }
-        let checked = record?.listKey == key ? record?.checked ?? [] : []
+        let checked = SundayShoppingRecord.read(recordData, for: key).checked
         let lines = menu.basket.purchaseLines.sorted {
             let a = StoreAisle.of($0.id).rawValue, b = StoreAisle.of($1.id).rawValue
             return a == b ? $0.name < $1.name : a < b
@@ -20,7 +19,7 @@ enum PantrySnapshotBuilder {
         let wrap = week.wrap
         let next = week.slots.firstIndex { week.cooked?.contains($0) != true }
         return PantrySnapshot(
-            tonight: next.flatMap { i in SundayPilot.catalog.recipes.first { $0.id == week.slots[i] }?.name },
+            tonight: next.flatMap { week.recipe(for: week.slots[$0])?.name },
             tonightNumber: next.map { $0 + 1 },
             cooked: wrap.cooked, dinners: wrap.dinners, listKey: key,
             items: lines.map { .init(id: $0.id, name: $0.name, detail: "\($0.packages)× \($0.packageLabel)", checked: checked.contains($0.id)) },
@@ -29,12 +28,8 @@ enum PantrySnapshotBuilder {
 
     /// Ticks or unticks one grocery on this exact list. A tick meant for another list is ignored.
     static func setChecked(_ id: String, _ isChecked: Bool, listKey: String, defaults: UserDefaults = .standard) {
-        var record = defaults.data(forKey: shoppingKey).flatMap { try? JSONDecoder().decode(SundayShoppingRecord.self, from: $0) }
-            ?? SundayShoppingRecord(listKey: listKey)
-        if record.listKey != listKey {
-            guard currentListKey(defaults) == listKey else { return }
-            record = SundayShoppingRecord(listKey: listKey)
-        }
+        guard currentListKey(defaults) == listKey else { return }
+        var record = SundayShoppingRecord.read(defaults.data(forKey: shoppingKey), for: listKey)
         if isChecked { record.checked.insert(id) } else { record.checked.remove(id) }
         if let data = try? JSONEncoder().encode(record) { defaults.set(data, forKey: shoppingKey) }
     }
@@ -42,9 +37,7 @@ enum PantrySnapshotBuilder {
     /// Replaces every tick on this exact list, used when the household list syncs.
     static func setAllChecked(_ ids: Set<String>, listKey: String, defaults: UserDefaults = .standard) {
         guard currentListKey(defaults) == listKey else { return }
-        var record = defaults.data(forKey: shoppingKey).flatMap { try? JSONDecoder().decode(SundayShoppingRecord.self, from: $0) }
-            ?? SundayShoppingRecord(listKey: listKey)
-        if record.listKey != listKey { record = SundayShoppingRecord(listKey: listKey) }
+        var record = SundayShoppingRecord.read(defaults.data(forKey: shoppingKey), for: listKey)
         guard record.checked != ids else { return }
         record.checked = ids
         if let data = try? JSONEncoder().encode(record) { defaults.set(data, forKey: shoppingKey) }

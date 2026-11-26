@@ -61,6 +61,11 @@ extension SundayWeek {
     func readyNextWeek(after menu: SundayMenu?, now: Date = Date()) throws -> SundayWeek {
         var next = nextWeek(after: menu)
         next.startedAt = now
+        var history = previousWeeks ?? []
+        if !slots.isEmpty && !history.contains(where: { $0.id == id }) {
+            history.insert(PreviousWeek(week: self, menu: menu, at: now), at: 0)
+        }
+        next.previousWeeks = history
         try next.generate()
         next.keptRecipeIDs = nil
         return next

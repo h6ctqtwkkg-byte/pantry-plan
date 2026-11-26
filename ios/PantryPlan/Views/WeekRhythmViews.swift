@@ -185,74 +185,14 @@ struct FreshStartCard: View {
 
 /// The week as plain text for a partner: dinners, then the packages to buy.
 func weekShareText(_ week: SundayWeek) -> String {
-    let names = week.slots.compactMap { id in SundayPilot.catalog.recipes.first { $0.id == id }?.name }
+    let names = week.slots.compactMap { week.recipe(for: $0)?.name }
     var text = "This week’s dinners for \(week.people)\n" + names.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
     if let menu = try? week.groceryMenu(), !menu.basket.purchaseLines.isEmpty {
-        text += "\n\nTo buy\n" + menu.basket.purchaseLines.map { "• \($0.packages)× \($0.name) (\($0.packageLabel))" }.joined(separator: "\n")
+        text += (week.pickup == nil ? "\n\nTo buy\n" : "\n\nOriginal shopping list\n") + menu.basket.purchaseLines.map { "• \($0.packages)× \($0.name) (\($0.packageLabel))" }.joined(separator: "\n")
         if let day = week.shoppingDay { text += "\n\nShopping on \(day.title)" }
     }
     if let extras = week.extras?.filter({ !$0.checked }), !extras.isEmpty {
         text += "\n\nAlso buy\n" + extras.map { "• \($0.name)" }.joined(separator: "\n")
     }
     return text + "\n\nFrom Pantry Plan. Costs are estimates; the store sets real prices."
-}
-
-
-/// "Your week in 3 steps": where you are, what's done, and the one thing to do next.
-/// The steps use the same names as the mode bar so the two always agree. They're information,
-/// not buttons; the single button below does the next step.
-struct WeekStepsCard: View {
-    @Environment(\.dynamicTypeSize) private var typeSize
-    let step: WeekStep
-    let shopDetail: String
-    let cookDetail: String
-    let instruction: String
-    let actionTitle: String
-    let actionSymbol: String
-    let action: () -> Void
-    var extra: AnyView? = nil
-
-    var body: some View {
-        RhythmCard {
-            Kicker("Your week in 3 steps", color: .ink)
-            // Side by side normally; stacked at the largest text sizes so nothing is cut off.
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
-            layout {
-                segment(.plan, detail: step > .plan ? "Done" : "Now")
-                segment(.shop, detail: shopDetail)
-                segment(.cook, detail: cookDetail)
-            }
-            Text(instruction)
-                .font(.body).foregroundStyle(Color.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Button(action: action) { Label(actionTitle, systemImage: actionSymbol) }
-                .buttonStyle(KitchenPrimaryStyle())
-            if let extra { extra }
-        }
-    }
-
-    private func segment(_ which: WeekStep, detail: String) -> some View {
-        let done = step > which
-        let current = step == which
-        let stacked = typeSize.isAccessibilitySize
-        let label = HStack(spacing: 4) {
-            Image(systemName: done ? "checkmark.circle.fill" : "\(which.rawValue).circle\(current ? ".fill" : "")")
-                .accessibilityHidden(true)
-            Text(which.title).lineLimit(1).minimumScaleFactor(0.8)
-        }
-        .font(.system(.subheadline, design: .rounded, weight: .bold))
-        let info = Text(detail).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
-        return Group {
-            if stacked {
-                HStack { label; Spacer(minLength: 8); info }.padding(.horizontal, 12)
-            } else {
-                VStack(spacing: 2) { label; info }
-            }
-        }
-        .foregroundStyle(current ? Color.onAction : (done ? Color.ink : Color.inkSecondary))
-        .frame(maxWidth: .infinity, minHeight: 52)
-        .background(current ? Color.actionFill : Color.canvas, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(which.rawValue) of 3, \(which.title), \(done ? "done" : current ? "current step" : "to do"), \(detail)")
-    }
 }
