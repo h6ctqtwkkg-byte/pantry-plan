@@ -17,7 +17,7 @@ enum DinnerTaste: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    fileprivate func matches(_ recipe: Recipe) -> Bool {
+    func matches(_ recipe: Recipe) -> Bool {
         let ingredients = recipe.ingredients
         switch self {
         case .chicken: return ingredients.contains { ["chicken", "chicken-thighs"].contains($0.ingredientId) }
@@ -53,15 +53,15 @@ struct SundaySwap: Identifiable {
     var usesUp: [String] = []
 }
 
-/// The Sunday pilot has its own illustrative catalog of 43 dinners. Every price is invented.
-/// The recipes are unvalidated samples built from 46 everyday groceries, each matched to a Walmart item.
+/// The Sunday pilot has its own sample dinners. Every price is invented.
+/// The recipes use 46 everyday groceries, each matched to a Walmart item.
 /// Package sizes follow the Walmart items in `WalmartCart.matches`, so the list and the cart agree.
 /// Quantities use the app's existing grams, milliliters and whole-item basket arithmetic.
 enum SundayPilot {
     /// Household dinners the shopper added. Loaded at launch and replaced whenever they change.
     static var householdDinners: [HouseholdDinner] = []
 
-    /// The six sample dinners plus the household's own, all on the same grocery list.
+    /// The bundled dinners plus the household’s own, all on the same grocery list.
     static var catalog: Catalog {
         guard !householdDinners.isEmpty else { return sampleCatalog }
         return Catalog(ingredients: sampleCatalog.ingredients,
@@ -222,7 +222,7 @@ enum SundayPilot {
             recipe("sweet-potato-tacos", "Sweet potato and black bean tacos", [
                 ("sweet-potatoes", 454), ("black-beans", 425), ("tortillas", 6), ("salsa", 113), ("sour-cream", 57), ("taco-seasoning", 7), ("oil", 15)])
         ]
-        return Catalog(ingredients: ingredients, recipes: recipes)
+        return Catalog(ingredients: ingredients, recipes: recipes + ExtraSampleDinners.recipes)
     }()
 
     static func quote(slots: [String], people: Int, budgetCents: Int, pantry: [String: Int],
@@ -249,14 +249,14 @@ enum SundayPilot {
         case "burgers-potatoes", "bbq-beef-sandwiches", "bbq-meatball-sliders": style = "sandwich"
         case "sausage-rice", "cajun-chicken-rice", "chicken-potatoes": style = "cajun"
         case "bbq-chicken-sweet-potatoes", "garlic-butter-tilapia", "chicken-vegetable-soup", "bacon-potato-skillet": style = "home"
-        default: style = HouseholdDinner.isHousehold(recipe.id) ? recipe.id : "home"
+        default: style = ExtraSampleDinners.styles[recipe.id] ?? (HouseholdDinner.isHousehold(recipe.id) ? recipe.id : "home")
         }
         let ids = Set(recipe.ingredients.map(\.ingredientId))
         let families: [(String, String)] = [("chicken", "chicken"), ("chicken-thighs", "chicken"), ("ground-turkey", "ground-turkey"),
                                             ("ground-beef", "ground-beef"), ("sausage", "sausage"), ("meatballs", "meatballs"),
                                             ("bacon", "bacon"), ("tilapia", "fish"), ("tuna", "fish")]
         let protein = families.first(where: { ids.contains($0.0) })?.1
-            ?? (ids.contains("eggs") && !ids.contains("rice") ? "eggs" : (ids.contains("black-beans") || ids.contains("kidney-beans") ? "beans" : "other"))
+            ?? (ids.contains("eggs") && !ids.contains("rice") ? "eggs" : (!ids.isDisjoint(with: ["black-beans", "kidney-beans", "refried-beans"]) ? "beans" : "other"))
         return (protein, style)
     }
 
@@ -346,6 +346,7 @@ enum SundayPilot {
         }
 
         func visit(from next: Int) {
+            guard !Task.isCancelled else { return }
             if chosen.count == dinners { leaf(); return }
             let last = recipes.count - (dinners - chosen.count)
             guard next <= last else { return }
@@ -358,6 +359,7 @@ enum SundayPilot {
             }
         }
         visit(from: 0)
+        try Task.checkCancellation()
         guard !best.isEmpty else { throw ValidationError("No dinners are available.", field: "dinners") }
         return try quote(slots: best.map { recipes[$0].id }, people: people, budgetCents: budgetCents, pantry: pantry, catalog: catalog)
     }

@@ -1,5 +1,39 @@
 import Foundation
 
+/// Cooking steps for the pilot dinners. They name temperatures where food safety needs one.
+func sundayCookingSteps(_ recipeID: String) -> [String] {
+    if let mine = SundayPilot.householdDinners.first(where: { $0.id == recipeID }) {
+        return mine.steps.isEmpty ? ["Make \(mine.name) the way your household does. You can add steps in Who’s eating, under Your dinners."] : mine.steps
+    }
+    switch recipeID {
+    case "fajitas":
+        return ["Heat the oven to 425°F. Slice the bell peppers and onion. On a separate board, slice thawed chicken into thin strips.",
+                "Toss the chicken and vegetables with oil and taco seasoning on a sheet pan. Spread in one layer. Roast, turning once, until the vegetables are tender and the chicken reaches 165°F in the thickest piece.",
+                "Warm the tortillas. Fill with the chicken and vegetables, then finish with cheese and salsa."]
+    case "burrito-bowls":
+        return ["Cook the rice according to the package. Cut thawed chicken into bite-size pieces on a separate board.",
+                "Heat the oil in a skillet over medium-high heat. Add chicken and taco seasoning. Cook, turning, until the thickest piece reaches 165°F.",
+                "Drain the beans. Add the beans, corn and a splash of water to the skillet and stir until hot. Serve over rice with cheese and salsa."]
+    case "fried-rice":
+        return ["Cook the rice according to the package. While it cooks, slice the green onions and beat the eggs.",
+                "Heat half the oil in a large skillet. Scramble the eggs until set, then move them to a plate.",
+                "Add the remaining oil and frozen vegetables. Cook the vegetables according to their package. Add the cooked rice and soy sauce, toss until hot, then fold in the eggs and green onions."]
+    case "quesadillas":
+        return ["Drain and lightly mash the beans. Cook the frozen corn according to its package and drain it.",
+                "Scatter beans, corn and cheese over half of each tortilla, then fold it closed.",
+                "Heat a dry skillet over medium heat. Toast the folded tortillas on both sides until golden and the cheese has melted. Cut into wedges and serve with salsa."]
+    case "turkey-penne":
+        return ["Bring a pot of water to a boil. Cook the penne following the package directions, then drain.",
+                "Meanwhile, heat the oil in a skillet. Brown the ground turkey, breaking it up, until it reaches 165°F.",
+                "Stir the marinara into the turkey and simmer until hot. Toss with penne and sprinkle with cheese."]
+    case "sausage-rice":
+        return ["Cook the rice according to the package. Dice the onion and pepper. Slice the smoked sausage.",
+                "Heat the oil in a deep skillet. Cook the onion and pepper until softened. Add the sausage and follow its package directions for heating or cooking.",
+                "Drain the kidney beans. Stir them in with Cajun seasoning and a splash of water. Simmer until hot, then serve over rice."]
+    default: return moreDinnerSteps[recipeID] ?? widerPantrySteps[recipeID] ?? ExtraSampleDinners.steps[recipeID] ?? []
+    }
+}
+
 /// Steps for the dinners added November 19, 2026. Like the first six, they're unvalidated samples
 /// in plain words, with a safe temperature wherever meat or eggs need one (USDA: poultry and ground
 /// turkey 165°F, ground beef 160°F; smoked sausage is precooked and only needs heating through).
