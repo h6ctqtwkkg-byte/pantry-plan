@@ -9,3 +9,7 @@ On **What do you like to eat?**, type a request such as “pasta, no chicken” 
 The Mac authenticates the phone with its session token. The phone checks the paired Mac’s TLS certificate before sending the note. Pantry Plan still computes servings, package quantities and budget locally. This connection is for a phone and Mac sharing a private network.
 
 The gateway uses Claude Haiku 5.5 (`claude-haiku-5-5`). [Anthropic model reference](https://platform.claude.com/docs/en/models/haiku-5-5/overview)
+
+## Dinner discovery on iPhone
+
+Open **Plan → Find a dinner**. Dinner and week requests first use the on-device catalog. If a recipe request needs a new dish, **Ask Haiku for a new recipe** opens a review step. Tap **Find dinners** there to send the entered words. Each returned recipe is checked against the grocery catalog before review. Prices and amounts needed for the week are calculated locally. The recipe reference photo stays on the device.

@@ -87,3 +87,9 @@ offline work locally.
 - Data is per browser. Clearing site data erases it unless you exported a backup.
 - If no plan can be fully priced, the fallback picks the plan with the fewest unpriced items, which can mean the same recipe every night.
 - The Undo history clears when you re-plan.
+
+## Native iPhone app
+
+The SwiftUI app under `ios/` is the current household trial build. It opens with a suggested week and runs dinner discovery, basket estimates and cooking guidance on device. Plan includes **Find a dinner**, **Swap**, and **Add your own**. The last option can attach a recipe-card photo for reference in Cook. Shop accepts explicit package counts after shopping so Cook can suggest swaps with groceries still available.
+
+Use [the iOS build guide](ios/IOS-BUILD.md) for setup, [the sprint log](SPRINT-LOG.md) for changes and test results, and [the household pilot guide](research/HOUSEHOLD-SPRINT-PILOT.md) for November 28 and December 5.

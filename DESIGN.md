@@ -270,3 +270,11 @@ Primary buttons are 56-point ink pills with white labels (near-white with dark l
 - Don't put more than one filled ink button in a region.
 - Don't give saffron a meaning, or use the dinner colors or red for actions.
 - Don't let a kicker grow into a headline at large text sizes.
+
+## November 25 sprint update
+
+Plan keeps its adaptable household sentence, with **Find a dinner** and **Add your own** directly below. A compact example-price estimate and a single next action replace the repeated step dashboard. Find and Swap use the same search surface and a short catalog-based set of results. Recommendations show a time estimate and a change to the week’s whole basket. A full-week review shows every suggested dinner and the resulting estimate before applying.
+
+The new-dinner editor shows the groceries and amounts already entered. **Add a grocery** opens the grocery search. An optional recipe reference photo lives in device storage and can be opened in a zoomable reader in Cook. The existing finished-dish photo is a separate attachment.
+
+Shop surfaces the grocery aisles directly after the checklist summary. Food already at home, possible leftovers and shared package counts are available under **How the list was calculated**. After-shopping options show which change keeps other dinners covered, which option changes two dinners and what packages a household would need to buy. The original shopping list remains available after a swap.
