@@ -1,0 +1,529 @@
+[
+  {
+    "asset": "dish-example-fajitas",
+    "recipeIDs": [
+      "fajitas"
+    ],
+    "title": "Chicken Fajita",
+    "author": "Miansari66",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Fajita.JPG",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-burrito-bowl",
+    "recipeIDs": [
+      "burrito-bowls"
+    ],
+    "title": "Burrito rice bowl",
+    "author": "JaredMcKenzie",
+    "source": "https://commons.wikimedia.org/wiki/File:Burrito_rice_bowl.jpg",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-fried-rice",
+    "recipeIDs": [
+      "fried-rice",
+      "chicken-fried-rice"
+    ],
+    "title": "Egg fried rice",
+    "author": "ProjectManhattan",
+    "source": "https://commons.wikimedia.org/wiki/File:Egg_fried_rice.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-quesadilla",
+    "recipeIDs": [
+      "quesadillas"
+    ],
+    "title": "Cheese Quesadilla",
+    "author": "Chammy17",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheese_Quesadilla.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-chicken-quesadilla",
+    "recipeIDs": [
+      "chicken-quesadillas"
+    ],
+    "title": "Chicken quesadilla",
+    "author": "Jon Sullivan",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-taco",
+    "recipeIDs": [
+      "beef-tacos",
+      "turkey-tacos"
+    ],
+    "title": "Tacos on a plate",
+    "author": "Evgeny Krivosheev",
+    "source": "https://commons.wikimedia.org/wiki/File:Tacos_on_a_plate.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-meatless-taco",
+    "recipeIDs": [
+      "sweet-potato-tacos",
+      "egg-bean-tacos"
+    ],
+    "title": "Roasted sweet potato + black bean tacos (7784822910)",
+    "author": "Karen and Brad Emerson",
+    "source": "https://commons.wikimedia.org/wiki/File:Roasted_sweet_potato_%2B_black_bean_tacos_(7784822910).jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-fish-taco",
+    "recipeIDs": [
+      "fish-tacos"
+    ],
+    "title": "Fish taco-1",
+    "author": "Leo Chiou",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_taco-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-burrito",
+    "recipeIDs": [
+      "bean-burritos"
+    ],
+    "title": "Bean and cheese burrito",
+    "author": "Joe Hall from Oakland, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Bean_and_cheese_burrito.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-chili",
+    "recipeIDs": [
+      "turkey-chili",
+      "beef-bean-chili"
+    ],
+    "title": "Chili-con-Carne",
+    "author": "MartinThoma",
+    "source": "https://commons.wikimedia.org/wiki/File:Chili-con-Carne.jpg",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-rice-and-beans",
+    "recipeIDs": [
+      "bean-rice-bowls",
+      "sausage-rice"
+    ],
+    "title": "Red beans and rice",
+    "author": "Paul Goyette",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_beans_and_rice.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "asset": "dish-example-stir-fry",
+    "recipeIDs": [
+      "chicken-broccoli",
+      "beef-broccoli"
+    ],
+    "title": "Chicken stir fry",
+    "author": "Jon Sullivan",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_stir_fry.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-rice-and-chicken",
+    "recipeIDs": [
+      "cajun-chicken-rice",
+      "teriyaki-chicken"
+    ],
+    "title": "Fried chicken with vegetables and rice",
+    "author": "Wilfredor",
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_chicken_with_vegetables_and_rice.jpg",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-pasta",
+    "recipeIDs": [
+      "turkey-penne",
+      "chicken-penne",
+      "sausage-penne",
+      "baked-turkey-penne"
+    ],
+    "title": "Penne with tomato 20100915",
+    "author": "Georges Seguin (Okki)",
+    "source": "https://commons.wikimedia.org/wiki/File:Penne_with_tomato_20100915.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-spaghetti",
+    "recipeIDs": [
+      "spaghetti-meat-sauce",
+      "turkey-spaghetti"
+    ],
+    "title": "Liat Portal for Foodie Disorder - Spaghetti with Tomato Sauce",
+    "author": "Liat Portal (HaJunkiyada)",
+    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Spaghetti_with_Tomato_Sauce.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-spaghetti-meatballs",
+    "recipeIDs": [
+      "meatball-spaghetti"
+    ],
+    "title": "Spaghetti and meatballs",
+    "author": "Yamaguchi先生 at en.wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_and_meatballs.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "asset": "dish-example-macaroni",
+    "recipeIDs": [
+      "bacon-mac",
+      "chicken-broccoli-mac",
+      "one-pot-parmesan-pasta"
+    ],
+    "title": "Macaroni and cheese (1)",
+    "author": "hildgrim",
+    "source": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(1).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "asset": "dish-example-tuna-casserole",
+    "recipeIDs": [
+      "tuna-casserole"
+    ],
+    "title": "Tuna Casserole2",
+    "author": "B.D.'s world",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuna_Casserole2.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "asset": "dish-example-chicken-rice-bake",
+    "recipeIDs": [
+      "creamy-chicken-rice"
+    ],
+    "title": "Chicken and rice casserole",
+    "author": "Len Rizzi (Photographer)",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_and_rice_casserole.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-burger",
+    "recipeIDs": [
+      "burgers-potatoes",
+      "cheddar-turkey-burgers"
+    ],
+    "title": "Cheeseburger",
+    "author": "Renee Comet (photographer)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-veggie-burger",
+    "recipeIDs": [
+      "black-bean-burgers"
+    ],
+    "title": "Veggie burger",
+    "author": "User:Semanticer",
+    "source": "https://commons.wikimedia.org/wiki/File:Veggie_burger.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-melt",
+    "recipeIDs": [
+      "tuna-melts"
+    ],
+    "title": "Tuna Melt 2",
+    "author": "mosespreciado",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuna_Melt_2.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-sandwich",
+    "recipeIDs": [
+      "chicken-parm-sandwiches"
+    ],
+    "title": "Chicken sandwich",
+    "author": "Tmannya",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_sandwich.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-chicken-sliders",
+    "recipeIDs": [
+      "bbq-chicken-sliders"
+    ],
+    "title": "Chicken Sliders",
+    "author": "Speddie23",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Sliders.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-meatball-slider",
+    "recipeIDs": [
+      "bbq-meatball-sliders"
+    ],
+    "title": "Meatball Sliders (6737798853)",
+    "author": "Jen Arrr",
+    "source": "https://commons.wikimedia.org/wiki/File:Meatball_Sliders_(6737798853).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "asset": "dish-example-beef-sandwich",
+    "recipeIDs": [
+      "bbq-beef-sandwiches"
+    ],
+    "title": "Braised beef sandwich",
+    "author": "jeffreyw",
+    "source": "https://commons.wikimedia.org/wiki/File:Braised_beef_sandwich.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-baked-potato",
+    "recipeIDs": [
+      "loaded-potatoes",
+      "taco-baked-potatoes",
+      "broccoli-cheddar-potatoes"
+    ],
+    "title": "Baked potato, UK",
+    "author": "PookieFugglestein",
+    "source": "https://commons.wikimedia.org/wiki/File:Baked_potato,_UK.JPG",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-roasted-chicken",
+    "recipeIDs": [
+      "chicken-potatoes",
+      "bbq-chicken-sweet-potatoes"
+    ],
+    "title": "Roasted potatoes chicken",
+    "author": "P1898",
+    "source": "https://commons.wikimedia.org/wiki/File:Roasted_potatoes_chicken.jpg",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "asset": "dish-example-potato-hash",
+    "recipeIDs": [
+      "potato-egg-hash",
+      "bacon-potato-skillet"
+    ],
+    "title": "Coddled Egg on hash",
+    "author": "John Herschell",
+    "source": "https://commons.wikimedia.org/wiki/File:Coddled_Egg_on_hash.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "asset": "dish-example-clear-soup",
+    "recipeIDs": [
+      "tomato-bean-minestrone",
+      "sausage-white-rice-soup",
+      "chicken-vegetable-soup",
+      "beef-vegetable-soup"
+    ],
+    "title": "Homemade minestrone",
+    "author": "Julie Anne Workman",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_minestrone.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-chowder",
+    "recipeIDs": [
+      "chicken-corn-chowder"
+    ],
+    "title": "Mexican chicken corn chowder",
+    "author": "redazadi from Annapolis, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Mexican_chicken_corn_chowder.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-tomato-eggs",
+    "recipeIDs": [
+      "tomato-eggs"
+    ],
+    "title": "Shakshuka eggs for breakfast",
+    "author": "FranHogan",
+    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_eggs_for_breakfast.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-stuffed-pepper",
+    "recipeIDs": [
+      "turkey-stuffed-peppers"
+    ],
+    "title": "Stuffed pepper",
+    "author": "darwin Bell from San Francisco, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Stuffed_pepper.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-nachos",
+    "recipeIDs": [
+      "sheet-pan-bean-nachos"
+    ],
+    "title": "Nachos",
+    "author": "PDphoto.org",
+    "source": "https://commons.wikimedia.org/wiki/File:Nachos.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-enchiladas",
+    "recipeIDs": [
+      "turkey-bean-enchiladas"
+    ],
+    "title": "Enchiladas",
+    "author": "Martin Edmundo Barriga Orozco",
+    "source": "https://commons.wikimedia.org/wiki/File:Enchiladas.jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-meatloaf-plate",
+    "recipeIDs": [
+      "turkey-mini-meatloaves"
+    ],
+    "title": "Meatloaf (1)",
+    "author": "Renee Comet (Photographer)",
+    "source": "https://commons.wikimedia.org/wiki/File:Meatloaf_(1).jpg",
+    "license": "Public domain",
+    "licenseURL": null
+  },
+  {
+    "asset": "dish-example-nicoise",
+    "recipeIDs": [
+      "warm-tuna-potato-salad"
+    ],
+    "title": "Salad Nicoise - Flickr - WordRidden",
+    "author": "WordRidden",
+    "source": "https://commons.wikimedia.org/wiki/File:Salad_Nicoise_-_Flickr_-_WordRidden.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-fish",
+    "recipeIDs": [
+      "garlic-butter-tilapia"
+    ],
+    "title": "Tilapia (1598619776)",
+    "author": "Andy / Andrew Fogg from near Cambridge, UK",
+    "source": "https://commons.wikimedia.org/wiki/File:Tilapia_(1598619776).jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-fish-bites",
+    "recipeIDs": [
+      "parmesan-fish-bites"
+    ],
+    "title": "Fish sticks dinner",
+    "author": "Mateusz Giełczyński",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_sticks_dinner.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "asset": "dish-example-tuna-patties",
+    "recipeIDs": [
+      "tuna-rice-patties"
+    ],
+    "title": "Rice patties",
+    "author": "Radhika41",
+    "source": "https://commons.wikimedia.org/wiki/File:Rice_patties.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-tenders-baked",
+    "recipeIDs": [
+      "crispy-chicken-tenders"
+    ],
+    "title": "Baked Chicken Tenders with Sweet and Sour Sauce",
+    "author": "TheCulinaryGeek",
+    "source": "https://commons.wikimedia.org/wiki/File:Baked_Chicken_Tenders_with_Sweet_and_Sour_Sauce.jpg",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "asset": "dish-example-creamy-penne",
+    "recipeIDs": [
+      "garlic-butter-chicken-penne"
+    ],
+    "title": "Crispy Chicken & Creamy Greens Penne",
+    "author": "Sannidhishetty",
+    "source": "https://commons.wikimedia.org/wiki/File:Crispy_Chicken_%26_Creamy_Greens_Penne.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-picadillo",
+    "recipeIDs": [
+      "beef-potato-skillet"
+    ],
+    "title": "Mexican picadillo",
+    "author": "Gravin mant",
+    "source": "https://commons.wikimedia.org/wiki/File:Mexican_picadillo.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-sausage-potatoes",
+    "recipeIDs": [
+      "sausage-potatoes"
+    ],
+    "title": "Chicken sausage, sauerkraut, and fried potatoes - Massachusetts",
+    "author": "Daderot",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_sausage,_sauerkraut,_and_fried_potatoes_-_Massachusetts.jpg",
+    "license": "CC0",
+    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "asset": "dish-example-egg-toast",
+    "recipeIDs": [
+      "egg-cheese-sandwiches"
+    ],
+    "title": "Liat Portal for Foodie Disorder - breakfast sandwich with egg",
+    "author": "Liat Portal (HaJunkiyada)",
+    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_breakfast_sandwich_with_egg.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "asset": "dish-example-cheddar-rice",
+    "recipeIDs": [
+      "broccoli-cheddar-rice"
+    ],
+    "title": "Broccoli rice casserole",
+    "author": "Judy Baxter",
+    "source": "https://www.wpr.org/food/broccoli-rice-casserole",
+    "license": "CC BY",
+    "licenseURL": null
+  }
+]

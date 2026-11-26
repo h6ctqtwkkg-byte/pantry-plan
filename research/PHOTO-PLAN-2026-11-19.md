@@ -1,17 +1,17 @@
-# Photo plan: real photos of all 25 dinners
+# Photo plan: real photos for Pantry Plan
 
 November 19, 2026. The owner chose real photos. They must be of **our recipes, cooked as written**: no stock photos of someone else's version, no AI images, no styling that adds food the recipe doesn't have. That keeps the "no invented recipe photography" rule. Until a dinner has a photo, it keeps its drawing.
 
 ## How photos get into the app
 
-- **Built in for everyone:** put the photos in one folder, each named by the dinner's id below (for example `beef-tacos.jpg`; HEIC from an iPhone is fine), then run:
+- **Built in for everyone:** take pictures of the finished meals with the iPhone Camera app and AirDrop them to the Mac. Put them in one folder and name each file with its dinner ID, such as `fajitas.heic`. Then run:
   ```
   scripts/add-dinner-photos.sh <folder>
   ```
-  It checks every name, converts and scales each photo, adds it to the app, and lists the dinners still missing a photo. Nothing is uploaded.
-- **On one phone:** in Cook, after marking a dinner cooked, tap **Add a photo of your dinner** to take one or choose one from Photos. It shows only on that phone, labeled "Your photo". This is also the easiest way to take the built-in photos: shoot them in the app, then AirDrop them to the Mac with the right names.
+  The importer supports all 67 sample dinners. It checks each name, sizes the image for Xcode, and lists the IDs still missing a photo.
+- **On one phone:** in Cook, after marking a dinner cooked, tap **Add a photo of your dinner** to take one or choose one from Photos. It shows only on that phone, labeled "Your photo".
 
-## Cook them in five weeks
+## Five weeks of starter dinners
 
 Each week is five dinners that share groceries, so it fits the app's normal week. Plan any of these weeks by tapping Swap until these five are on the list.
 

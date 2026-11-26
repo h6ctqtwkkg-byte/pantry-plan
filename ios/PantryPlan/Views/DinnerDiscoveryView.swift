@@ -22,6 +22,7 @@ struct DinnerDiscoverySheet: View {
     @State private var busy = false
     @State private var issue: String?
     @State private var generation: GenerationRequest?
+    @State private var photoCredits: DinnerExamplePhoto?
     @State private var proposedTarget: String?
     @State private var searchTask: Task<Void, Never>?
 
@@ -47,6 +48,7 @@ struct DinnerDiscoverySheet: View {
         guard case .replace(let id) = effectiveTarget else { return nil }
         return SundayPilot.catalog.recipes.first { $0.id == id }
     }
+    private var canSuggestWeek: Bool { !isReplacing && (week.cooked ?? []).isEmpty }
 
     var body: some View {
         NavigationStack {
@@ -54,6 +56,16 @@ struct DinnerDiscoverySheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     input
                     if let currentRecipe { replacementContext(currentRecipe) }
+                    if canSuggestWeek && text.isEmpty && submittedText.isEmpty {
+                        Button(action: requestDifferentWeek) {
+                            if typeSize.isAccessibilitySize {
+                                Text("Suggest a week")
+                            } else {
+                                Label("Suggest a whole week", systemImage: "calendar")
+                            }
+                        }
+                        .buttonStyle(ChipStyle())
+                    }
                     if awaitingSearch {
                         Text("Search to see dinners for this request.")
                             .font(.subheadline).foregroundStyle(Color.inkSecondary)
@@ -86,7 +98,7 @@ struct DinnerDiscoverySheet: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color.canvas.ignoresSafeArea())
-            .navigationTitle(isReplacing ? "Swap a dinner" : "Find a dinner")
+            .navigationTitle(isReplacing ? "Swap a dinner" : "Find dinners")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
@@ -104,8 +116,10 @@ struct DinnerDiscoverySheet: View {
                             Button("Food at home", systemImage: "cabinet") { openPantry("") }
                             Button("Family dinners", systemImage: "heart") { text = "Family dinners"; submit(text) }
                             Button("Minimal cleanup", systemImage: "frying.pan") { text = "Minimal cleanup"; submit(text) }
-                            if (week.cooked ?? []).isEmpty {
-                                Button("Suggest a different week", systemImage: "calendar", action: requestDifferentWeek)
+                            if canSuggestWeek {
+                                if !text.isEmpty || !submittedText.isEmpty {
+                                    Button("Suggest a different week", systemImage: "calendar", action: requestDifferentWeek)
+                                }
                                 Button("Find a cheaper week", systemImage: "dollarsign", action: requestCheaperWeek)
                             }
                         }
@@ -124,6 +138,7 @@ struct DinnerDiscoverySheet: View {
             }
             .onChange(of: text) { if busy && awaitingSearch { cancelSearch() } }
             .onDisappear(perform: cancelSearch)
+            .sheet(item: $photoCredits) { photo in DinnerExamplePhotoCredits(photo: photo) }
             .sheet(item: $generation) { item in
                 DinnerIdeasSheet(week: week, initialText: item.text, replacementID: currentRecipe?.id,
                                  save: { updated in
@@ -142,14 +157,14 @@ struct DinnerDiscoverySheet: View {
                 .foregroundStyle(Color.ink)
                 .accessibilityAddTraits(.isHeader)
             HStack(spacing: 8) {
-                TextField("Try “under 20 minutes”", text: $text)
+                TextField("Describe the dinner you want", text: $text,
+                          prompt: Text("Try “under 20 minutes”").foregroundColor(.inkSecondary))
                     .focused($typing)
                     .submitLabel(.search)
                     .onSubmit { submit(text) }
                     .padding(.horizontal, 12)
                     .frame(minHeight: 48)
                     .inputField()
-                    .accessibilityLabel("Describe the dinner you want")
                 Button { submit(text) } label: {
                     Image(systemName: "magnifyingglass")
                         .font(.title3.weight(.semibold))
@@ -161,9 +176,16 @@ struct DinnerDiscoverySheet: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Search dinners")
             }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 6) { quickChoices }
-                VStack(alignment: .leading, spacing: 6) { quickChoices }
+            Group {
+                if typeSize.isAccessibilitySize {
+                    Menu("Filters") { quickChoices }
+                        .buttonStyle(ChipStyle())
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) { quickChoices }
+                        VStack(alignment: .leading, spacing: 6) { quickChoices }
+                    }
+                }
             }
             .padding(.top, 2)
         }
@@ -198,7 +220,7 @@ struct DinnerDiscoverySheet: View {
             let headerLayout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
                                                             : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
             headerLayout {
-                Text(onePick ? "Our pick" : "Dinner ideas")
+                Text(onePick ? "Our pick" : (submittedText.isEmpty && !isReplacing ? "Dinners for you" : "Dinner ideas"))
                     .font(.headline)
                     .foregroundStyle(Color.ink)
                     .accessibilityAddTraits(.isHeader)
@@ -221,9 +243,12 @@ struct DinnerDiscoverySheet: View {
 
     private func dinnerCard(_ item: DinnerRecommendation) -> some View {
         let details = DinnerDetails.samples[item.id]
+        let photo = DinnerSuggestionPhoto(recipeID: item.id)
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                                                   : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
         return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 12) {
-                DinnerPictureTile(recipeID: item.id, size: 52)
+            layout {
+                photo.picture(size: 88)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(item.recipe.name)
                         .font(.system(.headline, design: .rounded, weight: .bold))
@@ -237,9 +262,9 @@ struct DinnerDiscoverySheet: View {
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.inkSecondary)
                     }
+                    if let example = photo.example { creditButton(example) }
                 }
                 .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
             }
             Text(costNote(item))
                 .font(.subheadline.weight(.semibold))
@@ -259,6 +284,20 @@ struct DinnerDiscoverySheet: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.surface, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func creditButton(_ photo: DinnerExamplePhoto) -> some View {
+        Button {
+            photoCredits = photo
+        } label: {
+            Label("Example photo", systemImage: "info.circle")
+                .font(.footnote)
+                .foregroundStyle(Color.inkSecondary)
+                .frame(minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Opens the photo credit and license")
     }
 
     @ViewBuilder private func dinnerActions(_ item: DinnerRecommendation) -> some View {
@@ -304,7 +343,16 @@ struct DinnerDiscoverySheet: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("\(menu.slots.count) dinners for \(week.people)")
                 .font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
-            ForEach(menu.basket.meals, id: \.id) { meal in Text(meal.name).font(.subheadline) }
+            ForEach(Array(zip(menu.slots, menu.basket.meals)), id: \.0) { recipeID, meal in
+                let photo = DinnerSuggestionPhoto(recipeID: recipeID)
+                HStack(spacing: 10) {
+                    photo.picture(size: 48)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(meal.name).font(.subheadline)
+                        if let example = photo.example { creditButton(example) }
+                    }
+                }
+            }
             if let cost {
                 Text("\(formatCents(cost)) for the week · example prices").font(.subheadline.weight(.semibold))
                 if let current, current != cost {
@@ -362,8 +410,10 @@ struct DinnerDiscoverySheet: View {
                 Text("No dinners match yet.").font(.headline)
                 if !submittedText.isEmpty {
                     Button("See more dinner ideas") { text = ""; submit("") }.buttonStyle(ChipStyle())
+                } else if !isReplacing {
+                    Button("Browse all dinners", action: openManualPicker).buttonStyle(ChipStyle())
                 } else {
-                    Text("Browse the catalog to choose dinners yourself.")
+                    Text("Try another search or pick a different dinner to swap on Plan.")
                         .font(.subheadline).foregroundStyle(Color.inkSecondary)
                 }
             }
@@ -441,7 +491,7 @@ struct DinnerDiscoverySheet: View {
                 busy = false
             }
         } else if request.wholeWeek {
-            issue = "Search for one dinner here. Use Find a dinner on Plan to change the whole week."
+            issue = "Search for one dinner here. Use Find dinners for me on Plan to change the whole week."
         } else {
             do { recommendations = try DinnerDiscovery.recommendations(for: request, week: week, target: effectiveTarget, catalog: catalog) }
             catch { issue = error.localizedDescription }

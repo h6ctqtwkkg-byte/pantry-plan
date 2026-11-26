@@ -158,9 +158,10 @@ struct PlanScreen: View {
     @ViewBuilder private var discoveryButtons: some View {
         if canEditDinners {
             Button { discovery = DiscoveryRequest() } label: {
-                mastheadLabel("Find a dinner", symbol: "magnifyingglass")
+                mastheadLabel("Find dinners for me", symbol: "magnifyingglass")
             }
             .buttonStyle(ChipStyle())
+            .accessibilityHint("Shows dinner suggestions for your household")
         }
         Button { addingDinner = true } label: {
             mastheadLabel("Add your own", symbol: "plus")
