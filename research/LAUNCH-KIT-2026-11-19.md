@@ -1,5 +1,26 @@
 # Launch kit: real prices, testing, the App Store, partners, money
 
+## First App Store submission
+
+The intended public version is **Pantry Plan 1.0**, with English (U.S.) metadata and the Food & Drink category. Use `local.pantryplan.PantryPlan` for the app record. The public version should include the privacy policy under **Help and more** and use a release version of Xcode supported for App Store submissions. The existing local 1.0 (2) export predates the in-app policy and was built with an early Xcode 27 beta. [Apple submission requirements](https://developer.apple.com/app-store/submitting/)
+
+**Listing description**
+
+Plan a week of dinners and get one grocery list. Find ideas for your household or browse 67 dinners, preview the recipe, and pick what to make. Use the food you have and buy the rest in whole packages. In the store, check items off by aisle. If groceries are missing after pickup, see what you can make with what came home. Cook with one step at a time and use your Apple Watch to check the grocery list.
+
+Budget estimates use example prices. You can record what you actually paid. The core planner works without an account.
+
+**Review notes**
+
+The app opens to a sample week. Tap **Find dinners for me** in Plan, try “under 20 minutes,” then add a dinner. Tap **Use this week** to see Shop and check a grocery off. In Cook, pick a dinner and advance through the steps. Core features work without signing in or entering a payment method. In Shop, the Walmart option is a deliberate handoff and checkout happens with Walmart. iCloud list sharing and a Mac connection for Claude Haiku are optional. In Plan, open **Help and more → Privacy policy** to see the app’s data practices. The Watch checklist uses the paired iPhone’s list.
+
+**Media and support**
+
+- The staged screenshots are in `ios/build/AppStoreSubmission/iPhone/` and `ios/build/AppStoreSubmission/Watch/`. The six iPhone screenshots are 1320 × 2868 and the Watch screenshot is 416 × 496. They show simulator examples. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+- The support page needs a verified public contact. Useful topics include sample versus recorded prices, shopping checklist recovery, backups, photo removal and disconnecting optional services. Use **Help and more** as the starting point in the app.
+- Publish the privacy policy at a public URL before entering it in App Store Connect. Use the data practices in the in-app policy, identify the publisher and privacy contact, and confirm the policy’s retention and deletion statements for any hosted support or connected gateway. [Apple privacy requirements](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/)
+- Xcode’s validation attempt for 1.0 (2) encountered an App Store Connect authentication error. It reached the Apple Account sign-in prompt before registration or upload.
+
 ## November 26 rollout handoff
 
 - **Internal install.** The fixed household pilot is `pantry-plan-pilot-2026-11-26`, version 1.0 (1). Its signed package is in `ios/build/PilotRollout/PilotDistribution/`. Xcode’s archive validation found no App Store Connect record for `local.pantryplan.PantryPlan`. The record needs to be created before Apple can validate or process the upload. Use the signed development archive for registered-device testing.

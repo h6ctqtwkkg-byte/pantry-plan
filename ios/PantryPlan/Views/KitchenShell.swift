@@ -284,6 +284,12 @@ private struct LibrarySheet: View {
                         LibraryRow(symbol: "questionmark.circle", title: "How Pantry Plan works",
                                    detail: "A short guide to planning, shopping and cooking")
                     }
+                    NavigationLink {
+                        AppPrivacyPolicyView()
+                    } label: {
+                        Label("Privacy policy", systemImage: "hand.raised")
+                            .frame(minHeight: 44)
+                    }
                 }
                 .listRowBackground(Color.surface)
                 Section {

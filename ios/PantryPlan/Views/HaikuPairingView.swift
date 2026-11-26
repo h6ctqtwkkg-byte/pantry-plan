@@ -14,7 +14,7 @@ struct HaikuPairingView: View {
                     SecureField("Paste the pairing link", text: $code)
                         .accessibilityLabel("Pairing link from your Mac")
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    Button(checking ? "Checking connection…" : "Save pairing") {
+                    Button(checking ? "Checking connection…" : "Allow Claude Haiku and pair") {
                         checking = true
                         error = nil
                         let input = code
@@ -31,7 +31,7 @@ struct HaikuPairingView: View {
                     .disabled(checking || code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     if let error { Text(error).font(.footnote).foregroundStyle(Color.danger) }
                 } footer: {
-                    Text("The link lasts for this Mac session. Your Anthropic API key stays on the Mac.")
+                    Text("Pairing allows Pantry Plan to send dinner requests and the recipe or grocery details needed to answer them to your Mac and Anthropic’s Claude Haiku. The link lasts for this Mac session. Your Anthropic API key stays on the Mac.")
                 }
             }
             .screenBackground()
