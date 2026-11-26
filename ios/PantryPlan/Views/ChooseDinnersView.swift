@@ -5,6 +5,7 @@ import SwiftUI
 /// prices), and one button makes them the week. Headings and filters keep 40-plus dinners scannable.
 struct ChooseDinnersSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     let week: SundayWeek
     let apply: ([String]) -> Void
 
@@ -75,12 +76,26 @@ struct ChooseDinnersSheet: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(Filter.allCases) { item in
-                                Button(item.rawValue) { filter = item }
-                                    .buttonStyle(ChipStyle(filled: filter == item))
-                                    .accessibilityAddTraits(filter == item ? .isSelected : [])
+                    if typeSize.isAccessibilitySize {
+                        Menu {
+                            Picker("Filter dinners", selection: $filter) {
+                                ForEach(Filter.allCases) { item in Text(item.rawValue).tag(item) }
+                            }
+                        } label: {
+                            Text("Filter: \(filter.rawValue)")
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .buttonStyle(ChipStyle())
+                        DisclosureGroup("Cost estimate") { costNote }
+                            .font(.footnote.weight(.semibold))
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(Filter.allCases) { item in
+                                    Button(item.rawValue) { filter = item }
+                                        .buttonStyle(ChipStyle(filled: filter == item))
+                                        .accessibilityAddTraits(filter == item ? .isSelected : [])
+                                }
                             }
                         }
                     }
@@ -102,13 +117,21 @@ struct ChooseDinnersSheet: View {
             .scrollContentBackground(.hidden)
             .background(Color.canvas.ignoresSafeArea())
             .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
-            .navigationTitle("Choose dinners").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(typeSize.isAccessibilitySize ? "Dinners" : "Choose dinners").navigationBarTitleDisplayMode(.inline)
             .sheet(item: $preview) { recipe in
                 CatalogDinnerPreview(recipe: recipe, people: week.people,
                                      actionTitle: actionTitle(recipe.id), selectionAction: { toggle(recipe.id) })
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                if typeSize.isAccessibilitySize {
+                    ToolbarItem(placement: .principal) {
+                        Text("Dinners")
+                            .font(.headline)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Clear") { withAnimation(.snappy) { chosen = chosen.filter(cooked.contains) } }
                         .disabled(chosen.allSatisfy(cooked.contains))
@@ -121,9 +144,12 @@ struct ChooseDinnersSheet: View {
     private func row(_ recipe: Recipe) -> some View {
         let isChosen = chosen.contains(recipe.id)
         let photo = DinnerSuggestionPhoto(recipeID: recipe.id)
-        return HStack(spacing: 8) {
+        let content = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 8) {
             Button { toggle(recipe.id) } label: {
-                HStack(spacing: 12) {
+                content {
                     photo.picture(size: 52)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 5) {
@@ -144,10 +170,12 @@ struct ChooseDinnersSheet: View {
                             Text("You chose never to have this suggested").font(.caption).foregroundStyle(Color.inkSecondary)
                         }
                     }
-                    Spacer(minLength: 0)
-                    Image(systemName: isChosen ? "checkmark.circle.fill" : "plus.circle")
-                        .font(.title3).foregroundStyle(actionTitle(recipe.id) == nil ? Color.inkSecondary : Color.action)
-                        .accessibilityHidden(true)
+                    if !typeSize.isAccessibilitySize {
+                        Spacer(minLength: 0)
+                        Image(systemName: isChosen ? "checkmark.circle.fill" : "plus.circle")
+                            .font(.title3).foregroundStyle(actionTitle(recipe.id) == nil ? Color.inkSecondary : Color.action)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
@@ -157,6 +185,7 @@ struct ChooseDinnersSheet: View {
             .accessibilityAddTraits(isChosen ? .isSelected : [])
             Button { preview = recipe } label: {
                 Image(systemName: "info.circle").font(.title3)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -174,8 +203,7 @@ struct ChooseDinnersSheet: View {
         return chosen.count < DinnerLimits.maxDinners ? "Add to selection" : nil
     }
 
-    /// The count, the cost of exactly these dinners at example prices, and the one button.
-    private var bottomBar: some View {
+    private var costNote: some View {
         let menu = chosen.isEmpty ? nil : try? SundayPilot.quote(slots: chosen, people: week.people, budgetCents: week.budgetCents, pantry: week.pantry)
         let summary: String = {
             guard let menu else { return "Pick at least one dinner" }
@@ -184,10 +212,15 @@ struct ChooseDinnersSheet: View {
             let fit = difference >= 0 ? "\(formatCents(difference)) under" : "\(formatCents(-difference)) over"
             return "About \(formatCents(cents)) · \(fit) your \(formatCents(week.budgetCents)) budget"
         }()
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(summary + (menu == nil ? "" : " (example prices)"))
-                .font(.footnote.weight(.semibold)).foregroundStyle(Color.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+        return Text(summary + (menu == nil ? "" : " (example prices)"))
+            .font(.footnote.weight(.semibold)).foregroundStyle(Color.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Keep the commit action visible without the estimate taking over the list at large sizes.
+    private var bottomBar: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if !typeSize.isAccessibilitySize { costNote }
             Button {
                 apply(chosen)
                 dismiss()
@@ -215,6 +248,7 @@ struct ChooseDinnersSheet: View {
 
 private struct CatalogDinnerPreview: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var credits: DinnerExamplePhoto?
     let recipe: Recipe
     let people: Int
@@ -247,7 +281,16 @@ private struct CatalogDinnerPreview: View {
                 Section("Ingredients") {
                     ForEach((scaled ?? recipe).ingredients, id: \.ingredientId) { item in
                         if let ingredient = catalog.ingredients.first(where: { $0.id == item.ingredientId }) {
-                            LabeledContent(ingredient.name, value: fractional[item.ingredientId] ?? qtyText(item.qty, ingredient.unit, ingredientID: ingredient.id))
+                            let amount = fractional[item.ingredientId] ?? qtyText(item.qty, ingredient.unit, ingredientID: ingredient.id)
+                            if typeSize.isAccessibilitySize {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(ingredient.name)
+                                    Text(amount).foregroundStyle(Color.inkSecondary)
+                                }
+                                .accessibilityElement(children: .combine)
+                            } else {
+                                LabeledContent(ingredient.name, value: amount)
+                            }
                         }
                     }
                 }
@@ -264,7 +307,17 @@ private struct CatalogDinnerPreview: View {
             .navigationTitle("Dinner preview")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $credits) { DinnerExamplePhotoCredits(photo: $0) }
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
+                if typeSize.isAccessibilitySize {
+                    ToolbarItem(placement: .principal) {
+                        Text("Preview")
+                            .font(.headline)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+            }
             .safeAreaInset(edge: .bottom) {
                 if let actionTitle {
                     Button(actionTitle) { selectionAction(); dismiss() }

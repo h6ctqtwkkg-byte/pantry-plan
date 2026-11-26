@@ -47,12 +47,21 @@ struct PlanScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Order follows the questions people bring: what do I do, what are we eating, does it fit, what next.
-                masthead
-                rhythmMoment
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { discoveryButtons }
+                if typeSize.isAccessibilitySize {
+                    Kicker("This week")
                     VStack(alignment: .leading, spacing: 8) { discoveryButtons }
+                    rhythmMoment
+                    householdControls
+                } else {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Kicker("This week")
+                        householdControls
+                    }
+                    rhythmMoment
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { discoveryButtons }
+                        VStack(alignment: .leading, spacing: 8) { discoveryButtons }
+                    }
                 }
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) { weekTools }
@@ -209,9 +218,8 @@ struct PlanScreen: View {
 
     // MARK: Sections
 
-    private var masthead: some View {
+    private var householdControls: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Kicker("This week")
             // The two choices that matter most, as one sentence you can tap: "5 dinners for 2 people".
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) { headline(inline: true) }
@@ -380,7 +388,10 @@ struct PlanScreen: View {
             symbol = "frying.pan"
             action = { if let nextID { openCook(nextID) } }
         }
+        let nextAction = Button(action: action) { Label(actionTitle, systemImage: symbol) }
+            .buttonStyle(KitchenPrimaryStyle())
         return VStack(alignment: .leading, spacing: 8) {
+            if typeSize.isAccessibilitySize { nextAction }
             VStack(alignment: .leading, spacing: 3) {
                 Text(shoppingEstimate.map { cents in
                     week.pickup == nil ? "\(formatCents(cents)) for the week · example prices" :
@@ -403,8 +414,7 @@ struct PlanScreen: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            Button(action: action) { Label(actionTitle, systemImage: symbol) }
-                .buttonStyle(KitchenPrimaryStyle())
+            if !typeSize.isAccessibilitySize { nextAction }
             if step == .plan && !week.suggestions.isEmpty {
                 Button { pantryRequest = PlanPantryRequest(search: "") } label: {
                     Label("Check last week’s leftovers", systemImage: "cabinet")

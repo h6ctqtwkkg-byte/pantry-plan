@@ -100,13 +100,20 @@ struct MeterBar: View {
 /// Large filled action with an icon. Used for Generate and Send.
 struct KitchenPrimaryStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        let shape = typeSize.isAccessibilitySize ? AnyShape(RoundedRectangle(cornerRadius: 18)) : AnyShape(Capsule())
+        return Group {
+            if typeSize.isAccessibilitySize { configuration.label.labelStyle(.titleOnly) }
+            else { configuration.label }
+        }
             .font(.system(.headline, design: .rounded, weight: .bold))
             .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 16)
-            .background(isEnabled ? Color.actionFill : Color.surface, in: Capsule())
+            .background(isEnabled ? Color.actionFill : Color.surface, in: shape)
             .foregroundStyle(isEnabled ? Color.onAction : Color.inkSecondary)
             .opacity(configuration.isPressed ? 0.8 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
@@ -115,17 +122,20 @@ struct KitchenPrimaryStyle: ButtonStyle {
 
 /// Small capsule actions on dinner tiles and in toolbars.
 struct ChipStyle: ButtonStyle {
+    @Environment(\.dynamicTypeSize) private var typeSize
     var filled = false
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        let shape = typeSize.isAccessibilitySize ? AnyShape(RoundedRectangle(cornerRadius: 14)) : AnyShape(Capsule())
+        return configuration.label
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 14)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 6 : 0)
             .frame(minHeight: 44)
-            .background(filled ? Color.actionFill : Color.canvas, in: Capsule())
-            .overlay(Capsule().strokeBorder(filled ? Color.clear : Color.hairline, lineWidth: 1))
+            .background(filled ? Color.actionFill : Color.canvas, in: shape)
+            .overlay(shape.stroke(filled ? Color.clear : Color.hairline, lineWidth: 1))
             .foregroundStyle(filled ? Color.onAction : Color.action)
             .opacity(configuration.isPressed ? 0.7 : 1)
-            .contentShape(Capsule())
+            .contentShape(shape)
     }
 }
 

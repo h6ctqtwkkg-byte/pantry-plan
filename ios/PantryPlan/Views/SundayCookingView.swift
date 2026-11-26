@@ -31,9 +31,15 @@ struct CookScreen: View {
     var body: some View {
         let _ = photoRevision
         VStack(spacing: 0) {
-            if !week.slots.isEmpty { weekProgress }
-            dinnerStrip
+            if !typeSize.isAccessibilitySize {
+                if !week.slots.isEmpty { weekProgress }
+                dinnerStrip
+            }
             ScrollView {
+                if typeSize.isAccessibilitySize && !week.slots.isEmpty {
+                    weekProgress
+                    dinnerMenu
+                }
                 if let id = recipeID, let recipe = week.recipe(for: id) {
                     recipeBody(recipe)
                 } else {
@@ -125,11 +131,43 @@ struct CookScreen: View {
         }
     }
 
+    private var dinnerMenu: some View {
+        Menu {
+            ForEach(week.slots, id: \.self) { id in
+                if let recipe = week.recipe(for: id) {
+                    Button {
+                        selection = id
+                    } label: {
+                        if id == recipeID { Label(recipe.name, systemImage: "checkmark") }
+                        else { Text(recipe.name) }
+                    }
+                    .accessibilityValue(week.cooked?.contains(id) == true ? "Cooked" : "")
+                }
+            }
+        } label: {
+            Label("Choose dinner", systemImage: "chevron.down")
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(ChipStyle())
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 10)
+    }
+
+    private var makeAnotherDinner: some View {
+        Button { showAfterShopping = true } label: {
+            Label("Make another dinner", systemImage: "arrow.triangle.2.circlepath")
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(ChipStyle())
+    }
+
     @ViewBuilder private func recipeBody(_ recipe: Recipe) -> some View {
         let steps = sundayCookingSteps(recipe.id)
         let current = min(step, max(steps.count - 1, 0))
         let missing = (try? week.missingForDinner(recipe.id)) ?? []
         let cooked = week.cooked?.contains(recipe.id) == true
+        let canReplace = !cooked && week.slots.contains(recipe.id)
         VStack(alignment: .leading, spacing: 20) {
             if let photo = DinnerPhotos.photo(recipe.id) {
                 // A real photo of this recipe, labeled with whose it is.
@@ -155,23 +193,21 @@ struct CookScreen: View {
             if !missing.isEmpty {
                 WarningText(text: "Still needed for this dinner: " + missing.map { $0.name.lowercased() }.formatted(.list(type: .and)) + ".")
             }
-            if !cooked && week.slots.contains(recipe.id) {
-                Button { showAfterShopping = true } label: {
-                    Label("Make another dinner", systemImage: "arrow.triangle.2.circlepath")
-                        .fixedSize(horizontal: false, vertical: true)
-                }.buttonStyle(ChipStyle())
-            }
+            if canReplace && (!typeSize.isAccessibilitySize || !missing.isEmpty) { makeAnotherDinner }
             if !steps.isEmpty {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack {
                         Kicker("Step \(current + 1) of \(steps.count)", color: .cookSecondary)
                         Spacer()
-                        HStack(spacing: 6) {
-                            ForEach(steps.indices, id: \.self) { i in
-                                Capsule().fill(i <= current ? Color.actionFill : Color.cookSecondary.opacity(0.35))
-                                    .frame(width: i == current ? 22 : 10, height: 8)
+                        if !typeSize.isAccessibilitySize {
+                            HStack(spacing: 6) {
+                                ForEach(steps.indices, id: \.self) { i in
+                                    Capsule().fill(i <= current ? Color.actionFill : Color.cookSecondary.opacity(0.35))
+                                        .frame(width: i == current ? 22 : 10, height: 8)
+                                }
                             }
-                        }.accessibilityHidden(true)
+                            .accessibilityHidden(true)
+                        }
                     }
                     Text(steps[current])
                         .font(.system(.title2, design: .rounded, weight: .semibold))
@@ -210,6 +246,7 @@ struct CookScreen: View {
                 }
                 .padding(18)
                 .background(Color.cookCard, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                if canReplace && typeSize.isAccessibilitySize && missing.isEmpty { makeAnotherDinner }
                 DisclosureGroup("All steps", isExpanded: $showAllSteps) {
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(Array(steps.enumerated()), id: \.offset) { index, text in

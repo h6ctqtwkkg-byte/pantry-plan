@@ -25,6 +25,10 @@ The fixed pilot source is `pantry-plan-pilot-2026-11-26` (`c113d41`). The roadma
 
 The comparison build passed Xcode’s simulator build and 224 native tests, including the local gateway test with a simulated AI provider. The simulator kept the saved week during upgrade and preserved Tuesday when replacing its dinner. The web suite passed 228 tests.
 
+The accessibility pass checked the default layout in light mode and the largest accessibility text size in dark mode with Increase Contrast on. Dinner discovery stays near the top of Plan. Browse keeps its selection button visible and puts the estimate in an expandable section. Shop stacks the shopping routes, and Cook offers a dinner menu above the recipe. On the simulator, the Chicken filter showed matching dinners, adding a recipe from its preview updated the draft, switching shopping routes worked, and the Cook menu opened a different recipe.
+
+The latest comparison passed 30 focused regression tests. The signed comparison export is version 1.0 (2) in `ios/build/PilotRollout/ComparisonDistribution/`. The version 1.0 (1) household pilot remains the fixed candidate.
+
 | # | Priority | Result and remaining evidence |
 | --- | --- | --- |
 | 1 | Lock a pilot build | Tagged the source with the new icon, dinner finder, and food photos. Built the simulator version and exported a signed App Store Connect package for the fixed pilot. |
@@ -43,7 +47,7 @@ The comparison build passed Xcode’s simulator build and 224 native tests, incl
 | 14 | Add meals households actually ask for | Prepared recipe validation and photo intake for the next batch. Choose dishes from observed pilot requests so the additions fill a real gap. |
 | 15 | Prove shared lists and data recovery | Kitchen backups now round-trip the current grocery checks. Schedule and checked grocery data are validated on import. Two physical iPhones and signed CloudKit access are needed to test shared lists. |
 | 16 | Set up beta feedback and release checks | Added local, opt-in milestone counts and a user-controlled summary share under Help and more. Prepared the beta setup and support checklist. |
-| 17 | Run a two-week TestFlight beta | Exported the signed pilot package locally and prepared tester instructions and group criteria. Upload, beta review, recruitment, and the two-week trial are pending. |
+| 17 | Run a two-week TestFlight beta | Exported the signed pilot package locally and prepared tester instructions and group criteria. Xcode found no App Store Connect record for the app’s bundle ID. Registration, upload, beta review, recruitment, and the two-week trial are pending. |
 | 18 | Test where AI adds value | Ran all 12 offline fixture cases with the automated checks passing. A live trial requires real requests with human recipe review, authorized access, and an agreed spending cap. |
 | 19 | Test willingness to pay | The proposed $9 Starter Pack and sample storefront are ready for kitchen validation. Paid orders, refunds, and whether buyers use both weeks are future observations. |
 | 20 | Prepare a small App Store launch | Updated listing copy, screenshot topics, privacy review and audience plan. Public release depends on repeat use, a support path, and the owner’s publication decision. |

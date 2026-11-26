@@ -152,23 +152,38 @@ struct ShopScreen: View {
 
     /// Two plain choices instead of one screen that does both.
     private var routePicker: some View {
-        HStack(spacing: 6) {
+        let stacked = typeSize >= .xxLarge
+        let layout = stacked
+            ? AnyLayout(VStackLayout(spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 6))
+        let background = stacked
+            ? AnyShape(RoundedRectangle(cornerRadius: 20))
+            : AnyShape(Capsule())
+        return layout {
             routeButton("store", title: "In the store", symbol: "cart")
             routeButton("walmart", title: "Order on Walmart", symbol: "iphone")
         }
         .padding(6)
-        .background(Color.surface, in: Capsule())
+        .background(Color.surface, in: background)
     }
 
     private func routeButton(_ id: String, title: String, symbol: String) -> some View {
         let selected = route == id
-        return Button { withAnimation(.snappy) { route = id } } label: {
-            Label(title, systemImage: symbol)
-                .font(.subheadline.weight(.bold))
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .foregroundStyle(selected ? Color.onAction : Color.ink)
-                .background(selected ? Color.actionFill : Color.clear, in: Capsule())
-                .contentShape(Capsule())
+        let stacked = typeSize >= .xxLarge
+        let shape = stacked ? AnyShape(RoundedRectangle(cornerRadius: 16)) : AnyShape(Capsule())
+        return Button { withAnimation(reduceMotion ? nil : .snappy) { route = id } } label: {
+            Group {
+                if typeSize.isAccessibilitySize { Text(title) }
+                else { Label(title, systemImage: symbol) }
+            }
+            .font(.subheadline.weight(.bold))
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, stacked ? 12 : 0)
+            .padding(.vertical, stacked ? 8 : 0)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: stacked ? .leading : .center)
+            .foregroundStyle(selected ? Color.onAction : Color.ink)
+            .background(selected ? Color.actionFill : Color.clear, in: shape)
+            .contentShape(shape)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
@@ -176,12 +191,20 @@ struct ShopScreen: View {
 
     @ViewBuilder private func storeRoute(_ menu: SundayMenu, record: SundayShoppingRecord, lines: [BasketLine], total: Int, done: Int) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("\(done)").font(.system(size: min(countSize, 88), weight: .black, design: .rounded))
-                    .monospacedDigit().foregroundStyle(Color.ink)
-                    .contentTransition(.numericText(value: Double(done)))
-                Text("of \(total) in your cart")
-                    .font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(Color.inkSecondary)
+            Group {
+                if typeSize.isAccessibilitySize {
+                    Text("\(done) of \(total) in your cart")
+                        .font(.system(.headline, design: .rounded, weight: .bold))
+                        .foregroundStyle(Color.ink)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text("\(done)").font(.system(size: min(countSize, 88), weight: .black, design: .rounded))
+                            .monospacedDigit().foregroundStyle(Color.ink)
+                            .contentTransition(.numericText(value: Double(done)))
+                        Text("of \(total) in your cart")
+                            .font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(Color.inkSecondary)
+                    }
+                }
             }
             .animation(reduceMotion ? nil : .snappy(duration: 0.35), value: done)
             .accessibilityElement(children: .combine)
@@ -313,26 +336,30 @@ struct ShopScreen: View {
     private func shopRow(_ line: BasketLine, checked: Bool, menu: SundayMenu) -> some View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            withAnimation(.snappy) {
+            withAnimation(reduceMotion ? nil : .snappy) {
                 update(menu) {
                     if $0.checked.contains(line.id) { $0.checked.remove(line.id) } else { $0.checked.insert(line.id) }
                 }
             }
         } label: {
             HStack(spacing: 14) {
-                Text("\(line.packages)×")
-                    .font(.system(.title3, design: .rounded, weight: .black)).monospacedDigit()
-                    .foregroundStyle(checked ? Color.inkSecondary : Color.ink)
-                    .frame(minWidth: 48, minHeight: 48)
-                    .background(checked ? Color.clear : Color.canvas, in: Circle())
+                if !typeSize.isAccessibilitySize {
+                    Text("\(line.packages)×")
+                        .font(.system(.title3, design: .rounded, weight: .black)).monospacedDigit()
+                        .foregroundStyle(checked ? Color.inkSecondary : Color.ink)
+                        .frame(minWidth: 48, minHeight: 48)
+                        .background(checked ? Color.clear : Color.canvas, in: Circle())
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(line.name).font(.system(.title3, weight: .semibold))
                         .strikethrough(checked).foregroundStyle(checked ? Color.inkSecondary : Color.ink)
-                    Text(line.packageLabel).font(.subheadline).foregroundStyle(Color.inkSecondary)
+                    Text(typeSize.isAccessibilitySize ? "\(line.packages) × \(line.packageLabel)" : line.packageLabel)
+                        .font(.subheadline).foregroundStyle(Color.inkSecondary)
                 }
                 Spacer(minLength: 8)
                 Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                    .font(.title).foregroundStyle(checked ? Color.action : Color.inputEdge)
+                    .font(.title).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    .foregroundStyle(checked ? Color.action : Color.inputEdge)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
