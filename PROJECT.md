@@ -355,3 +355,9 @@ Checks: host logic tests 194 run, 1 skip, 0 failures (ChooseDinnersTests new); i
 ## November 25, 2026 — native household sprint
 
 The iPhone app now opens with a suggested week, on-device dinner discovery, and **Add your own**. Dinner and week previews show the deterministic whole-package effect at example prices. The catalog contains 67 sample dinners. Households can attach a recipe reference photo, review previous plans, confirm packages that came home and see options for changing dinner with the groceries available. See [the sprint log](SPRINT-LOG.md), [the before-and-after simulator captures](captures/sprint-2026-11-25/README.md), and [the pilot guide](research/HOUSEHOLD-SPRINT-PILOT.md).
+
+## November 26, 2026 — logo and app icon
+
+The owner chose concept B from three logo directions: a fork set beside a plate makes the P. The polished mark, custom lettering and app icon are in [brand/](brand/README.md) as editable SVGs, with opaque 1024 × 1024 sRGB PNGs for light and dark. The iPhone app icon set uses those PNGs (light, plus a dark appearance). The Watch app now has its own icon set with the light PNG, named in its Debug and Release configurations (`ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`). `scripts/make-icons.js` now draws the website icons and favicon from the same geometry, and the service worker cache moved to `pantry-plan-v1.0.5` so installed copies fetch them.
+
+Checks: Xcode-beta's `actool` compiled both asset catalogs with no warnings; the Watch target alone built for the watchOS SDK with the icon in its `Assets.car`; the generated web icons match Chrome renders of the brand SVG (mean difference under 0.3 of 255); 228 Node tests passed. The full iPhone app was not built, and nothing ran on a simulator or device. Nothing committed.

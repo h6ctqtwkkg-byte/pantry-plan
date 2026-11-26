@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590.4" height="672" viewBox="13.1 8 73.8 84">
+  <title>Pantry Plan mark</title>
+  <!-- A fork set beside a plate makes the P. Drawn on a 100-unit grid.
+       The fork's shoulders follow a circle 3.5 units outside the plate, so the gap stays even.
+       Ink #1B1A17 · Cream #FFFDF8 · Saffron #FFE596 -->
+  <circle id="plate-well" cx="58.9" cy="36" r="15.9" fill="#FFE596"/>
+  <path id="plate" fill="#1B1A17" fill-rule="evenodd" d="M31.9 36 A27 27 0 1 0 85.9 36 A27 27 0 1 0 31.9 36 Z M43.4 36 A15.5 15.5 0 1 0 74.4 36 A15.5 15.5 0 1 0 43.4 36 Z"/>
+  <path id="fork" fill="#1B1A17" d="M14.1 11 A2 2 0 0 1 18.1 11 V22.2 A1.4 1.4 0 0 0 20.9 22.2 V11 A2 2 0 0 1 24.9 11 V22.2 A1.4 1.4 0 0 0 27.7 22.2 V11 A2 2 0 0 1 31.7 11 V21.62 A2.5 2.5 0 0 1 31.45 22.71 A30.5 30.5 0 0 0 28.4 36 V85.5 A5.5 5.5 0 0 1 17.4 85.5 V36 A30.5 30.5 0 0 0 14.35 22.71 A2.5 2.5 0 0 1 14.1 21.62 Z"/>
+</svg>

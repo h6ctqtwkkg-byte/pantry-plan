@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Pantry Plan app icon</title>
+  <!-- Pantry Plan app icon, light: saffron field, ink fork and plate, cream plate well.
+       Full-bleed square: iOS rounds the corners itself, so none are drawn here.
+       The mark is drawn on a 100-unit grid, scaled 7.2x, and dropped 1.5 units so the
+       top-heavy P sits optically centred. Ink #1B1A17 · Cream #FFFDF8 · Saffron #FFE596 -->
+  <rect id="background" width="1024" height="1024" fill="#FFE596"/>
+  <g id="mark" transform="translate(152 162.8) scale(7.2)">
+    <circle id="plate-well" cx="58.9" cy="36" r="15.9" fill="#FFFDF8"/>
+    <path id="plate" fill="#1B1A17" fill-rule="evenodd" d="M31.9 36 A27 27 0 1 0 85.9 36 A27 27 0 1 0 31.9 36 Z M43.4 36 A15.5 15.5 0 1 0 74.4 36 A15.5 15.5 0 1 0 43.4 36 Z"/>
+    <path id="fork" fill="#1B1A17" d="M14.1 11 A2 2 0 0 1 18.1 11 V22.2 A1.4 1.4 0 0 0 20.9 22.2 V11 A2 2 0 0 1 24.9 11 V22.2 A1.4 1.4 0 0 0 27.7 22.2 V11 A2 2 0 0 1 31.7 11 V21.62 A2.5 2.5 0 0 1 31.45 22.71 A30.5 30.5 0 0 0 28.4 36 V85.5 A5.5 5.5 0 0 1 17.4 85.5 V36 A30.5 30.5 0 0 0 14.35 22.71 A2.5 2.5 0 0 1 14.1 21.62 Z"/>
+  </g>
+</svg>

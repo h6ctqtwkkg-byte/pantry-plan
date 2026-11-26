@@ -102,7 +102,7 @@ ios/
     Core/Store.swift                    port of src/store.js incl. QA-002 rules; web-compatible JSON
     Core/SampleData.swift               same 7 unvalidated recipes / 18 fictional products as the web app
     Views/                              Plan, Shop, Pantry, Prices (+ editor), Weeks (+ detail), Settings, shared views
-    Assets.xcassets                     AppIcon (1024 px, generated from the web icon artwork), AccentColor
+    Assets.xcassets                     AppIcon (1024 px light + dark, copies of brand/ PNGs), AccentColor
   PantryPlanTests/                      XCTest: Engine, Planner, Store, AppModel, web backup fixture
   scripts/build-and-test.sh
   scripts/diagnose-tests.sh             diagnostic only (test-session stall)

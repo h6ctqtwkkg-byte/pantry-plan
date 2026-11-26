@@ -3,7 +3,7 @@
 // never written to Cache Storage. Other requests pass through untouched.
 // Update strategy: bump VERSION when shipped files change. The new worker installs,
 // then waits; the page shows "Update ready" and the user chooses when to reload.
-const VERSION = 'pantry-plan-v1.0.4';
+const VERSION = 'pantry-plan-v1.0.5';
 const ASSETS = [
   './',
   './index.html',

@@ -1,16 +1,21 @@
-// Generates the app icons with Node built-ins only (zlib PNG encoder, 4x supersampling).
+// Generates the web app icons with Node built-ins only (zlib PNG encoder, 8x8 supersampling).
 // Run: node scripts/make-icons.js   -> icons/*.png and icons/icon.svg
+//
+// The artwork is the Pantry Plan logo from brand/: a fork set beside a plate makes the P.
+// icon.svg is brand/pantry-plan-app-icon.svg with rounded corners. The PNGs are drawn from
+// the same geometry, written out below: a 100-unit grid, scaled 7.2x on a 1024 canvas and
+// dropped 1.5 units. If the brand file's geometry changes, change these numbers too.
 import { deflateSync } from 'node:zlib';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const out = fileURLToPath(new URL('../icons/', import.meta.url));
+const brandIcon = fileURLToPath(new URL('../brand/pantry-plan-app-icon.svg', import.meta.url));
 mkdirSync(out, { recursive: true });
 
-const FOREST = [0x23, 0x4d, 0x36];
-const CREAM = [0xf6, 0xef, 0xdf];
-const LEAF = [0x5f, 0x9a, 0x6a];
-const CLAY = [0xc2, 0x6b, 0x43];
+const INK = [0x1b, 0x1a, 0x17];
+const CREAM = [0xff, 0xfd, 0xf8];
+const SAFFRON = [0xff, 0xe5, 0x96];
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -24,20 +29,21 @@ function chunk(type, data) {
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
   return Buffer.concat([len, td, crc]);
 }
+// pixel(u, v) returns [r, g, b] or null (transparent) for a point in the unit square.
 function png(size, pixel) {
+  const S = 8;
   const raw = Buffer.alloc(size * (size * 4 + 1));
-  const S = 4;
   for (let y = 0; y < size; y++) {
     raw[y * (size * 4 + 1)] = 0;
     for (let x = 0; x < size; x++) {
-      let r = 0; let g = 0; let b = 0; let a = 0;
+      let r = 0; let g = 0; let b = 0; let k = 0;
       for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
         const c = pixel((x + (sx + 0.5) / S) / size, (y + (sy + 0.5) / S) / size);
-        if (c) { r += c[0]; g += c[1]; b += c[2]; a += c[3] ?? 255; }
+        if (c) { r += c[0]; g += c[1]; b += c[2]; k += 1; }
       }
       const o = y * (size * 4 + 1) + 1 + x * 4;
-      const n = S * S;
-      raw[o] = r / n; raw[o + 1] = g / n; raw[o + 2] = b / n; raw[o + 3] = a / n;
+      if (k) { raw[o] = Math.round(r / k); raw[o + 1] = Math.round(g / k); raw[o + 2] = Math.round(b / k); }
+      raw[o + 3] = Math.round((255 * k) / (S * S));
     }
   }
   const ihdr = Buffer.alloc(13);
@@ -46,42 +52,76 @@ function png(size, pixel) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-// Artwork in unit coordinates: a cream bowl (half circle + rim) with a leaf and a clay dot.
-function art(u, v, inset) {
-  const s = (t) => (t - 0.5) / inset + 0.5; // scale artwork toward center for maskable safe zone
-  const x = s(u); const y = s(v);
-  // leaf: rotated ellipse above bowl
-  const lx = x - 0.56; const ly = y - 0.36; const ang = -0.6;
-  const rx = lx * Math.cos(ang) - ly * Math.sin(ang); const ry = lx * Math.sin(ang) + ly * Math.cos(ang);
-  if ((rx / 0.17) ** 2 + (ry / 0.075) ** 2 <= 1) return LEAF;
-  // clay tomato
-  if ((x - 0.38) ** 2 + (y - 0.42) ** 2 <= 0.075 ** 2) return CLAY;
-  // bowl rim
-  if (y >= 0.5 && y <= 0.545 && x >= 0.2 && x <= 0.8) return CREAM;
-  // bowl body
-  if (y > 0.545 && (x - 0.5) ** 2 + (y - 0.545) ** 2 <= 0.27 ** 2) return CREAM;
-  return null;
+// The mark on its 100-unit grid (brand/README.md explains the rules).
+const tine = 4; const slot = 2.8; const tineTop = 9; const handle = 11; const handleEnd = 91;
+const plateR = 27; const rim = 11.5; const gap = 3.5; const fillet = 2.5;
+const hw = (3 * tine + 2 * slot) / 2; // half the width across the tines
+const hh = handle / 2;
+const Rc = plateR + gap; // the fork's shoulders follow this circle, so the gap stays even
+const fx = 50 - (hw + hh + gap + 2 * plateR) / 2 + hw; // fork axis; the mark is centred on the grid
+const pcx = fx + hh + Rc; const pcy = tineTop + plateR; // plate centre; its top is level with the tines
+const Ri = plateR - rim;
+const y1 = pcy - Math.sqrt(Rc ** 2 - (pcx - (fx + hw)) ** 2); // slot bottoms
+const xr = fx + hw;
+const yf = pcy - Math.sqrt((Rc + fillet) ** 2 - (pcx - xr + fillet) ** 2); // the softened corner starts
+const Ty = pcy + ((yf - pcy) * Rc) / (Rc + fillet); // and meets the shoulder circle
+
+// Right edge of the fork's head at height y; the left edge mirrors it about the fork axis.
+function shoulder(y) {
+  if (y <= yf) return xr;
+  if (y < Ty) return xr - fillet + Math.sqrt(Math.max(0, fillet ** 2 - (y - yf) ** 2));
+  return pcx - Math.sqrt(Math.max(0, Rc ** 2 - (y - pcy) ** 2));
 }
 
-function roundedBg(u, v, r) {
+function inFork(x, y) {
+  if (y >= pcy) { // handle, with a round end
+    const end = handleEnd - hh;
+    return Math.abs(x - fx) <= hh && (y <= end || (x - fx) ** 2 + (y - end) ** 2 <= hh * hh);
+  }
+  if (Math.abs(x - fx) > shoulder(y) - fx) return false;
+  const tr = tine / 2; const sr = slot / 2; const tt = tineTop + tr; const left = fx - hw;
+  if (y < tt) { // round tine tips
+    for (let i = 0; i < 3; i++) if ((x - (left + i * (tine + slot) + tr)) ** 2 + (y - tt) ** 2 <= tr * tr) return true;
+    return false;
+  }
+  for (let i = 0; i < 2; i++) { // gaps between the tines, with round bottoms
+    const s = left + i * (tine + slot) + tine;
+    if (x > s && x < s + slot && (y < y1 || (x - s - sr) ** 2 + (y - y1) ** 2 < sr * sr)) return false;
+  }
+  return true;
+}
+
+// Colour at (u, v) on the icon, or null for background. inset < 1 shrinks the mark toward the centre.
+const SCALE = 7.2; const T = 512 - 50 * SCALE; const DROP = 1.5;
+function art(u, v, inset) {
+  const x = ((0.5 + (u - 0.5) / inset) * 1024 - T) / SCALE;
+  const y = ((0.5 + (v - 0.5) / inset) * 1024 - T) / SCALE - DROP;
+  const d2 = (x - pcx) ** 2 + (y - pcy) ** 2;
+  if (d2 <= plateR * plateR) return d2 >= Ri * Ri ? INK : CREAM;
+  return inFork(x, y) ? INK : null;
+}
+
+function rounded(u, v, r) {
   const dx = Math.max(r - u, 0, u - (1 - r)); const dy = Math.max(r - v, 0, v - (1 - r));
   return dx * dx + dy * dy <= r * r;
 }
 
-const standard = (u, v) => (roundedBg(u, v, 0.2) ? (art(u, v, 1) ?? FOREST) : null);
-const maskable = (u, v) => art(u, v, 0.72) ?? FOREST; // full bleed, artwork inside safe zone
-const apple = (u, v) => art(u, v, 0.86) ?? FOREST; // iOS applies its own rounding
+const tile = (u, v) => (rounded(u, v, 0.225) ? (art(u, v, 1) ?? SAFFRON) : null); // rounded square, clear corners
+const maskable = (u, v) => art(u, v, 0.9) ?? SAFFRON; // full bleed, mark well inside the safe zone
+const apple = (u, v) => art(u, v, 1) ?? SAFFRON; // full bleed; iOS rounds the corners, as for the app
 
-writeFileSync(`${out}icon-192.png`, png(192, standard));
-writeFileSync(`${out}icon-512.png`, png(512, standard));
+writeFileSync(`${out}icon-192.png`, png(192, tile));
+writeFileSync(`${out}icon-512.png`, png(512, tile));
 writeFileSync(`${out}icon-maskable-512.png`, png(512, maskable));
 writeFileSync(`${out}apple-touch-icon.png`, png(180, apple));
-writeFileSync(`${out}icon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<rect width="100" height="100" rx="20" fill="#234d36"/>
-<ellipse cx="56" cy="36" rx="17" ry="7.5" transform="rotate(34 56 36)" fill="#5f9a6a"/>
-<circle cx="38" cy="42" r="7.5" fill="#c26b43"/>
-<rect x="20" y="50" width="60" height="4.5" fill="#f6efdf"/>
-<path d="M23 54.5 A27 27 0 0 0 77 54.5 Z" fill="#f6efdf"/>
-</svg>
-`);
+
+// Favicon and page logo: the brand icon with rounded corners, free to scale.
+const svg = readFileSync(brandIcon, 'utf8')
+  .replace(/\s*<!--[\s\S]*?-->/, '')
+  .replace(' width="1024" height="1024" viewBox=', ' viewBox=')
+  .replace('<rect id="background" width="1024" height="1024"', '<rect id="background" width="1024" height="1024" rx="230"');
+if (!svg.includes('rx="230"') || svg.includes('<!--') || svg.includes('width="1024" height="1024" viewBox')) {
+  throw new Error('brand/pantry-plan-app-icon.svg no longer has the expected shape; update make-icons.js');
+}
+writeFileSync(`${out}icon.svg`, svg);
 console.log('icons written to', out);

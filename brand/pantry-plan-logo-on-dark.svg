@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="939.21" height="172.05" viewBox="-4 -90.7 626.14 114.7">
+  <title>Pantry Plan</title>
+  <!-- Pantry Plan logo for ink or other dark backgrounds.
+       The letters are rounded strokes (width 12), not a font, so nothing needs installing.
+       Ink #1B1A17 · Cream #FFFDF8 · Saffron #FFE596 -->
+  <g id="mark" transform="translate(-18.12 -98.27) scale(1.29)">
+    <path id="plate" fill="#FFE596" fill-rule="evenodd" d="M31.9 36 A27 27 0 1 0 85.9 36 A27 27 0 1 0 31.9 36 Z M43.4 36 A15.5 15.5 0 1 0 74.4 36 A15.5 15.5 0 1 0 43.4 36 Z"/>
+    <path id="fork" fill="#FFFDF8" d="M14.1 11 A2 2 0 0 1 18.1 11 V22.2 A1.4 1.4 0 0 0 20.9 22.2 V11 A2 2 0 0 1 24.9 11 V22.2 A1.4 1.4 0 0 0 27.7 22.2 V11 A2 2 0 0 1 31.7 11 V21.62 A2.5 2.5 0 0 1 31.45 22.71 A30.5 30.5 0 0 0 28.4 36 V85.5 A5.5 5.5 0 0 1 17.4 85.5 V36 A30.5 30.5 0 0 0 14.35 22.71 A2.5 2.5 0 0 1 14.1 21.62 Z"/>
+  </g>
+  <g id="wordmark" transform="translate(122.89 0)" fill="none" stroke="#FFFDF8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path id="letter-1-P" transform="translate(0 0)" d="M6 -6 V-62 H24 A14 14 0 0 1 24 -34 H6"/>
+    <path id="letter-2-a" transform="translate(43.83 0)" d="M26.2 -45.2 A20.2 20.2 0 1 0 26.2 -4.8 A20.2 20.2 0 1 0 26.2 -45.2 Z M46.4 -44 V-6"/>
+    <path id="letter-3-n" transform="translate(106.42 0)" d="M6 -6 V-26.7 A18.5 18.5 0 0 1 43 -26.7 V-6"/>
+    <path id="letter-4-t" transform="translate(160.8 0)" d="M15.5 -58 V-15.2 A10 10 0 0 0 25.5 -5.2 H28 M6 -44 H27"/>
+    <path id="letter-5-r" transform="translate(201.18 0)" d="M6 -6 V-26.7 A18.5 18.5 0 0 1 24.5 -45.2 H27"/>
+    <path id="letter-6-y" transform="translate(238.28 0)" d="M6 -44 V-23.3 A18.5 18.5 0 0 0 43 -23.3 M43 -44 V1 A13 13 0 0 1 30 14 H25"/>
+    <path id="letter-7-P" transform="translate(316.63 0)" d="M6 -6 V-62 H24 A14 14 0 0 1 24 -34 H6"/>
+    <path id="letter-8-l" transform="translate(364.43 0)" d="M6 -66 V-6"/>
+    <path id="letter-9-a" transform="translate(383.65 0)" d="M26.2 -45.2 A20.2 20.2 0 1 0 26.2 -4.8 A20.2 20.2 0 1 0 26.2 -45.2 Z M46.4 -44 V-6"/>
+    <path id="letter-10-n" transform="translate(446.25 0)" d="M6 -6 V-26.7 A18.5 18.5 0 0 1 43 -26.7 V-6"/>
+  </g>
+</svg>
