@@ -181,7 +181,7 @@ let widerPantrySteps: [String: [String]] = [
     "tuna-casserole": [
         "Heat the oven to 375°F. Cook the macaroni following the package, but 2 minutes less, then drain.",
         "Drain the tuna. Stir together the macaroni, tuna, soup, frozen peas and carrots and half the cheese with a splash of water.",
-        "Spread in a baking dish, top with the rest of the cheese, and bake about 20 minutes until bubbling.",
+        "Spread in a baking dish, top with the rest of the cheese, and bake until the center reaches 165°F, about 20 minutes.",
     ],
     "chicken-broccoli-mac": [
         "Cook the macaroni following the package. Add the frozen broccoli for the last 3 minutes, then drain.",
@@ -216,7 +216,7 @@ let widerPantrySteps: [String: [String]] = [
     "baked-turkey-penne": [
         "Heat the oven to 400°F. Cook the penne following the package, then drain.",
         "Meanwhile, heat the oil in a skillet and cook the ground turkey, breaking it up, until it reaches 165°F. Stir in the marinara.",
-        "Mix the penne and sauce in a baking dish, top with mozzarella and parmesan, and bake about 15 minutes until bubbling.",
+        "Mix the penne and sauce in a baking dish, top with mozzarella and parmesan, and bake until the center reaches 165°F, about 15 minutes.",
     ],
     "bacon-mac": [
         "Cook the bacon in a skillet until crisp, then chop it.",

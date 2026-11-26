@@ -185,7 +185,7 @@ enum ExtraSampleDinners {
               [("ground-turkey", 227), ("black-beans", 212), ("tortillas", 6), ("salsa", 227), ("cheese", 113), ("taco-seasoning", 7), ("oil", 10)], [
             "Heat the oven to 400°F. Heat the oil in a skillet and cook the turkey, breaking it up, until it reaches 165°F. Stir in the seasoning and drained black beans.",
             "Warm the tortillas so they bend easily. Roll them around the filling and arrange seam side down in a baking dish with a thin layer of salsa.",
-            "Top with the rest of the salsa and the cheese. Bake until bubbling and hot in the center, about 15 minutes.",
+            "Top with the rest of the salsa and the cheese. Bake until the center reaches 165°F, about 15 minutes.",
         ]),
     ]
 

@@ -15,6 +15,9 @@ final class SampleDinnerCatalogTests: XCTestCase {
             let steps = sundayCookingSteps(recipe.id)
             XCTAssertGreaterThanOrEqual(steps.count, 3, recipe.id)
             XCTAssertTrue(steps.allSatisfy { !$0.isEmpty && $0.count < 400 }, recipe.id)
+            if ["tuna-casserole", "baked-turkey-penne", "turkey-bean-enchiladas"].contains(recipe.id) {
+                XCTAssertTrue(steps.last?.contains("165°F") == true, recipe.id)
+            }
             let instructions = steps.joined()
             let ingredients = Set(recipe.ingredients.map(\.ingredientId))
             if !ingredients.isDisjoint(with: ["chicken", "chicken-thighs", "ground-turkey", "meatballs"]) {
