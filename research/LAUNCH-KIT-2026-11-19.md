@@ -23,7 +23,7 @@ The app opens to a sample week. Tap **Find dinners for me** in Plan, try “unde
 - The Easy Dinners screenshots are bundled in `ios/build/AppStoreSubmission/EasyDinners/Easy-Dinners-App-Store-Screenshots.zip`. The six iPhone screenshots are 1320 × 2868 and the Watch screenshot is 416 × 496. They show simulator examples. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
 - The support page needs a verified public contact. Useful topics include sample versus recorded prices, shopping checklist recovery, backups, photo removal and disconnecting optional services. Use **Help and more** as the starting point in the app.
 - Publish the privacy policy at a public URL before entering it in App Store Connect. Use the data practices in the in-app policy, identify the publisher and privacy contact, and confirm the policy’s retention and deletion statements for any hosted support or connected gateway. [Apple privacy requirements](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/)
-- Easy Dinners 1.0 (3) was archived and signed with the installed Xcode beta. Its local export is in `ios/build/AppStoreSubmission/EasyDinners/Distribution/`. Xcode lost its connection while checking the Apple developer account. The store record and upload are pending.
+- Easy Dinners 1.0 (3) was archived and signed with the installed Xcode beta. Its local export is in `ios/build/AppStoreSubmission/EasyDinners/Distribution/`. App Store Connect authenticated on retry and rejected the exact listing name **Easy Dinners** as already in use. The app record and upload are pending a listing name Apple accepts.
 
 ## November 26 rollout handoff
 
