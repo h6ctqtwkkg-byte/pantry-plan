@@ -68,7 +68,7 @@ final class HouseholdListSync: ObservableObject {
                 share = existing
             } else {
                 let created = CKShare(recordZoneID: zone.zoneID)
-                created[CKShare.SystemFieldKey.title] = "Pantry Plan grocery list" as CKRecordValue
+                created[CKShare.SystemFieldKey.title] = "Easy Dinners grocery list" as CKRecordValue
                 created.publicPermission = .none
                 _ = try await db.modifyRecords(saving: [created], deleting: [])
                 share = created
@@ -237,7 +237,7 @@ final class HouseholdListSync: ObservableObject {
 
 private final class SharingDelegate: NSObject, UICloudSharingControllerDelegate {
     static let shared = SharingDelegate()
-    func itemTitle(for csc: UICloudSharingController) -> String? { "Pantry Plan grocery list" }
+    func itemTitle(for csc: UICloudSharingController) -> String? { "Easy Dinners grocery list" }
     func cloudSharingController(_ csc: UICloudSharingController, failedToSaveShareWithError error: Error) {}
     func cloudSharingControllerDidStopSharing(_ csc: UICloudSharingController) {
         Task { @MainActor in HouseholdListSync.shared.stoppedSharingElsewhere() }

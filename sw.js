@@ -1,9 +1,9 @@
-// Pantry Plan service worker: offline app shell only.
+// Easy Dinners service worker: offline app shell only.
 // Caches ONLY the static files listed below. User data lives in localStorage and is
 // never written to Cache Storage. Other requests pass through untouched.
 // Update strategy: bump VERSION when shipped files change. The new worker installs,
 // then waits; the page shows "Update ready" and the user chooses when to reload.
-const VERSION = 'pantry-plan-v1.0.5';
+const VERSION = 'pantry-plan-v1.0.6';
 const ASSETS = [
   './',
   './index.html',

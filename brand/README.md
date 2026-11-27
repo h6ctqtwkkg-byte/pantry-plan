@@ -1,6 +1,6 @@
-# Pantry Plan logo and app icon
+# Easy Dinners app icon
 
-A fork set beside a plate, the way a table is laid, makes the P of Pantry Plan. This is concept B ("Place Setting"), chosen and polished on November 26, 2026.
+Easy Dinners uses the fork-and-plate icon selected for Pantry Plan. The original Pantry Plan wordmarks are kept here with the icon sources.
 
 | File | Use |
 |---|---|

@@ -72,7 +72,7 @@ struct WatchListView: View {
         NavigationStack {
             List {
                 if model.waiting {
-                    Text("Open Pantry Plan on your iPhone to see this week.")
+                    Text("Open Easy Dinners on your iPhone to see this week.")
                         .font(.footnote)
                 } else {
                     if let tonight = model.snapshot.tonight {
@@ -102,7 +102,7 @@ struct WatchListView: View {
                     }
                 }
             }
-            .navigationTitle("Pantry Plan")
+            .navigationTitle("Easy Dinners")
         }
     }
 }

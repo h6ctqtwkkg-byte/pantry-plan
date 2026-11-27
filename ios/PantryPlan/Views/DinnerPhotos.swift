@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 /// Real photos of the dinners. Two kinds, both of the actual recipe as cooked:
-/// - **Built-in:** taken by the Pantry Plan team cooking the recipe as written, added to the app as
+/// - **Built-in:** taken by the Easy Dinners team cooking the recipe as written, added to the app as
 ///   `dinner-<id>` images (see scripts/add-dinner-photos.sh).
 /// - **Your photo:** taken by the household in Cook after making the dinner. It stays on this phone.
 /// A household photo wins over a built-in one; with neither, the dinner shows its drawing.
@@ -149,7 +149,7 @@ struct DinnerPhotoPicker: View {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("Allow camera access in Settings to take a photo in Pantry Plan.") }
+        } message: { Text("Allow camera access in Settings to take a photo in Easy Dinners.") }
     }
 
     private func openCamera() {

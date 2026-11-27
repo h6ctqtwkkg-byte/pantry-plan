@@ -54,7 +54,7 @@ enum OrderHistoryError: Error, Equatable {
         switch self {
         case .unavailable: return "Couldn't load your store orders. Try again, or view them at the store."
         case .signInRequired: return "Your store connection needs you to sign in again. You can view your orders at the store."
-        case .invalidData: return "The store returned order details Pantry Plan couldn't read. View your orders at the store."
+        case .invalidData: return "The store returned order details Easy Dinners couldn't read. View your orders at the store."
         case .timedOut: return "Loading orders took too long. Try again, or view them at the store."
         }
     }

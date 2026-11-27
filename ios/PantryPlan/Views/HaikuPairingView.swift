@@ -31,7 +31,7 @@ struct HaikuPairingView: View {
                     .disabled(checking || code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     if let error { Text(error).font(.footnote).foregroundStyle(Color.danger) }
                 } footer: {
-                    Text("Pairing allows Pantry Plan to send dinner requests and the recipe or grocery details needed to answer them to your Mac and Anthropic’s Claude Haiku. The link lasts for this Mac session. Your Anthropic API key stays on the Mac.")
+                    Text("Pairing allows Easy Dinners to send dinner requests and the recipe or grocery details needed to answer them to your Mac and Anthropic’s Claude Haiku. The link lasts for this Mac session. Your Anthropic API key stays on the Mac.")
                 }
             }
             .screenBackground()

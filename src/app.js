@@ -1,4 +1,4 @@
-// Pantry Plan UI. All arithmetic lives in engine/meals/planner; this file renders and
+// Easy Dinners UI. All arithmetic lives in engine/meals/planner; this file renders and
 // handles input. Every user-provided string is escaped before it reaches innerHTML.
 import { parseMoneyToCents, parseWholeQuantity, formatCents, ValidationError } from './engine.js';
 import { commit, undo, canUndo } from './plan.js';
@@ -87,10 +87,10 @@ function renderNav() {
 
 function renderBanners() {
   const b = [];
-  if (flags.offline) b.push('<div class="banner offline" role="status">You\'re offline. Pantry Plan keeps working from this device\'s saved copy.</div>');
-  if (flags.updateReady) b.push('<div class="banner offline" role="status"><span>An updated version of Pantry Plan is ready.</span><button type="button" data-action="apply-update">Reload to update</button></div>');
-  if (flags.recovered) b.push('<div class="banner warn" role="alert"><span>Saved data on this device couldn\'t be read, so Pantry Plan started fresh. The unreadable copy was kept on this device.</span><button type="button" data-action="dismiss-recovered">Dismiss</button></div>');
-  if (!flags.storageOk || flags.saveFailed) b.push('<div class="banner warn" role="alert">This browser isn\'t letting Pantry Plan save. Changes will be lost when you close it. Export a backup in Settings.</div>');
+  if (flags.offline) b.push('<div class="banner offline" role="status">You\'re offline. Easy Dinners keeps working from this device\'s saved copy.</div>');
+  if (flags.updateReady) b.push('<div class="banner offline" role="status"><span>An updated version of Easy Dinners is ready.</span><button type="button" data-action="apply-update">Reload to update</button></div>');
+  if (flags.recovered) b.push('<div class="banner warn" role="alert"><span>Saved data on this device couldn\'t be read, so Easy Dinners started fresh. The unreadable copy was kept on this device.</span><button type="button" data-action="dismiss-recovered">Dismiss</button></div>');
+  if (!flags.storageOk || flags.saveFailed) b.push('<div class="banner warn" role="alert">This browser isn\'t letting Easy Dinners save. Changes will be lost when you close it. Export a backup in Settings.</div>');
   if (data.settings.priceMode === 'demo') b.push('<div class="banner sample"><span>Demo prices are fictional, not from any store. Recipes are unvalidated samples.</span><a href="#prices">Use my prices</a></div>');
   document.getElementById('banners').innerHTML = b.join('');
 }
@@ -297,7 +297,7 @@ function viewPantry() {
   return `<div class="page-head"><p class="eyebrow">Pantry</p><h1 tabindex="-1">What you already have</h1>
     <p class="lede">Whole numbers in grams (g), millilitres (ml) or count (ct). Blank means none. Saved as you go.</p></div>
     <div class="grid-2"><section class="card">${rows}</section>
-    <section class="card sticky"><h3>How the pantry is used</h3><p class="small">Pantry Plan uses what you have before buying more and shows what's left. It never reduces your pantry automatically, so update it here after you shop or cook.</p></section></div>`;
+    <section class="card sticky"><h3>How the pantry is used</h3><p class="small">Easy Dinners uses what you have before buying more and shows what's left. It never reduces your pantry automatically, so update it here after you shop or cook.</p></section></div>`;
 }
 
 function viewPrices() {
@@ -384,9 +384,9 @@ function isStandalone() {
 
 function viewSettings() {
   const install = isStandalone()
-    ? '<p>Pantry Plan is open as an installed app.</p>'
-    : `${ui.installEvent ? '<button type="button" data-action="install">Install Pantry Plan</button>' : ''}
-      <ol class="steps"><li><strong>Chrome or Edge on a computer:</strong> the install icon in the address bar, or menu → Install Pantry Plan.</li>
+    ? '<p>Easy Dinners is open as an installed app.</p>'
+    : `${ui.installEvent ? '<button type="button" data-action="install">Install Easy Dinners</button>' : ''}
+      <ol class="steps"><li><strong>Chrome or Edge on a computer:</strong> the install icon in the address bar, or menu → Install Easy Dinners.</li>
       <li><strong>iPhone or iPad (Safari):</strong> Share → Add to Home Screen.</li>
       <li><strong>Android (Chrome):</strong> menu → Install app or Add to Home screen.</li></ol>
       <p class="small">This preview runs from this computer only (127.0.0.1), so a phone can't reach it yet. Installing on a phone needs hosting, a later step.</p>`;
@@ -418,7 +418,7 @@ function render({ focus = false } = {}) {
   renderNav();
   renderBanners();
   main.innerHTML = { plan: viewPlan, shop: viewShop, pantry: viewPantry, prices: viewPrices, weeks: () => viewWeeks(arg), settings: viewSettings }[view]();
-  document.title = `${TITLES[view]} · Pantry Plan`;
+  document.title = `${TITLES[view]} · Easy Dinners`;
   if (focus) { main.querySelector('h1')?.focus(); window.scrollTo(0, 0); }
 }
 window.addEventListener('hashchange', () => { ui.confirmDelete = null; ui.confirmReset = false; render({ focus: true }); });
@@ -589,7 +589,7 @@ document.addEventListener('change', (e) => {
   }
   if (t.id === 'import-file' && t.files?.[0]) {
     const file = t.files[0];
-    if (file.size > 5_000_000) { ui.importMsg = { ok: false, text: 'That file is too large to be a Pantry Plan backup.' }; render(); return; }
+    if (file.size > 5_000_000) { ui.importMsg = { ok: false, text: 'That file is too large to be an Easy Dinners backup.' }; render(); return; }
     file.text().then((text) => {
       try { data = importJSON(text, sample); ui.lastRun = null; persist(); ui.importMsg = { ok: true, text: 'Backup restored.' }; }
       catch (err) { ui.importMsg = { ok: false, text: `Not restored. Your current data is unchanged. ${err.message}` }; }

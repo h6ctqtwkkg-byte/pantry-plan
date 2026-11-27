@@ -161,8 +161,8 @@ enum KrogerPilotError: LocalizedError {
         case .unavailable: return "The local Kroger gateway is unavailable. You can still use your checklist and open the store."
         case .signInRequired: return "Start Kroger sign-in again to add these groceries."
         case .signInPending: return "Finish signing in on Kroger’s page, then return here."
-        case .cartResultUnknown: return "Pantry Plan couldn’t confirm what was added. Check your Kroger cart before trying again."
-        case .invalidResponse: return "Pantry Plan couldn’t read the store response. Try again."
+        case .cartResultUnknown: return "Easy Dinners couldn’t confirm what was added. Check your Kroger cart before trying again."
+        case .invalidResponse: return "Easy Dinners couldn’t read the store response. Try again."
         }
     }
 }

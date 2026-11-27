@@ -1,4 +1,4 @@
-# Open Pantry Plan
+# Open Easy Dinners
 
 This version runs on your computer. It needs Node.js 20 or newer from [nodejs.org](https://nodejs.org/), with no dependency installation.
 

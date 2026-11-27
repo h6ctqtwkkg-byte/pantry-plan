@@ -43,7 +43,7 @@ enum KitchenSprintFixtures {
                 canvas.fill(CGRect(origin: .zero, size: size))
                 let heading: NSString = "Skillet black bean tacos"
                 heading.draw(at: CGPoint(x: 48, y: 70), withAttributes: [.font: UIFont.systemFont(ofSize: 46, weight: .bold)])
-                let body: NSString = "Serves two\n\nWarm drained black beans in a skillet.\n\nToast the tortillas.\n\nFill the tortillas and serve with salsa.\n\nPantry Plan simulator example"
+                let body: NSString = "Serves two\n\nWarm drained black beans in a skillet.\n\nToast the tortillas.\n\nFill the tortillas and serve with salsa.\n\nEasy Dinners simulator example"
                 body.draw(in: CGRect(x: 48, y: 175, width: 625, height: 580),
                           withAttributes: [.font: UIFont.systemFont(ofSize: 33)])
             }

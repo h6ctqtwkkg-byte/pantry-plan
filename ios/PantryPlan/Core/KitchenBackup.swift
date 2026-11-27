@@ -25,14 +25,14 @@ struct KitchenBackup: Codable, Equatable {
 
     /// Reads and checks a backup. Throws a plain explanation if anything is wrong; nothing is changed.
     static func read(_ data: Data) throws -> KitchenBackup {
-        guard data.count <= 2_000_000 else { throw ValidationError("That file is too large to be a Pantry Plan backup.", field: "backup") }
+        guard data.count <= 2_000_000 else { throw ValidationError("That file is too large to be an Easy Dinners backup.", field: "backup") }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard let backup = try? decoder.decode(KitchenBackup.self, from: data), backup.format == format else {
-            throw ValidationError("That file isn’t a Pantry Plan kitchen backup.", field: "backup")
+            throw ValidationError("That file isn’t an Easy Dinners kitchen backup.", field: "backup")
         }
         guard backup.version == currentVersion else {
-            throw ValidationError("This backup is from a different version of Pantry Plan.", field: "backup")
+            throw ValidationError("This backup is from a different version of Easy Dinners.", field: "backup")
         }
         guard backup.householdDinners.count <= HouseholdDinner.maxCount,
               Set(backup.householdDinners.map(\.id)).count == backup.householdDinners.count,

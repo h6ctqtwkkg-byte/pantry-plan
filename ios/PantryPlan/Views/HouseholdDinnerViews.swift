@@ -108,7 +108,7 @@ struct HouseholdDinnerEditor: View {
                 .frame(minHeight: 44)
                 .disabled(ingredientsLocked)
             } header: { Text("Dinner") } footer: {
-                Text("Amounts below are for \(draft.servings) \(draft.servings == 1 ? "person" : "people"). Pantry Plan scales them to your household.")
+                Text("Amounts below are for \(draft.servings) \(draft.servings == 1 ? "person" : "people"). Easy Dinners scales them to your household.")
             }
             recipePhotoSection
             if ingredientsLocked {

@@ -1,6 +1,6 @@
 > Quick start: see [START-HERE.md](START-HERE.md). Local bundle: `Pantry Plan.zip`; static hosting assets: `dist/`. Independent review: [QA-002.md](QA-002.md).
 
-# Pantry Plan (working name)
+# Easy Dinners
 
 A local-first, installable mobile web app (PWA) that plans a household's **dinners** for the week within a
 grocery budget, uses what's already in the pantry, and prices the basket by **whole packages**.

@@ -72,7 +72,7 @@ struct DinnerExamplePhotoCredits: View {
                         Text(photo.license)
                     }
                 } footer: {
-                    Text("The photo shows the type of dish. Pantry Plan cropped and resized it.")
+                    Text("The photo shows the type of dish. Easy Dinners cropped and resized it.")
                 }
             }
             .navigationTitle("Example photo")

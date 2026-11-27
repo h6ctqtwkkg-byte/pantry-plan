@@ -9,7 +9,7 @@ struct HaikuPairing {
     let fingerprint: String
 
     init(code: String) throws {
-        let invalid = ValidationError("Paste the full pairing link from Pantry Plan on your Mac.", field: "pairing")
+        let invalid = ValidationError("Paste the full pairing link from Easy Dinners on your Mac.", field: "pairing")
         let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.utf8.count < 300, let link = URLComponents(string: trimmed),
               link.scheme == "pantryplan", link.host == "pair", link.user == nil, link.password == nil,

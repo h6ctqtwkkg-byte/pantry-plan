@@ -25,7 +25,7 @@ struct LocalStoresView: View {
                     Text("Use your checklist while shopping at Kroger.")
                     #endif
                 } else {
-                    Text("Choose your location on \(retailer.rawValue)’s site. Keep Pantry Plan’s checklist handy while shopping.")
+                    Text("Choose your location on \(retailer.rawValue)’s site. Keep Easy Dinners’s checklist handy while shopping.")
                 }
             }
         }
@@ -62,7 +62,7 @@ struct KrogerPilotView: View {
         let request = suggestionRequest
         Form {
             Section("Kroger pickup pilot") {
-                Text("Connect the Pantry Plan gateway on this Mac to look up pickup products. This pilot uses the iPhone simulator.")
+                Text("Connect the Easy Dinners gateway on this Mac to look up pickup products. This pilot uses the iPhone simulator.")
                 if let cartResult {
                     Text(cartResult)
                     Link("Open Kroger cart", destination: cartURL)

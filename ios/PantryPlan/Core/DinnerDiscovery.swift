@@ -53,7 +53,7 @@ struct DinnerRequest: Equatable {
         if has("allergy", "allergies", "allergic", "celiac", "coeliac", "intolerance", "anaphylaxis",
                "gluten free", "dairy free", "nut free", "soy free", "egg free", "sugar free", "low sodium",
                "halal", "kosher", "vegan", "keto", "diabetic", "no gluten", "no dairy", "no nuts", "no soy") {
-            unsupported = "Pantry Plan can’t verify ingredients in packaged foods. Check product labels for this request."
+            unsupported = "Easy Dinners can’t verify ingredients in packaged foods. Check product labels for this request."
             return
         }
         if has("salmon", "shrimp", "mushroom", "mushrooms", "avocado", "avocados", "tofu", "lentils", "lamb") {
@@ -164,7 +164,7 @@ struct DinnerRequest: Equatable {
 
     var allowsGeneration: Bool {
         !wholeWeek && dayForReplacement == nil && !restrictsIngredients && !callsForUnavailableGrocery && excluded.isEmpty && maxMinutes == nil && !budget && !pantry && !vegetables && !onePan
-            && unsupported?.hasPrefix("Pantry Plan") != true && unsupported?.hasPrefix("Choose a dinner first") != true
+            && unsupported?.hasPrefix("Easy Dinners") != true && unsupported?.hasPrefix("Choose a dinner first") != true
     }
 }
 

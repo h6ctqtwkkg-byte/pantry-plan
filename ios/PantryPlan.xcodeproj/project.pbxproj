@@ -423,7 +423,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PantryPlan-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -522,7 +522,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PantryPlan-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -553,7 +553,7 @@
 				DEVELOPMENT_TEAM = FUYHCJ5V84;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PantryPlanWidgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -581,7 +581,7 @@
 				DEVELOPMENT_TEAM = FUYHCJ5V84;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "PantryPlanWidgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -609,7 +609,7 @@
 				DEVELOPMENT_TEAM = FUYHCJ5V84;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = local.pantryplan.PantryPlan;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -638,7 +638,7 @@
 				DEVELOPMENT_TEAM = FUYHCJ5V84;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Pantry Plan";
+				INFOPLIST_KEY_CFBundleDisplayName = "Easy Dinners";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = local.pantryplan.PantryPlan;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;

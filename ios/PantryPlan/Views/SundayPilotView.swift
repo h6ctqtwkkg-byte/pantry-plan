@@ -454,7 +454,7 @@ struct PlanScreen: View {
             mastheadLabel("Help and more", symbol: "questionmark.circle")
         }
         .buttonStyle(ChipStyle())
-        .accessibilityHint("How Pantry Plan works, your weeks, backups and the detailed planner")
+        .accessibilityHint("How Easy Dinners works, your weeks, backups and the detailed planner")
     }
 
     @ViewBuilder private var secondaryActions: some View {

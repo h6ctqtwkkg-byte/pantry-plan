@@ -47,13 +47,13 @@ struct RootView: View {
                 NavigationStack {
                     ScrollView {
                         EmptyStateView(fruit: .apple, title: "Saved groceries unavailable",
-                                       message: "Pantry Plan couldn’t open your saved groceries. Try loading them again.") {
+                                       message: "Easy Dinners couldn’t open your saved groceries. Try loading them again.") {
                             Button("Try again") { model.retryLoadingSavedData() }
                                 .buttonStyle(PrimaryButtonStyle())
                         }
                     }
                     .screenBackground()
-                    .navigationTitle("Pantry Plan")
+                    .navigationTitle("Easy Dinners")
                     .toolbar { closePlanner }
                 }
             } else {
@@ -90,11 +90,11 @@ struct RootView: View {
         .alert("Saved data couldn't be read", isPresented: $model.recovered) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Pantry Plan started fresh. A copy of the unreadable data was kept on this device.")
+            Text("Easy Dinners started fresh. A copy of the unreadable data was kept on this device.")
         }
         .overlay(alignment: .top) {
             if model.saveFailed {
-                MessageRow(text: "Pantry Plan couldn't save to this device. Export a backup from Library > Settings.", tone: .danger, symbol: "exclamationmark.triangle")
+                MessageRow(text: "Easy Dinners couldn't save to this device. Export a backup from Library > Settings.", tone: .danger, symbol: "exclamationmark.triangle")
                     .padding(.horizontal, 16)
             }
         }

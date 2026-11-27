@@ -431,7 +431,7 @@ func importBackup(_ bytes: Data, catalog: Catalog, today: String = localTodayISO
     do {
         decoded = try JSONDecoder().decode(AppData.self, from: bytes)
     } catch {
-        throw ValidationError("That file isn't a valid Pantry Plan backup (\(describe(error))).", field: "import")
+        throw ValidationError("That file isn't a valid Easy Dinners backup (\(describe(error))).", field: "import")
     }
     return try validateData(decoded, catalog: catalog, today: today)
 }

@@ -30,7 +30,7 @@ struct PilotProgress: Codable, Equatable {
         let returned = weeks.first.map { first in
             weeks.dropFirst().contains { $0.accepted && $0.firstObserved.timeIntervalSince(first.firstObserved) >= 5 * 86_400 }
         } ?? false
-        return ["Pantry Plan pilot summary",
+        return ["Easy Dinners pilot summary",
                 "Weeks accepted — \(weeks.filter(\.accepted).count)",
                 "Weeks with grocery list use — \(weeks.filter(\.usedList).count)",
                 "Weeks with a cooked dinner — \(weeks.filter(\.cooked).count)",

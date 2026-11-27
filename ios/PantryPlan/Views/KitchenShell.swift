@@ -281,7 +281,7 @@ private struct LibrarySheet: View {
             List {
                 Section {
                     Button(action: openIntro) {
-                        LibraryRow(symbol: "questionmark.circle", title: "How Pantry Plan works",
+                        LibraryRow(symbol: "questionmark.circle", title: "How Easy Dinners works",
                                    detail: "A short guide to planning, shopping and cooking")
                     }
                     NavigationLink {
@@ -426,7 +426,7 @@ private struct IntroGuide: View {
     @State private var page = 0
 
     private let cards: [(symbol: String, title: String, text: String)] = [
-        ("calendar", "Plan", "Pantry Plan suggests dinners for the week. Swap any you don’t want, and tap a dinner to see how to cook it."),
+        ("calendar", "Plan", "Easy Dinners suggests dinners for the week. Swap any you don’t want, and tap a dinner to see how to cook it."),
         ("cart", "Shop", "Check items off as you shop in the store, or add them all to your Walmart cart at once."),
         ("frying.pan", "Cook", "Follow one step at a time, in big letters. Your screen stays on while you cook."),
     ]
@@ -547,7 +547,7 @@ enum KitchenBackupFile {
     static func write() throws -> URL? {
         guard let backup = current() else { return nil }
         let day = backup.exportedAt.formatted(.iso8601.year().month().day())
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Pantry Plan kitchen \(day).json")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Easy Dinners kitchen \(day).json")
         try backup.encoded().write(to: url, options: .atomic)
         return url
     }

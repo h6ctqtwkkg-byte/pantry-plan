@@ -94,7 +94,7 @@ struct AIComposerSheet: View {
                         Text("\(ingredient.name): \(qtyText(model.data.pantry[ingredient.id] ?? 0, ingredient.unit))")
                     }
                 }
-                Text("AI suggests full recipes. Pantry Plan subtracts what you own when it works out your shopping list.")
+                Text("AI suggests full recipes. Easy Dinners subtracts what you own when it works out your shopping list.")
             }
         }
     }

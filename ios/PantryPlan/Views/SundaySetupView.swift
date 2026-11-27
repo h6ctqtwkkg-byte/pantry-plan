@@ -250,7 +250,7 @@ struct SundaySetupView: View {
         .disabled(draft.shoppingDay == nil)
         .frame(minHeight: 48)
         if remindersBlocked {
-            WarningText(text: "Notifications are off for Pantry Plan.")
+            WarningText(text: "Notifications are off for Easy Dinners.")
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
             }

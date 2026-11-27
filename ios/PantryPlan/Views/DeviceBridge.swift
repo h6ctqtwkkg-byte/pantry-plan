@@ -87,7 +87,7 @@ enum ShoppingLiveActivity {
 
     static func start(_ snapshot: PantrySnapshot) throws {
         guard !isRunning, !snapshot.items.isEmpty else { return }
-        _ = try Activity.request(attributes: ShoppingActivityAttributes(title: "Pantry Plan"),
+        _ = try Activity.request(attributes: ShoppingActivityAttributes(title: "Easy Dinners"),
                                  content: .init(state: state(snapshot), staleDate: nil))
     }
 

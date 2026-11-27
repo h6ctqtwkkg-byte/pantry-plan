@@ -4,7 +4,7 @@ struct AppPrivacyPolicyView: View {
     var body: some View {
         List {
             Section("On your iPhone") {
-                Text("You can plan, shop and cook without a Pantry Plan account. Plans, grocery checkmarks, household recipes, prices and any photos you add are saved on your device. Receipt text is read on your device when you choose to scan a receipt.")
+                Text("You can plan, shop and cook without an Easy Dinners account. Plans, grocery checkmarks, household recipes, prices and any photos you add are saved on your device. Receipt text is read on your device when you choose to scan a receipt.")
             }
             Section("Sharing and connected services") {
                 Text("Your grocery list and the next dinner can appear on your paired Apple Watch and iPhone widgets. If you share a household list, Apple iCloud stores the groceries, amounts and checkmarks for the people you invite.")

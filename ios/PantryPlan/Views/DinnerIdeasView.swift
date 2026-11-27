@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Find a dinner": type an idea, get up to three dinners from Claude Haiku built only from groceries
-/// Pantry Plan can price and add to the Walmart cart, review them, then add one to this week.
+/// Easy Dinners can price and add to the Walmart cart, review them, then add one to this week.
 /// The AI suggests names, groceries, amounts and steps; the app works out packages and prices.
 struct DinnerIdeasSheet: View {
     @Environment(AppModel.self) private var model
@@ -44,7 +44,7 @@ struct DinnerIdeasSheet: View {
                         }
                         .buttonStyle(KitchenPrimaryStyle())
                         .disabled(phase == .loading || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        Text("Your words go to Claude Haiku on your Mac. It can only use groceries Pantry Plan can price and add to your Walmart cart, and it never sees prices.")
+                        Text("Your words go to Claude Haiku on your Mac. It can only use groceries Easy Dinners can price and add to your Walmart cart, and it never sees prices.")
                             .font(.footnote).foregroundStyle(Color.inkSecondary)
                     }
                     switch phase {

@@ -444,7 +444,7 @@ struct ExtraGroceryTotals {
 func shoppingListText(_ basket: Basket, mode: PriceSource, productOf: (String) -> Product,
                       packEstimate: ShoppingPackEstimate? = nil, extras: [ExtraGrocery] = [],
                       checked: (String) -> Bool) -> String {
-    var output = ["Pantry Plan shopping list", "\(basket.meals.count) dinners"]
+    var output = ["Easy Dinners shopping list", "\(basket.meals.count) dinners"]
     let subtotal: Int?
     if let packEstimate {
         output.append("Your list prices.")
@@ -492,7 +492,7 @@ func shoppingListText(_ basket: Basket, mode: PriceSource, productOf: (String) -
 }
 
 func extraShoppingListText(_ extras: [ExtraGrocery], checked: (String) -> Bool) -> String {
-    (["Pantry Plan shopping list", ""] + extraShoppingListLines(extras, checked: checked)).joined(separator: "\n")
+    (["Easy Dinners shopping list", ""] + extraShoppingListLines(extras, checked: checked)).joined(separator: "\n")
 }
 
 private func extraShoppingListLines(_ extras: [ExtraGrocery], checked: (String) -> Bool) -> [String] {

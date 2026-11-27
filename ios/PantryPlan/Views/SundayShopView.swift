@@ -146,7 +146,7 @@ struct ShopScreen: View {
         }
         .buttonStyle(ChipStyle())
         if liveProblem {
-            WarningText(text: "Live Activities are off for Pantry Plan. Turn them on in Settings > Pantry Plan.")
+            WarningText(text: "Live Activities are off for Easy Dinners. Turn them on in Settings > Easy Dinners.")
         }
     }
 

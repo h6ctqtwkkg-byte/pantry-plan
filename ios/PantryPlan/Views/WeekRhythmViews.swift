@@ -77,7 +77,7 @@ struct WeekWrapCard: View {
     var body: some View {
         let wrap = week.wrap
         RhythmCard {
-            Kicker(rhythm.weeksPlanned > 1 ? "Week \(rhythm.weeksPlanned) with Pantry Plan" : "How this week went")
+            Kicker(rhythm.weeksPlanned > 1 ? "Week \(rhythm.weeksPlanned) with Easy Dinners" : "How this week went")
             Text(wrap.allCooked ? "Every dinner cooked" : "\(wrap.cooked) of \(plural(wrap.dinners, "dinner", "dinners")) cooked")
                 .font(.system(.title2, design: .rounded, weight: .heavy)).foregroundStyle(Color.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -142,7 +142,7 @@ struct RepeatDinnersSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Pantry Plan fills the remaining dinner slots. Check leftovers before the new grocery list counts them.")
+                    Text("Easy Dinners fills the remaining dinner slots. Check leftovers before the new grocery list counts them.")
                 }
             }
             .screenBackground()
@@ -243,5 +243,5 @@ func weekShareText(_ week: SundayWeek) -> String {
     if let extras = week.extras?.filter({ !$0.checked }), !extras.isEmpty {
         text += "\n\nAlso buy\n" + extras.map { "• \($0.name)" }.joined(separator: "\n")
     }
-    return text + "\n\nFrom Pantry Plan. Costs are estimates; the store sets real prices."
+    return text + "\n\nFrom Easy Dinners. Costs are estimates; the store sets real prices."
 }

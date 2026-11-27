@@ -457,7 +457,7 @@ struct PantryView: View {
                 }
                 FlatSection {
                     InfoDisclosure(title: "How the pantry works") {
-                        Text("Enter whole numbers. Blank means none. Pantry Plan uses what you have before buying more, and never reduces your pantry automatically. Update it here after you shop or cook.")
+                        Text("Enter whole numbers. Blank means none. Easy Dinners uses what you have before buying more, and never reduces your pantry automatically. Update it here after you shop or cook.")
                     }
                 }
             }

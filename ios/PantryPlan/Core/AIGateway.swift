@@ -1,4 +1,4 @@
-// The app's only route to a model: a Pantry Plan gateway. Provider keys live on the gateway, never here.
+// The app's only route to a model: an Easy Dinners gateway. Provider keys live on the gateway, never here.
 // This build accepts only a loopback gateway. A public one needs per-user sign-in, which doesn't exist yet.
 // On iOS 17+, use localhost: App Transport Security blocks plain HTTP to IP addresses by default.
 import Foundation
@@ -17,7 +17,7 @@ enum AIError: Error, Equatable, LocalizedError {
         case .timedOut: return "The AI request timed out. The regular planner still works."
         case .limited: return "The AI request limit was reached. Try again later, or use the regular planner."
         case .refused: return "The AI declined this request. Try rewording it, or use the regular planner."
-        case .rejectedDraft: return "The AI's draft didn't pass Pantry Plan's checks, so nothing was changed."
+        case .rejectedDraft: return "The AI's draft didn't pass Easy Dinners's checks, so nothing was changed."
         case .failed: return "The AI request failed. The regular planner still works."
         }
     }

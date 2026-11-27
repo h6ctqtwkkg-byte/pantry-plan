@@ -29,11 +29,11 @@ struct OrderHistoryView: View {
         switch orders.phase {
         case .notConnected:
             EmptyStateView(fruit: .citrus, title: "Store orders aren't connected",
-                           message: "Pantry Plan needs access to your store's order history to show your latest and previous orders here.") {
+                           message: "Easy Dinners needs access to your store's order history to show your latest and previous orders here.") {
                 retailerLink
             }
             FlatSection {
-                Text("Opens your Walmart account in the browser. Signing in there doesn't connect order history to Pantry Plan.")
+                Text("Opens your Walmart account in the browser. Signing in there doesn't connect order history to Easy Dinners.")
                     .font(.footnote).foregroundStyle(Color.inkSecondary).fixedSize(horizontal: false, vertical: true)
             }
         case .idle, .loading:

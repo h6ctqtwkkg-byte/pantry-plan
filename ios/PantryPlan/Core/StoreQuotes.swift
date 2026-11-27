@@ -200,7 +200,7 @@ struct StoreReadiness: Equatable {
 
 let notConnectedCheckout = CheckoutStatus(
     available: false,
-    reason: "Checkout isn't available. Pantry Plan has no approved store access and can't create a retailer cart.")
+    reason: "Checkout isn't available. Easy Dinners has no approved store access and can't create a retailer cart.")
 
 /// Prices a plan from store quotes. Sample and recorded values are never used here: a product
 /// starts with an unknown price, and only a confirmed quote can give it one.

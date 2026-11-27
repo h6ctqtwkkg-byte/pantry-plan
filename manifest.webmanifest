@@ -1,6 +1,6 @@
 {
-  "name": "Pantry Plan",
-  "short_name": "Pantry Plan",
+  "name": "Easy Dinners",
+  "short_name": "Easy Dinners",
   "description": "Plan this week's dinners around your budget and pantry, priced by whole packages.",
   "id": "./",
   "start_url": "./#plan",

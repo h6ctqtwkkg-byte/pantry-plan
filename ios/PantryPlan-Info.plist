@@ -2,11 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Pantry Plan connects to the Mac you pair with to match your dinner requests using Claude Haiku.</string>
+    <string>Easy Dinners connects to the Mac you pair with to match your dinner requests using Claude Haiku.</string>
     <key>NSAppTransportSecurity</key>
     <dict><key>NSAllowsLocalNetworking</key><true/></dict>
     <key>NSCameraUsageDescription</key>
-    <string>Pantry Plan uses the camera when you take a photo of a recipe or a dinner you cooked. The photo stays on this phone.</string>
+    <string>Easy Dinners uses the camera when you take a photo of a recipe or a dinner you cooked. The photo stays on this phone.</string>
     <key>NSSupportsLiveActivities</key>
     <true/>
     <key>CKSharingSupported</key>

@@ -2,7 +2,11 @@
 
 ## First App Store submission
 
-The intended public version is **Pantry Plan 1.0**, with English (U.S.) metadata and the Food & Drink category. Use `local.pantryplan.PantryPlan` for the app record. The public version should include the privacy policy under **Help and more** and use a release version of Xcode supported for App Store submissions. The existing local 1.0 (2) export predates the in-app policy and was built with an early Xcode 27 beta. [Apple submission requirements](https://developer.apple.com/app-store/submitting/)
+The intended public version is **Easy Dinners 1.0**, with English (U.S.) metadata and the Food & Drink category. Use the existing bundle ID `local.pantryplan.PantryPlan` for the app record. Keep its storage keys, iCloud container and backup formats so installs can update in place. The public version includes the privacy policy under **Help and more** and requires a release version of Xcode supported for App Store submissions. Local builds 1.0 (1) and 1.0 (2) were signed as Pantry Plan. [Apple submission requirements](https://developer.apple.com/app-store/submitting/)
+
+**Subtitle**
+
+Meal Planner & Grocery List
 
 **Listing description**
 
@@ -16,10 +20,10 @@ The app opens to a sample week. Tap **Find dinners for me** in Plan, try “unde
 
 **Media and support**
 
-- The staged screenshots are in `ios/build/AppStoreSubmission/iPhone/` and `ios/build/AppStoreSubmission/Watch/`. The six iPhone screenshots are 1320 × 2868 and the Watch screenshot is 416 × 496. They show simulator examples. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
+- The Easy Dinners screenshots are bundled in `ios/build/AppStoreSubmission/EasyDinners/Easy-Dinners-App-Store-Screenshots.zip`. The six iPhone screenshots are 1320 × 2868 and the Watch screenshot is 416 × 496. They show simulator examples. [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
 - The support page needs a verified public contact. Useful topics include sample versus recorded prices, shopping checklist recovery, backups, photo removal and disconnecting optional services. Use **Help and more** as the starting point in the app.
 - Publish the privacy policy at a public URL before entering it in App Store Connect. Use the data practices in the in-app policy, identify the publisher and privacy contact, and confirm the policy’s retention and deletion statements for any hosted support or connected gateway. [Apple privacy requirements](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/)
-- Xcode’s validation attempt for 1.0 (2) encountered an App Store Connect authentication error. It reached the Apple Account sign-in prompt before registration or upload.
+- Easy Dinners 1.0 (3) was archived and signed with the installed Xcode beta. Its local export is in `ios/build/AppStoreSubmission/EasyDinners/Distribution/`. Xcode lost its connection while checking the Apple developer account. The store record and upload are pending.
 
 ## November 26 rollout handoff
 
@@ -61,8 +65,8 @@ The app's "Your weeks" count (Saved weeks and help) shows planned and shopped we
 
 ## 3. App Store page (draft)
 
-- **Name:** Pantry Plan
-- **Subtitle (30 characters):** Dinners and a grocery list
+- **Name:** Easy Dinners
+- **Subtitle:** Meal Planner & Grocery List
 - **Keywords (100 characters):** meal planner,grocery list,budget,family dinner,weekly,shopping,pantry,recipes,leftovers,cheap
 - **Description draft:**
   > Pantry Plan picks five dinners for your household and turns them into one grocery list, counted in whole packages, so you buy what you need and see what will be left over. Swap any dinner, add your own family favorites, and check things off as you shop. Cook mode shows one step at a time in big letters.

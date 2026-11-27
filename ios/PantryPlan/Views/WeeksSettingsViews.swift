@@ -219,7 +219,7 @@ struct SettingsView: View {
                 } header: {
                     Text("AI connection (development)")
                 } footer: {
-                    Text(model.aiConnected ? "A local Pantry Plan gateway is set. Whether it reaches a model depends on how that gateway is configured." : "AI not connected. The regular planner works without it. This app stores no AI keys.")
+                    Text(model.aiConnected ? "A local Easy Dinners gateway is set. Whether it reaches a model depends on how that gateway is configured." : "AI not connected. The regular planner works without it. This app stores no AI keys.")
                 }
                 .listRowBackground(Color.surface)
 
@@ -235,7 +235,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Backup")
                 } footer: {
-                    Text("Everything is stored only on this device. Export a JSON backup to keep a copy. Restoring replaces current data only if the whole file is valid. Backups use the same format as the Pantry Plan web app, except that a plan using AI-adapted recipes can only be restored in this app.")
+                    Text("Everything is stored only on this device. Export a JSON backup to keep a copy. Restoring replaces current data only if the whole file is valid. Backups use the same format as the Easy Dinners web app, except that a plan using AI-adapted recipes can only be restored in this app.")
                 }
                 .listRowBackground(Color.surface)
 

@@ -2,7 +2,7 @@
   "name": "pantry-plan",
   "version": "1.0.0",
   "private": true,
-  "description": "Pantry Plan: local-first dinner planner PWA priced by whole packages (sample recipes; demo prices are fictional).",
+  "description": "Easy Dinners: local-first dinner planner PWA priced by whole packages (sample recipes; demo prices are fictional).",
   "type": "module",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
