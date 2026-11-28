@@ -2,6 +2,30 @@
 
 # Easy Dinners
 
+**Pantry Plan** (renamed Easy Dinners in the latest code) plans a household's dinners for the week and turns them into one grocery list counted in whole packages. The main app is the native iPhone app in `ios/`. The web app described after this section is the older version.
+
+## Run the iPhone app
+
+You need a Mac with Xcode. The app was built and tested with Xcode 27 (beta) and targets iOS 17 or later. No account, store login or AI key is needed.
+
+1. Open `ios/PantryPlan.xcodeproj` in Xcode.
+2. Choose the **PantryPlan** scheme and an iPhone simulator, then press Run (⌘R).
+3. The app opens with a suggested week of sample dinners. Prices are fictional examples.
+
+If Xcode reports a signing error, choose your own team under **Signing & Capabilities**, or build from Terminal without signing:
+
+```bash
+xcodebuild -project ios/PantryPlan.xcodeproj -scheme PantryPlan -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+```
+
+**Built during the Global AI Builder's Challenge (November 21–28, 2026): the post-pickup swap.** In **Cook**, open a dinner you haven't cooked and tap **Make another dinner**. Confirm what came home, then tap **Confirm and find dinners**. The app offers replacements that leave enough groceries for your other planned dinners, or says what you'd need to buy. The swap uses no AI. Its tests are in `ios/PantryPlanTests/AfterShoppingTests.swift`.
+
+**Logic tests on the Mac:** `bash ios/scripts/run-logic-tests.sh` runs the native test suite through Swift Package Manager in a few minutes. It uses `/Applications/Xcode-beta.app` unless you set `DEVELOPER_DIR` to another Xcode.
+
+**AI (optional):** dinner ideas come from Claude Haiku through a small gateway on your Mac, using your own Anthropic API key. See [HAIKU-IPHONE.md](HAIKU-IPHONE.md). Without it the app says "AI not connected" and everything else works.
+
+## The older web app
+
 A local-first, installable mobile web app (PWA) that plans a household's **dinners** for the week within a
 grocery budget, uses what's already in the pantry, and prices the basket by **whole packages**.
 
